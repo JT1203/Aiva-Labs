@@ -1,24 +1,26 @@
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { CustomCursor } from "@/components/layout/CustomCursor";
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { WhatsAppFloatingButton } from "@/components/WhatsAppFloatingButton";
 import { CommandPalette } from "@/components/CommandPalette";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 import { ScrollProgressBar } from "@/components/MotionPrimitives";
 import { SITE_CONFIG } from "@/data/site";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-display-jakarta",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-display-space",
   display: "swap",
 });
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   variable: "--font-sans-inter",
   display: "swap",
 });
@@ -32,37 +34,44 @@ const jetbrainsMono = JetBrains_Mono({
 
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
 
+export const viewport: Viewport = {
+  themeColor: "#05070B",
+  colorScheme: "dark",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
-    default: "AIVA Labs | Website Development, Custom Software & AI Automation",
+    default: "AIVA Labs | AI-Powered Digital Innovation Studio",
     template: "%s | AIVA Labs",
   },
   description:
-    "AIVA Labs builds modern websites, custom software, AI workflow automation, and business management solutions for companies across India, the USA, and the UK.",
+    "AIVA Labs transforms ambitious ideas into intelligent digital experiences through AI solutions, web development, custom software, and business automation.",
   keywords: [
     "AIVA Labs",
-    "Jeel Talsaniya",
-    "Website development company in Rajkot",
-    "AI automation agency in Gujarat",
+    "AI digital innovation studio",
+    "AI automation agency",
+    "Web development studio",
     "Custom software development",
-    "Business automation services",
-    "Website development company in Ahmedabad",
+    "Business automation",
+    "UI/UX design",
+    "Jeel Talsaniya",
+    "Rajkot Gujarat",
   ],
   openGraph: {
     type: "website",
     locale: "en_US",
     url: SITE_CONFIG.siteUrl,
     siteName: SITE_CONFIG.name,
-    title: "AIVA Labs | Build. Automate. Scale.",
+    title: "AIVA Labs | We Build The Future Of Digital",
     description:
-      "Founder-led engineering studio building custom websites, operational software, and workflow automation.",
+      "Intelligence. Innovation. Impact. AI-powered web engineering, automation, and immersive digital experiences.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "AIVA Labs | Build. Automate. Scale.",
+    title: "AIVA Labs | We Build The Future Of Digital",
     description:
-      "Founder-led engineering studio building custom websites, operational software, and workflow automation.",
+      "Intelligence. Innovation. Impact. AI-powered web engineering, automation, and immersive digital experiences.",
   },
   verification: gscVerification
     ? {
@@ -89,7 +98,14 @@ export default function RootLayout({
     description: SITE_CONFIG.description,
     slogan: SITE_CONFIG.tagline,
     telephone: SITE_CONFIG.phoneDisplay,
+    ...(SITE_CONFIG.optionalEmail ? { email: SITE_CONFIG.optionalEmail } : {}),
     areaServed: ["IN", "US", "GB"],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Rajkot",
+      addressRegion: "Gujarat",
+      addressCountry: "IN",
+    },
     contactPoint: [
       {
         "@type": "ContactPoint",
@@ -106,17 +122,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-[#F7F4EE] text-[#1F1B16] antialiased selection:bg-[#1D4ED8]/15 selection:text-[#1F1B16]">
+      <body className="min-h-screen flex flex-col bg-[#05070B] text-[#F5F8FF] antialiased selection:bg-[#087FFF]/35 selection:text-[#F5F8FF]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[#1F1B16] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-lg focus:bg-[#087FFF] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
         >
           Skip to main content
         </a>
+        <SmoothScroll />
         <ScrollProgressBar />
-        <Header />
+        <CustomCursor />
+        <Navbar />
         <main id="main-content" className="flex-1">
           {children}
         </main>

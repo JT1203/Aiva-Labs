@@ -3,30 +3,32 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <section className="bg-[#F7F4EE] py-28 sm:py-36">
-      <div className="mx-auto max-w-2xl px-6 text-center">
-        <p className="text-xs font-medium text-[#1D4ED8]">Error 404</p>
-        <h1 className="mt-4 font-display text-4xl font-medium tracking-[-0.03em] text-[#1F1B16] sm:text-5xl">
+    <section className="flex min-h-[78vh] items-center bg-[#05070B] pt-24 pb-20">
+      <div className="mx-auto max-w-2xl px-6 text-center space-y-5">
+        <p className="font-mono text-xs tracking-[0.2em] text-[#00D9FF] uppercase">
+          Error 404
+        </p>
+        <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] text-[#F5F8FF] sm:text-5xl">
           Page not found
         </h1>
-        <p className="mt-4 text-base leading-relaxed text-[#575046]">
-          The page you are looking for may have moved or does not exist. Use the
-          links below to return to the AIVA Labs homepage or start a project.
+        <p className="text-base leading-relaxed text-[#8998AE]">
+          The page you are looking for may have moved or does not exist. Return
+          to the AIVA Labs experience or start a project enquiry.
         </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
           <Link
             href="/"
-            className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#1F1B16]/15 bg-white px-6 text-sm font-medium text-[#1F1B16] transition-colors duration-150 hover:border-[#1F1B16]/35"
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-[#8998AE]/25 bg-[#0B1220] px-6 text-xs font-semibold tracking-[0.08em] text-[#F5F8FF] uppercase transition-colors hover:border-[#00D9FF]/55"
           >
-            <ArrowLeft className="h-4 w-4 text-[#575046]" strokeWidth={1.5} aria-hidden="true" />
+            <ArrowLeft className="h-4 w-4 text-[#00D9FF]" aria-hidden="true" />
             Back to Home
           </Link>
           <Link
             href="/contact"
-            className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#1F1B16] px-6 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#332D25] active:scale-[0.98]"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-[#087FFF] px-6 text-xs font-semibold tracking-[0.08em] text-[#F5F8FF] uppercase shadow-[0_0_24px_rgba(8,127,255,0.34)] transition-colors hover:bg-[#1A8BFF]"
           >
             Start a project
-            <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </div>

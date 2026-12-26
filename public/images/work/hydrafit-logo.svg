@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" role="img" aria-labelledby="hydrafitLogoTitle">
+  <title id="hydrafitLogoTitle">HydraFit Gym — Smart Gym Operations</title>
+  <defs>
+    <linearGradient id="hydraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#E11D48"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="10" width="44" height="44" rx="11" fill="url(#hydraGrad)"/>
+  <g transform="translate(26 32) rotate(-45)" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" fill="none">
+    <line x1="-10" y1="0" x2="10" y2="0"/>
+    <rect x="-13" y="-5" width="3.5" height="10" rx="1.2" fill="#FFFFFF" stroke="none"/>
+    <rect x="9.5" y="-5" width="3.5" height="10" rx="1.2" fill="#FFFFFF" stroke="none"/>
+    <rect x="-9" y="-3.5" width="2.5" height="7" rx="1" fill="#FFFFFF" stroke="none"/>
+    <rect x="6.5" y="-3.5" width="2.5" height="7" rx="1" fill="#FFFFFF" stroke="none"/>
+  </g>
+  <text x="60" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#1F1B16">HydraFit</text>
+  <text x="60" y="49" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="#E11D48" letter-spacing="0.26em">GYM PORTAL</text>
+</svg>

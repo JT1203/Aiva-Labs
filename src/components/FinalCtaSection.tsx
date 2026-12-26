@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
-import { SITE_CONFIG, buildWhatsAppUrl } from "@/data/site";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { buildWhatsAppUrl } from "@/data/site";
 
 interface FinalCtaSectionProps {
   headline?: string;
@@ -9,60 +9,48 @@ interface FinalCtaSectionProps {
   primaryHref?: string;
 }
 
-const GUARANTEES = [
-  "Written scope & quote in 24h",
-  "Weekly live preview links",
-  "100% code & domain ownership",
-  "30-day post-launch support",
-] as const;
-
 export function FinalCtaSection({
-  headline = "Ready to replace manual work with software that runs itself?",
-  description = "Tell us what your business needs in plain words. Jeel Talsaniya will review it personally and reply within 24 hours with a clear plan and timeline.",
-  primaryLabel = "Book a 20-min discovery call",
+  headline = "Ready to build something intelligent?",
+  description = "Share your goals with AIVA Labs — we will map the right architecture, timeline and transparent estimate for your project.",
+  primaryLabel = "Start a project",
   primaryHref = "/contact",
 }: FinalCtaSectionProps) {
   return (
-    <section className="w-full border-t border-[#1F1B16]/10 bg-[#F7F4EE] px-6 py-20 lg:py-24">
-      <div className="mx-auto max-w-6xl rounded-2xl border border-[#1F1B16]/10 bg-white p-8 sm:p-12 shadow-[0_4px_20px_rgba(31,27,22,0.05)] space-y-8">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-xl space-y-3">
-            <p className="text-xs font-medium text-[#1D4ED8]">Start with clarity</p>
-            <h2 className="font-display text-3xl font-medium tracking-[-0.025em] text-[#1F1B16] sm:text-4xl">
-              {headline}
-            </h2>
-            <p className="text-base leading-relaxed text-[#575046]">
-              {description}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <Link
-              href={primaryHref}
-              className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#1F1B16] px-6 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#332D25] active:scale-[0.98]"
-            >
-              {primaryLabel}
-              <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-            </Link>
-            <a
-              href={buildWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-11 items-center rounded-lg border border-[#1F1B16]/15 bg-[#F7F4EE] px-5 text-sm font-medium text-[#1F1B16] transition-colors duration-150 hover:border-[#1F1B16]/35"
-            >
-              WhatsApp ({SITE_CONFIG.phoneDisplay})
-            </a>
-          </div>
+    <section className="relative overflow-hidden border-t border-[#8998AE]/15 bg-[#05070B] py-20 sm:py-28">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[360px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#087FFF]/14 blur-[130px]"
+      />
+      <div className="relative mx-auto max-w-4xl px-6 text-center space-y-6">
+        <p className="font-mono text-[11px] tracking-[0.2em] text-[#00D9FF] uppercase">
+          Next Step
+        </p>
+        <h2 className="font-display text-3xl font-semibold tracking-[-0.03em] text-[#F5F8FF] sm:text-5xl">
+          {headline}
+        </h2>
+        <p className="mx-auto max-w-2xl text-sm leading-relaxed text-[#8998AE] sm:text-base">
+          {description}
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <Link
+            href={primaryHref}
+            data-cursor="interactive"
+            className="inline-flex h-12 items-center gap-2 rounded-full bg-[#087FFF] px-7 text-xs font-semibold tracking-[0.08em] text-[#F5F8FF] uppercase shadow-[0_0_28px_rgba(8,127,255,0.34)] transition-all hover:bg-[#1A8BFF]"
+          >
+            <span>{primaryLabel}</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <a
+            href={buildWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="interactive"
+            className="inline-flex h-12 items-center gap-2 rounded-full border border-[#8998AE]/25 bg-[#0B1220]/80 px-7 text-xs font-semibold tracking-[0.08em] text-[#F5F8FF] uppercase transition-colors hover:border-[#00D9FF]/55"
+          >
+            <MessageCircle className="h-4 w-4 text-[#00D9FF]" aria-hidden="true" />
+            <span>WhatsApp Chat</span>
+          </a>
         </div>
-
-        <ul className="grid grid-cols-1 gap-3 border-t border-[#1F1B16]/10 pt-6 text-xs font-medium text-[#1F1B16] sm:grid-cols-2 lg:grid-cols-4">
-          {GUARANTEES.map((item) => (
-            <li key={item} className="flex items-center gap-2">
-              <Check className="h-4 w-4 shrink-0 text-[#1D4ED8]" strokeWidth={2} aria-hidden="true" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

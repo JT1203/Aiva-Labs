@@ -12,21 +12,23 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <section className="bg-[#F7F4EE] py-16 sm:py-24">
+    <section className="bg-[#05070B] pt-32 pb-24 sm:pt-36">
       <div className="mx-auto max-w-4xl px-6 lg:px-8 space-y-8">
-        <div className="space-y-3 border-b border-[#1F1B16]/10 pb-8">
-          <p className="text-xs font-medium text-[#1D4ED8]">Legal</p>
-          <h1 className="font-display text-3xl font-medium tracking-[-0.025em] text-[#1F1B16] sm:text-4xl">
+        <div className="space-y-3 border-b border-[#8998AE]/15 pb-8">
+          <p className="font-mono text-[11px] tracking-[0.2em] text-[#00D9FF] uppercase">
+            Legal
+          </p>
+          <h1 className="font-display text-3xl font-semibold tracking-[-0.025em] text-[#F5F8FF] sm:text-4xl">
             Privacy Policy
           </h1>
-          <p className="text-sm text-[#575046]">
+          <p className="text-sm text-[#8998AE]">
             Effective for {SITE_CONFIG.legalName} ({SITE_CONFIG.tagline})
           </p>
         </div>
 
-        <div className="space-y-6 text-sm sm:text-base leading-relaxed text-[#575046]">
+        <div className="space-y-6 text-sm sm:text-base leading-relaxed text-[#8998AE]">
           <section className="space-y-2">
-            <h2 className="font-display text-xl font-medium text-[#1F1B16]">
+            <h2 className="font-display text-xl font-medium text-[#F5F8FF]">
               1. Information We Collect
             </h2>
             <p>
@@ -39,7 +41,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-display text-xl font-medium text-[#1F1B16]">
+            <h2 className="font-display text-xl font-medium text-[#F5F8FF]">
               2. How We Use Your Information
             </h2>
             <p>
@@ -52,7 +54,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-display text-xl font-medium text-[#1F1B16]">
+            <h2 className="font-display text-xl font-medium text-[#F5F8FF]">
               3. Communication Channels &amp; Optional Analytics
             </h2>
             <p>
@@ -65,7 +67,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-display text-xl font-medium text-[#1F1B16]">
+            <h2 className="font-display text-xl font-medium text-[#F5F8FF]">
               4. Data Security &amp; Retention
             </h2>
             <p>
@@ -77,7 +79,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-display text-xl font-medium text-[#1F1B16]">
+            <h2 className="font-display text-xl font-medium text-[#F5F8FF]">
               5. Contact Regarding Privacy
             </h2>
             <p>

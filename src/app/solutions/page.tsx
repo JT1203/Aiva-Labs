@@ -16,16 +16,16 @@ export const metadata: Metadata = {
 export default function SolutionsPage() {
   return (
     <>
-      <section className="border-b border-[#1F1B16]/10 bg-[#F7F4EE] py-16 sm:py-24">
+      <section className="border-b border-[#8998AE]/15 bg-[#05070B] pt-32 pb-20 sm:pt-36 sm:pb-24">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-medium text-[#1D4ED8]">
-              By industry
+            <p className="font-mono text-[11px] tracking-[0.2em] text-[#00D9FF] uppercase">
+              By Industry
             </p>
-            <h1 className="font-display text-4xl font-medium tracking-[-0.03em] text-[#1F1B16] sm:text-5xl">
+            <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] text-[#F5F8FF] sm:text-5xl">
               Systems shaped around how your business actually runs
             </h1>
-            <p className="text-base leading-relaxed text-[#575046] sm:text-lg">
+            <p className="text-base leading-relaxed text-[#8998AE] sm:text-lg">
               Every industry has different daily bottlenecks. We build around
               your real workflow instead of forcing you into a generic template.
             </p>
@@ -33,37 +33,37 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      <section className="bg-[#F7F4EE] py-16 sm:py-20">
+      <section className="bg-[#060912] py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-6 lg:px-8 space-y-6">
           {DETAILED_SOLUTIONS.map((group) => (
             <div
               key={group.id}
-              className="rounded-2xl border border-[#1F1B16]/10 bg-white p-6 sm:p-8 lg:p-10 shadow-[0_1px_2px_rgba(31,27,22,0.04)]"
+              className="rounded-3xl border border-[#8998AE]/18 bg-[#0B1220]/70 p-6 sm:p-8 lg:p-10"
             >
               <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
                 <div className="lg:col-span-6 space-y-3">
-                  <span className="font-mono text-xs text-[#787065] tabular-nums">
+                  <span className="font-mono text-xs text-[#00D9FF] tabular-nums">
                     Solution {group.code}
                   </span>
-                  <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#1F1B16]">
+                  <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#F5F8FF]">
                     {group.title}
                   </h2>
-                  <p className="text-xs font-medium text-[#1D4ED8]">
+                  <p className="font-mono text-[11px] tracking-[0.1em] text-[#00D9FF]/85 uppercase">
                     {group.subtitle}
                   </p>
-                  <p className="pt-1 text-sm sm:text-base leading-relaxed text-[#575046]">
+                  <p className="pt-1 text-sm sm:text-base leading-relaxed text-[#8998AE]">
                     {group.description}
                   </p>
                 </div>
 
-                <div className="lg:col-span-6 space-y-5 border-t border-[#1F1B16]/10 pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
-                  <h3 className="text-xs font-medium text-[#787065]">
+                <div className="lg:col-span-6 space-y-5 border-t border-[#8998AE]/15 pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+                  <h3 className="font-mono text-[11px] tracking-[0.16em] text-[#8998AE] uppercase">
                     What we can include
                   </h3>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-[#1F1B16]">
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-[#DCE6F5]">
                     {group.features.map((feature) => (
                       <li key={feature} className="flex items-baseline gap-2.5">
-                        <span className="text-[#1D4ED8]" aria-hidden="true">
+                        <span className="text-[#00D9FF]" aria-hidden="true">
                           &mdash;
                         </span>
                         <span>{feature}</span>
@@ -73,14 +73,14 @@ export default function SolutionsPage() {
                   <div className="flex flex-wrap items-center gap-4 pt-2">
                     <Link
                       href="/contact"
-                      className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#1F1B16] px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#332D25]"
+                      className="inline-flex h-10 items-center gap-2 rounded-full bg-[#087FFF] px-5 text-xs font-semibold tracking-[0.06em] text-[#F5F8FF] uppercase transition-colors hover:bg-[#1A8BFF]"
                     >
                       Ask about this setup
-                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                     <Link
                       href={`/services/${group.recommendedServiceSlug}`}
-                      className="text-sm text-[#575046] underline decoration-[#1F1B16]/25 underline-offset-4 hover:text-[#1F1B16]"
+                      className="text-xs font-mono tracking-[0.1em] text-[#8998AE] uppercase hover:text-[#00D9FF]"
                     >
                       Related service
                     </Link>
@@ -92,27 +92,27 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      <section className="border-t border-[#1F1B16]/10 bg-white py-16 sm:py-20">
+      <section className="border-t border-[#8998AE]/15 bg-[#05070B] py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-6 lg:px-8 space-y-8">
           <div className="max-w-2xl space-y-2">
-            <p className="text-xs font-medium text-[#1D4ED8]">
-              More industries
+            <p className="font-mono text-[11px] tracking-[0.2em] text-[#00D9FF] uppercase">
+              More Industries
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#1F1B16]">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#F5F8FF]">
               Other businesses we build for
             </h2>
           </div>
 
-          <div className="grid gap-6 border-t border-[#1F1B16]/10 pt-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 border-t border-[#8998AE]/15 pt-8 sm:grid-cols-2 lg:grid-cols-3">
             {HOMEPAGE_INDUSTRIES.slice(5).map((item) => (
               <div
                 key={item.id}
-                className="rounded-xl border border-[#1F1B16]/10 bg-[#F7F4EE]/60 p-5 space-y-2"
+                className="rounded-2xl border border-[#8998AE]/15 bg-[#0B1220]/60 p-6 space-y-2"
               >
-                <h3 className="font-display text-lg font-medium text-[#1F1B16]">
+                <h3 className="font-display text-lg font-medium text-[#F5F8FF]">
                   {item.industry}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#575046]">
+                <p className="text-sm leading-relaxed text-[#8998AE]">
                   {item.summary}
                 </p>
               </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AivaLogo } from "@/components/AivaLogo";
 import { SERVICES } from "@/data/services";
+import { PORTFOLIO_PROJECTS } from "@/data/work";
 import { PRIMARY_NAV, SITE_CONFIG, buildWhatsAppUrl } from "@/data/site";
 
 export function Footer() {
@@ -85,14 +86,16 @@ export function Footer() {
           <div className="lg:col-span-3 space-y-3">
             <h2 className="text-xs font-medium text-[#787065]">Work &amp; legal</h2>
             <ul className="space-y-2 text-sm">
-              <li>
-                <Link
-                  href="/work/jeel-elegant-surfaces"
-                  className="text-[#575046] transition-colors duration-150 hover:text-[#1F1B16]"
-                >
-                  Jeel Elegant Surfaces
-                </Link>
-              </li>
+              {PORTFOLIO_PROJECTS.map((project) => (
+                <li key={project.slug}>
+                  <Link
+                    href={`/work/${project.slug}`}
+                    className="text-[#575046] transition-colors duration-150 hover:text-[#1F1B16]"
+                  >
+                    {project.name}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <Link
                   href="/privacy-policy"

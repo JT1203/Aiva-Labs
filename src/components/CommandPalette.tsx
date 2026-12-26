@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, MessageCircle, Phone, Search, X } from "lucide-react";
+import { ArrowRight, Search, X } from "lucide-react";
 import { SERVICES } from "@/data/services";
-import { PRIMARY_NAV, SITE_CONFIG, buildWhatsAppUrl } from "@/data/site";
+import { PORTFOLIO_PROJECTS } from "@/data/work";
+import { PRIMARY_NAV, SECONDARY_LINKS, buildWhatsAppUrl } from "@/data/site";
 
 interface CommandItem {
   id: string;
   label: string;
-  group: string;
-  action: () => void;
+  category: string;
+  href: string;
+  external?: boolean;
 }
 
 export function CommandPalette() {
@@ -18,55 +20,64 @@ export function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const items = useMemo<CommandItem[]>(() => {
-    const navItems: CommandItem[] = PRIMARY_NAV.map((n) => ({
-      id: `nav-${n.href}`,
-      label: n.label,
-      group: "Pages",
-      action: () => router.push(n.href),
-    }));
+    const pages: CommandItem[] = [
+      ...PRIMARY_NAV.map((n) => ({
+        id: `nav-${n.sectionId}`,
+        label: n.label,
+        category: "Section",
+        href: n.href,
+      })),
+      ...SECONDARY_LINKS.map((s) => ({
+        id: `sec-${s.href}`,
+        label: s.label,
+        category: "Page",
+        href: s.href,
+      })),
+      {
+        id: "contact-page",
+        label: "Start a Project (Enquiry Page)",
+        category: "Page",
+        href: "/contact",
+      },
+    ];
 
     const serviceItems: CommandItem[] = SERVICES.map((s) => ({
       id: `svc-${s.slug}`,
       label: s.title,
-      group: "Services",
-      action: () => router.push(`/services/${s.slug}`),
+      category: "Service",
+      href: `/services/${s.slug}`,
     }));
 
-    const quickActions: CommandItem[] = [
+    const projectItems: CommandItem[] = PORTFOLIO_PROJECTS.map((p) => ({
+      id: `prj-${p.slug}`,
+      label: p.name,
+      category: "Project",
+      href: `/work/${p.slug}`,
+    }));
+
+    const actions: CommandItem[] = [
       {
-        id: "act-jeel",
-        label: "Jeel Elegant Surfaces case study",
-        group: "Work",
-        action: () => router.push("/work/jeel-elegant-surfaces"),
-      },
-      {
-        id: "act-wa",
-        label: "Chat on WhatsApp",
-        group: "Direct",
-        action: () => window.open(buildWhatsAppUrl(), "_blank", "noopener,noreferrer"),
-      },
-      {
-        id: "act-call",
-        label: `Call ${SITE_CONFIG.phoneDisplay}`,
-        group: "Direct",
-        action: () => {
-          window.location.href = SITE_CONFIG.phoneHref;
-        },
+        id: "act-whatsapp",
+        label: "Message AIVA Labs on WhatsApp",
+        category: "Action",
+        href: buildWhatsAppUrl(),
+        external: true,
       },
     ];
 
-    return [...navItems, ...serviceItems, ...quickActions];
-  }, [router]);
+    return [...pages, ...serviceItems, ...projectItems, ...actions];
+  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return items;
     return items.filter(
-      (i) =>
-        i.label.toLowerCase().includes(q) ||
-        i.group.toLowerCase().includes(q)
+      (item) =>
+        item.label.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q)
     );
   }, [items, query]);
 
@@ -74,130 +85,139 @@ export function CommandPalette() {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setOpen((prev) => !prev);
-        setQuery("");
-        setActiveIndex(0);
+        setOpen((prev) => {
+          const next = !prev;
+          if (next) {
+            setQuery("");
+            setActiveIndex(0);
+          }
+          return next;
+        });
       } else if (e.key === "Escape") {
         setOpen(false);
       }
     };
-
-    const onOpenEvent = () => {
-      setOpen(true);
+    const onCustomOpen = () => {
       setQuery("");
       setActiveIndex(0);
+      setOpen(true);
     };
 
     window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("aiva:open-cmd", onOpenEvent);
+    window.addEventListener("aiva:open-cmd", onCustomOpen);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("aiva:open-cmd", onOpenEvent);
+      window.removeEventListener("aiva:open-cmd", onCustomOpen);
     };
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
+    if (open) {
+      const id = setTimeout(() => inputRef.current?.focus(), 20);
+      return () => clearTimeout(id);
+    }
   }, [open]);
+
+  function selectItem(item: CommandItem) {
+    setOpen(false);
+    if (item.external) {
+      window.open(item.href, "_blank", "noopener,noreferrer");
+    } else {
+      router.push(item.href);
+    }
+  }
+
+  function onInputKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % Math.max(1, filtered.length));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActiveIndex(
+        (prev) =>
+          (prev - 1 + Math.max(1, filtered.length)) %
+          Math.max(1, filtered.length)
+      );
+    } else if (e.key === "Enter" && filtered[activeIndex]) {
+      e.preventDefault();
+      selectItem(filtered[activeIndex]);
+    }
+  }
 
   if (!open) return null;
 
-  const safeIndex = Math.min(activeIndex, Math.max(0, filtered.length - 1));
-
-  const runItem = (item: CommandItem) => {
-    setOpen(false);
-    item.action();
-  };
-
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#1F1B16]/45 px-4 pt-[12vh] backdrop-blur-sm"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) setOpen(false);
-      }}
       role="dialog"
       aria-modal="true"
       aria-label="Quick navigation"
+      className="fixed inset-0 z-[100] flex items-start justify-center bg-[#05070B]/75 px-4 pt-24 backdrop-blur-md"
+      onClick={() => setOpen(false)}
     >
-      <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#1F1B16]/15 bg-white shadow-2xl">
-        <div className="flex items-center gap-2.5 border-b border-[#1F1B16]/10 px-4 py-3">
-          <Search className="h-4 w-4 text-[#787065]" strokeWidth={1.5} aria-hidden="true" />
+      <div
+        className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#00D9FF]/25 bg-[#0B1220] shadow-[0_32px_90px_rgba(0,0,0,0.8)]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center gap-3 border-b border-[#8998AE]/15 px-4 py-3.5">
+          <Search
+            className="h-4 w-4 text-[#00D9FF]"
+            strokeWidth={1.6}
+            aria-hidden="true"
+          />
           <input
+            ref={inputRef}
             type="text"
-            autoFocus
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
               setActiveIndex(0);
             }}
-            onKeyDown={(e) => {
-              if (!filtered.length) return;
-              if (e.key === "ArrowDown") {
-                e.preventDefault();
-                setActiveIndex((i) => (i + 1) % filtered.length);
-              } else if (e.key === "ArrowUp") {
-                e.preventDefault();
-                setActiveIndex((i) => (i - 1 + filtered.length) % filtered.length);
-              } else if (e.key === "Enter") {
-                e.preventDefault();
-                runItem(filtered[safeIndex]);
-              }
-            }}
-            placeholder="Search pages and services"
-            className="flex-1 bg-transparent text-sm text-[#1F1B16] placeholder-[#787065] focus:outline-none"
+            onKeyDown={onInputKeyDown}
+            placeholder="Jump to a section, service, or project..."
+            className="flex-1 bg-transparent text-sm text-[#F5F8FF] placeholder-[#8998AE] focus:outline-none"
           />
           <button
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Close quick navigation"
-            className="rounded-md p-1 text-[#787065] hover:text-[#1F1B16]"
+            className="rounded-lg p-1 text-[#8998AE] hover:bg-[#05070B] hover:text-[#F5F8FF]"
           >
-            <X className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <ul className="max-h-80 overflow-y-auto p-1.5" role="listbox">
+        <div className="max-h-80 overflow-y-auto p-2">
           {filtered.length === 0 ? (
-            <li className="px-4 py-8 text-center text-xs text-[#787065]">
-              No matching pages or services
-            </li>
+            <p className="px-3 py-8 text-center text-sm text-[#8998AE]">
+              No matching pages or projects found.
+            </p>
           ) : (
             filtered.map((item, idx) => {
-              const selected = idx === safeIndex;
+              const active = idx === activeIndex;
               return (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    onMouseEnter={() => setActiveIndex(idx)}
-                    onClick={() => runItem(item)}
-                    className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors duration-150 ${
-                      selected
-                        ? "bg-[#EFE9DF] text-[#1F1B16]"
-                        : "text-[#575046] hover:text-[#1F1B16]"
-                    }`}
-                  >
-                    <span className="flex items-center gap-2.5">
-                      {item.id === "act-wa" ? (
-                        <MessageCircle className="h-4 w-4 shrink-0 text-[#787065]" strokeWidth={1.5} aria-hidden="true" />
-                      ) : item.id === "act-call" ? (
-                        <Phone className="h-4 w-4 shrink-0 text-[#787065]" strokeWidth={1.5} aria-hidden="true" />
-                      ) : (
-                        <ArrowUpRight className="h-4 w-4 shrink-0 text-[#787065]" strokeWidth={1.5} aria-hidden="true" />
-                      )}
-                      <span>{item.label}</span>
+                <button
+                  key={item.id}
+                  type="button"
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  onClick={() => selectItem(item)}
+                  className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm transition-colors ${
+                    active
+                      ? "bg-[#087FFF]/20 text-[#F5F8FF]"
+                      : "text-[#8998AE] hover:bg-[#05070B]/60 hover:text-[#F5F8FF]"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="w-16 font-mono text-[10px] tracking-[0.12em] text-[#00D9FF]/80 uppercase">
+                      {item.category}
                     </span>
-                    <span className="font-mono text-xs text-[#787065]">
-                      {item.group}
-                    </span>
-                  </button>
-                </li>
+                    <span className="font-medium">{item.label}</span>
+                  </div>
+                  <ArrowRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
+                </button>
               );
             })
           )}
-        </ul>
+        </div>
       </div>
     </div>
   );

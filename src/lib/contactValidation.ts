@@ -1,4 +1,9 @@
 export const CONTACT_SERVICE_OPTIONS = [
+  "Website & Web App Development",
+  "AI Solutions & Integration",
+  "Business Automation",
+  "UI/UX & Digital Experiences",
+  "Custom Software Solutions",
   "Website Development",
   "AI Automation",
   "Custom Software",

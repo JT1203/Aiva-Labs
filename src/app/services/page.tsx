@@ -5,7 +5,7 @@ import { SERVICES } from "@/data/services";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 
 export const metadata: Metadata = {
-  title: "What We Build | Website Development, AI Automation & Custom Software",
+  title: "Services | Website Development, AI Automation & Custom Software",
   description:
     "Explore AIVA Labs services: website development, AI and workflow automation, custom software, business management solutions, data analytics, and technical maintenance.",
   alternates: {
@@ -16,58 +16,64 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <section className="border-b border-[#1F1B16]/10 bg-[#F7F4EE] py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+      <section className="relative overflow-hidden border-b border-[#8998AE]/15 bg-[#05070B] pt-32 pb-20 sm:pt-36 sm:pb-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 right-1/4 h-[400px] w-[600px] rounded-full bg-[#087FFF]/12 blur-[140px]"
+        />
+        <div className="relative mx-auto max-w-6xl px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-medium text-[#1D4ED8]">What we build</p>
-            <h1 className="font-display text-4xl font-medium tracking-[-0.03em] text-[#1F1B16] sm:text-5xl">
-              Clear, custom-built digital tools for your business
+            <p className="font-mono text-[11px] tracking-[0.2em] text-[#00D9FF] uppercase">
+              Capabilities
+            </p>
+            <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] text-[#F5F8FF] sm:text-5xl">
+              Custom-built digital systems engineered around your goals
             </h1>
-            <p className="text-base leading-relaxed text-[#575046] sm:text-lg">
-              Every project is planned around how your team actually works—no
-              bloated templates or features you don&apos;t need.
+            <p className="text-base leading-relaxed text-[#8998AE] sm:text-lg">
+              Every project is architected around how your team actually works —
+              zero bloated templates or unnecessary complexity.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="bg-[#F7F4EE] py-16 sm:py-20">
+      <section className="bg-[#060912] py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-6 lg:px-8 space-y-6">
           {SERVICES.map((service) => (
             <div
               key={service.slug}
-              className="rounded-2xl border border-[#1F1B16]/10 bg-white p-6 sm:p-8 lg:p-10 shadow-[0_1px_2px_rgba(31,27,22,0.04)]"
+              className="rounded-3xl border border-[#8998AE]/18 bg-[#0B1220]/70 p-6 sm:p-8 lg:p-10 transition-colors hover:border-[#00D9FF]/35"
             >
               <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
                 <div className="lg:col-span-5 space-y-4">
-                  <span className="font-mono text-xs text-[#787065] tabular-nums">
+                  <span className="font-mono text-xs text-[#00D9FF] tabular-nums">
                     {service.code} / {service.shortTitle}
                   </span>
-                  <h2 className="font-display text-2xl font-medium text-[#1F1B16] sm:text-3xl">
+                  <h2 className="font-display text-2xl font-semibold text-[#F5F8FF] sm:text-3xl">
                     {service.title}
                   </h2>
-                  <p className="text-sm sm:text-base leading-relaxed text-[#575046]">
+                  <p className="text-sm sm:text-base leading-relaxed text-[#8998AE]">
                     {service.overview}
                   </p>
                   <div className="pt-2">
                     <Link
                       href={`/services/${service.slug}`}
-                      className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#1F1B16] px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#332D25]"
+                      className="inline-flex h-10 items-center gap-2 rounded-full bg-[#087FFF] px-5 text-xs font-semibold tracking-[0.08em] text-[#F5F8FF] uppercase transition-colors hover:bg-[#1A8BFF]"
                     >
-                      See what&apos;s included
-                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                      Explore service
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
 
-                <div className="lg:col-span-7 border-t border-[#1F1B16]/10 pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
-                  <h3 className="text-xs font-medium text-[#787065] mb-4">
+                <div className="lg:col-span-7 border-t border-[#8998AE]/15 pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+                  <h3 className="font-mono text-[11px] tracking-[0.16em] text-[#8998AE] uppercase mb-4">
                     What we deliver
                   </h3>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-[#1F1B16]">
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm text-[#DCE6F5]">
                     {service.capabilities.map((cap) => (
                       <li key={cap} className="flex items-baseline gap-2.5">
-                        <span className="text-[#1D4ED8]" aria-hidden="true">
+                        <span className="text-[#00D9FF]" aria-hidden="true">
                           &mdash;
                         </span>
                         <span>{cap}</span>

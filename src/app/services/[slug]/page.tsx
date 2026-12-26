@@ -70,26 +70,26 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
 
-      <section className="border-b border-[#1F1B16]/10 bg-[#F7F4EE] py-16 sm:py-24">
+      <section className="border-b border-[#8998AE]/15 bg-[#05070B] pt-32 pb-16 sm:pt-36 sm:pb-24">
         <div className="mx-auto max-w-6xl px-6 lg:px-8 space-y-8">
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 text-xs font-medium text-[#575046] hover:text-[#1F1B16] transition-colors duration-150"
+            className="inline-flex items-center gap-2 font-mono text-xs text-[#8998AE] uppercase tracking-[0.12em] hover:text-[#00D9FF] transition-colors"
           >
-            <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             All services
           </Link>
 
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8 space-y-4">
-              <span className="text-xs font-medium text-[#1D4ED8] tabular-nums">
+              <span className="font-mono text-xs tracking-[0.18em] text-[#00D9FF] uppercase tabular-nums">
                 Service {service.code}
               </span>
-              <h1 className="font-display text-4xl font-medium tracking-[-0.03em] text-[#1F1B16] sm:text-5xl">
+              <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] text-[#F5F8FF] sm:text-5xl">
                 {service.title}
               </h1>
-              <p className="text-lg text-[#1F1B16]">{service.tagline}</p>
-              <p className="max-w-3xl text-base leading-relaxed text-[#575046]">
+              <p className="text-lg text-[#DCE6F5]">{service.tagline}</p>
+              <p className="max-w-3xl text-base leading-relaxed text-[#8998AE]">
                 {service.overview}
               </p>
             </div>
@@ -97,26 +97,26 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <div className="lg:col-span-4 flex lg:justify-end">
               <Link
                 href={`/contact?service=${encodeURIComponent(service.shortTitle)}`}
-                className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#1F1B16] px-6 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#332D25] active:scale-[0.98]"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-[#087FFF] px-6 text-xs font-semibold tracking-[0.08em] text-[#F5F8FF] uppercase shadow-[0_0_24px_rgba(8,127,255,0.34)] transition-colors hover:bg-[#1A8BFF]"
               >
                 Discuss {service.shortTitle}
-                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-white py-16 sm:py-20 border-b border-[#1F1B16]/10">
+      <section className="border-b border-[#8998AE]/15 bg-[#060912] py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-6 lg:px-8 grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-6 rounded-2xl border border-[#1F1B16]/10 bg-[#F7F4EE]/60 p-6 sm:p-8 space-y-6">
-            <h2 className="font-display text-2xl font-medium text-[#1F1B16]">
+          <div className="lg:col-span-6 rounded-3xl border border-[#8998AE]/18 bg-[#0B1220]/70 p-6 sm:p-8 space-y-6">
+            <h2 className="font-display text-2xl font-semibold text-[#F5F8FF]">
               What&apos;s included
             </h2>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 border-t border-[#1F1B16]/10 pt-5 text-sm text-[#1F1B16]">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 border-t border-[#8998AE]/15 pt-5 text-sm text-[#DCE6F5]">
               {service.capabilities.map((cap) => (
                 <li key={cap} className="flex items-baseline gap-2.5">
-                  <span className="text-[#1D4ED8]" aria-hidden="true">
+                  <span className="text-[#00D9FF]" aria-hidden="true">
                     &mdash;
                   </span>
                   <span>{cap}</span>
@@ -125,15 +125,15 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             </ul>
           </div>
 
-          <div className="lg:col-span-6 rounded-2xl border border-[#1F1B16]/10 bg-[#F7F4EE]/60 p-6 sm:p-8 space-y-6">
-            <h2 className="font-display text-2xl font-medium text-[#1F1B16]">
+          <div className="lg:col-span-6 rounded-3xl border border-[#8998AE]/18 bg-[#0B1220]/70 p-6 sm:p-8 space-y-6">
+            <h2 className="font-display text-2xl font-semibold text-[#F5F8FF]">
               What you receive
             </h2>
-            <ul className="divide-y divide-[#1F1B16]/10 border-t border-[#1F1B16]/10">
+            <ul className="divide-y divide-[#8998AE]/15 border-t border-[#8998AE]/15">
               {service.deliverables.map((item) => (
                 <li
                   key={item}
-                  className="py-4 text-sm sm:text-base leading-relaxed text-[#575046]"
+                  className="py-4 text-sm sm:text-base leading-relaxed text-[#8998AE]"
                 >
                   {item}
                 </li>
@@ -143,23 +143,28 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         </div>
       </section>
 
-      <section className="bg-[#F7F4EE] py-16 sm:py-20">
+      <section className="bg-[#05070B] py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-6 lg:px-8 space-y-12">
           <div className="space-y-8">
             <div className="max-w-2xl space-y-2">
-              <p className="text-xs font-medium text-[#1D4ED8]">Real-world examples</p>
-              <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#1F1B16]">
+              <p className="font-mono text-[11px] tracking-[0.2em] text-[#00D9FF] uppercase">
+                Real-world examples
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#F5F8FF]">
                 How businesses use {service.shortTitle}
               </h2>
             </div>
 
-            <div className="grid gap-8 border-t border-[#1F1B16]/10 pt-8 md:grid-cols-3">
+            <div className="grid gap-6 border-t border-[#8998AE]/15 pt-8 md:grid-cols-3">
               {service.useCases.map((useCase) => (
-                <div key={useCase.title} className="space-y-2">
-                  <h3 className="font-display text-lg font-medium text-[#1F1B16]">
+                <div
+                  key={useCase.title}
+                  className="rounded-2xl border border-[#8998AE]/15 bg-[#0B1220]/60 p-6 space-y-2"
+                >
+                  <h3 className="font-display text-lg font-medium text-[#F5F8FF]">
                     {useCase.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-[#575046]">
+                  <p className="text-sm leading-relaxed text-[#8998AE]">
                     {useCase.detail}
                   </p>
                 </div>
@@ -167,8 +172,8 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             </div>
           </div>
 
-          <div className="border-t border-[#1F1B16]/10 pt-12 space-y-6">
-            <h2 className="font-display text-xl font-medium text-[#1F1B16]">
+          <div className="border-t border-[#8998AE]/15 pt-12 space-y-6">
+            <h2 className="font-display text-xl font-medium text-[#F5F8FF]">
               Other services from AIVA Labs
             </h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -176,12 +181,12 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 <Link
                   key={item.slug}
                   href={`/services/${item.slug}`}
-                  className="rounded-xl border border-[#1F1B16]/10 bg-white p-4 transition-colors duration-150 hover:border-[#1F1B16]/30"
+                  className="rounded-2xl border border-[#8998AE]/15 bg-[#0B1220]/60 p-4 transition-colors hover:border-[#00D9FF]/45"
                 >
-                  <span className="font-mono text-xs text-[#787065] tabular-nums">
+                  <span className="font-mono text-xs text-[#00D9FF] tabular-nums">
                     {item.code}
                   </span>
-                  <p className="mt-1 font-display text-sm font-medium text-[#1F1B16]">
+                  <p className="mt-1 font-display text-sm font-medium text-[#F5F8FF]">
                     {item.shortTitle}
                   </p>
                 </Link>

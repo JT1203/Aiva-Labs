@@ -1,0 +1,37 @@
+"use client";
+
+import { useState } from "react";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { AboutSection } from "@/components/sections/AboutSection";
+import { ServicesSection } from "@/components/sections/ServicesSection";
+import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { ProcessSection } from "@/components/sections/ProcessSection";
+import { ContactSection } from "@/components/sections/ContactSection";
+
+export function HomeExperience() {
+  const [selectedService, setSelectedService] = useState<string>("");
+
+  const handleEnquireService = (serviceTitle: string) => {
+    setSelectedService(serviceTitle);
+    const contactEl = document.getElementById("contact");
+    if (!contactEl) return;
+    const lenis = (
+      window as unknown as {
+        __lenis?: { scrollTo: (el: HTMLElement) => void };
+      }
+    ).__lenis;
+    if (lenis) lenis.scrollTo(contactEl);
+    else contactEl.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <>
+      <HeroSection />
+      <AboutSection />
+      <ServicesSection onEnquireService={handleEnquireService} />
+      <ProjectsSection />
+      <ProcessSection />
+      <ContactSection selectedService={selectedService} />
+    </>
+  );
+}
