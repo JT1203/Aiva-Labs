@@ -330,7 +330,7 @@ export function ProjectGallery({ projects, onInspect }: ProjectGalleryProps) {
       </div>
 
       {/* Quick selector strip */}
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 sm:grid-cols-4">
         {projects.map((project, idx) => {
           const active = idx === activeIndex;
           return (
