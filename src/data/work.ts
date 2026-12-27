@@ -39,7 +39,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     id: "AIVA-PRJ-001",
     slug: "jeel-elegant-surfaces",
     name: "Jeel Elegant Surfaces",
-    industry: "Flooring & Interior Surface Solutions",
+    industry: "Flooring Services & Installation",
     category: "Business Website Development",
     developedBy: "AIVA Labs",
     location: "Rajkot, Gujarat",
@@ -78,9 +78,9 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       },
     ],
     shortDescription:
-      "A professional digital website for a flooring and interior surface solutions business, designed to showcase flooring products, simplify customer product exploration and generate direct business enquiries.",
+      "A professional business website for a flooring services and installation company, designed to showcase flooring categories, simplify product exploration, estimate installation costs, and generate direct customer enquiries.",
     overview:
-      "Jeel Elegant Surfaces supplies and installs residential and commercial flooring solutions in Rajkot, Gujarat—including wooden flooring, SPC flooring, gym rubber tiles, artificial grass, carpets, PVC planks and rolls, deck flooring, and wallpaper.",
+      "Jeel Elegant Surfaces supplies and installs residential and commercial flooring solutions in Rajkot, Gujarat—including wooden flooring, SPC flooring, gym rubber tiles, artificial grass, carpets, PVC planks and rolls, and deck flooring.",
     businessRequirements: [
       "Establish a credible online presence tailored to homeowners, gym operators, and interior projects in Rajkot and across Gujarat.",
       "Present a broad catalogue of surface categories clearly without overwhelming visitors.",
@@ -122,7 +122,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: "Digital QR Ordering & Management System",
     developedBy: "AIVA Labs",
     location: "Rajkot, Gujarat",
-    status: "Custom Web System · Prototype",
+    status: "Working Prototype",
     isPrototype: true,
     featured: true,
     logoPath: "/images/work/bajrang-logo.svg",
@@ -178,7 +178,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: "Role-Based Management Portal",
     developedBy: "AIVA Labs",
     location: "Rajkot, Gujarat",
-    status: "Role-Based Portal · Prototype",
+    status: "Working Prototype",
     isPrototype: true,
     featured: true,
     logoPath: "/images/work/hydrafit-logo.svg",

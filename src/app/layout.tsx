@@ -64,6 +64,7 @@ export const metadata: Metadata = {
     "custom software development",
     "AI solutions",
     "website development company in Rajkot",
+    "web developer Ahmedabad",
     "web developer Gujarat",
     "automation developer India",
     "Next.js development studio",
@@ -158,6 +159,7 @@ export default function RootLayout({
         },
         areaServed: [
           { "@type": "City", name: "Rajkot" },
+          { "@type": "City", name: "Ahmedabad" },
           { "@type": "State", name: "Gujarat" },
           { "@type": "Country", name: "India" },
           { "@type": "Country", name: "United States" },

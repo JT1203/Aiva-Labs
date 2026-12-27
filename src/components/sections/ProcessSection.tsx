@@ -85,10 +85,10 @@ export function ProcessSection() {
 
           <Reveal className="flex items-baseline gap-3 font-mono text-xs uppercase tracking-[0.14em]">
             <span className="text-[#73829A]">
-              Stage {JOURNEY_STAGES[activeIndex].step}
+              Stage {JOURNEY_STAGES[activeIndex].step} / 0{JOURNEY_STAGES.length}
             </span>
-            <span className="text-[#00D9FF] tabular-nums">
-              {displayPercent}% Complete
+            <span className="text-[#00D9FF]">
+              {JOURNEY_STAGES[activeIndex].title}
             </span>
           </Reveal>
         </div>
@@ -99,9 +99,9 @@ export function ProcessSection() {
               <ProcessEnergyScene progressRef={progressRef} />
             </LazyMount>
             <div className="pointer-events-none absolute inset-x-6 top-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#73829A]">
-              <span>Energy Conduit &middot; Stage {JOURNEY_STAGES[activeIndex].step}</span>
-              <span className="text-[#00D9FF] tabular-nums">
-                {displayPercent}% Complete
+              <span>Development Pipeline &middot; Stage {JOURNEY_STAGES[activeIndex].step}</span>
+              <span className="text-[#00D9FF]">
+                {JOURNEY_STAGES[activeIndex].title}
               </span>
             </div>
           </div>

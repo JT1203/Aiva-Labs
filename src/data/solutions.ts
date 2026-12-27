@@ -148,12 +148,12 @@ export const DETAILED_SOLUTIONS: DetailedSolutionGroup[] = [
     recommendedServiceSlug: "business-solutions",
   },
   {
-    id: "flooring-interior-solutions",
+    id: "flooring-solutions",
     code: "04",
-    title: "Flooring and interior solutions",
-    subtitle: "For flooring dealers, surface showrooms & interior suppliers",
+    title: "Flooring & surface installation solutions",
+    subtitle: "For flooring dealers, surface showrooms & installation teams",
     description:
-      "Purpose-built websites and interactive showroom tools that help customers compare materials, estimate project budgets, and request site visits.",
+      "Purpose-built websites and interactive showroom tools that help customers compare flooring materials, estimate installation costs, and request site visits.",
     features: [
       "Digital product catalogues",
       "Material visualizers",

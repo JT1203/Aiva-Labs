@@ -13,7 +13,9 @@ export const metadata: Metadata = {
     "AI automation",
     "custom software development",
     "website developer Rajkot",
+    "web development company Ahmedabad",
     "web development company Gujarat",
+    "AI development company India",
     "AIVA Labs",
   ],
   alternates: {

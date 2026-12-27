@@ -3,95 +3,143 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 
-const LETTERS = ["A", "I", "V", "A", " ", "L", "A", "B", "S"];
-
 /**
- * Brief (<1s) brand preloader with original logo, staggered letters, and curtain lift.
+ * Option 5 — Outlined Wordmark Fill + Horizontal Wipe →
+ * - Renders immediately on initial page load (zero hero flash)
+ * - Outlined giant "AIVA LABS" wordmark fills left-to-right in electric blue -> cyan
+ * - Subtle vertical scan line tracks the fill edge
+ * - Horizontal GPU wipe off-screen to the right (~1.6s total)
+ * - Respects prefers-reduced-motion
  */
 export function Preloader() {
-  const [phase, setPhase] = useState<"idle" | "showing" | "lifting" | "done">(
-    "idle"
+  const [phase, setPhase] = useState<"loading" | "ready" | "exiting" | "done">(
+    "loading"
   );
+  const [percent, setPercent] = useState(0);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPhase("done");
       return;
     }
-    try {
-      if (window.sessionStorage.getItem("aiva_preloaded_v2") === "1") {
-        return;
-      }
-      window.sessionStorage.setItem("aiva_preloaded_v2", "1");
-    } catch {
-      // Ignore storage errors
-    }
 
-    const startId = requestAnimationFrame(() => setPhase("showing"));
-    const liftId = window.setTimeout(() => setPhase("lifting"), 580);
-    const doneId = window.setTimeout(() => setPhase("done"), 980);
+    const startTime = performance.now();
+    const duration = 1050;
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - startTime) / duration);
+      // Smooth cubic ease-out
+      const eased = 1 - Math.pow(1 - t, 2.8);
+      setPercent(eased * 100);
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        setPercent(100);
+        setPhase("ready");
+      }
+    };
+    rafId = requestAnimationFrame(tick);
+
+    const exitTimer = window.setTimeout(() => setPhase("exiting"), 1180);
+    const doneTimer = window.setTimeout(() => setPhase("done"), 1720);
 
     return () => {
-      cancelAnimationFrame(startId);
-      window.clearTimeout(liftId);
-      window.clearTimeout(doneId);
+      cancelAnimationFrame(rafId);
+      window.clearTimeout(exitTimer);
+      window.clearTimeout(doneTimer);
     };
   }, []);
 
-  if (phase === "idle" || phase === "done") return null;
+  if (phase === "done") return null;
+
+  const isExiting = phase === "exiting";
+  const rounded = Math.round(percent);
 
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-[#05070B] transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
+      className={`fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[#05070B] px-6 transition-transform duration-[520ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
+        isExiting ? "pointer-events-none" : ""
+      }`}
       style={{
-        transform:
-          phase === "lifting" ? "translate3d(0, -100%, 0)" : "translate3d(0, 0, 0)",
+        transform: isExiting
+          ? "translate3d(100%, 0, 0)"
+          : "translate3d(0, 0, 0)",
       }}
     >
-      <div className="flex items-center gap-4 overflow-hidden">
+      {/* Subtle cyan leading edge line visible during horizontal wipe */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-[2px] bg-gradient-to-b from-[#087FFF] via-[#00D9FF] to-[#087FFF]" />
+
+      {/* Subtle background grid */}
+      <div className="bg-tech-grid pointer-events-none absolute inset-0 opacity-35" />
+
+      <div className="relative flex w-full max-w-5xl flex-col items-center gap-8 sm:gap-10">
+        {/* Original AIVA Labs circular logo mark */}
         <span
-          className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-[#00D9FF]/35 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          className="relative h-16 w-16 overflow-hidden rounded-full border border-[#00D9FF]/45 bg-[#05070B] transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] sm:h-20 sm:w-20"
           style={{
-            opacity: phase === "showing" || phase === "lifting" ? 1 : 0,
-            transform:
-              phase === "showing" || phase === "lifting"
-                ? "translate3d(0, 0, 0)"
-                : "translate3d(0, 12px, 0)",
+            transform: phase === "ready" ? "scale(1.06)" : "scale(1)",
           }}
         >
           <Image
             src="/brand/logo-nav.webp"
-            alt=""
-            width={36}
-            height={36}
+            alt="AIVA Labs"
+            width={80}
+            height={80}
+            priority
             unoptimized
             className="h-full w-full object-cover scale-[1.06]"
           />
         </span>
 
-        <div className="flex items-center font-display text-2xl font-bold tracking-[0.14em] text-[#F5F8FF] uppercase sm:text-3xl">
-          {LETTERS.map((char, idx) => (
+        {/* Giant outlined wordmark with left-to-right liquid blue-cyan fill */}
+        <div className="relative inline-block select-none leading-none">
+          {/* Base blueprint outline */}
+          <span
+            className="block whitespace-nowrap font-display text-[clamp(2.85rem,12.5vw,9.5rem)] font-bold tracking-[0.06em] uppercase text-transparent"
+            style={{
+              WebkitTextStroke: "1.5px rgba(245, 248, 255, 0.22)",
+            }}
+          >
+            AIVA LABS
+          </span>
+
+          {/* Electric blue -> cyan fill clipped left-to-right */}
+          <span
+            className="pointer-events-none absolute inset-0 block whitespace-nowrap bg-gradient-to-r from-[#087FFF] to-[#00D9FF] bg-clip-text font-display text-[clamp(2.85rem,12.5vw,9.5rem)] font-bold tracking-[0.06em] uppercase text-transparent will-change-[clip-path]"
+            style={{
+              clipPath: `inset(0 ${Math.max(0, 100 - percent).toFixed(2)}% 0 0)`,
+            }}
+          >
+            AIVA LABS
+          </span>
+
+          {/* Vertical cyan scan beam at fill edge */}
+          {rounded < 100 ? (
             <span
-              key={`${char}-${idx}`}
-              className={`inline-block overflow-hidden ${char === " " ? "w-3" : ""}`}
-            >
-              <span
-                className={`inline-block transition-[transform,opacity] duration-[360ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  idx >= 5 ? "font-medium text-[#00D9FF]" : ""
-                }`}
-                style={{
-                  transitionDelay: `${idx * 35}ms`,
-                  opacity: phase === "showing" || phase === "lifting" ? 1 : 0,
-                  transform:
-                    phase === "showing" || phase === "lifting"
-                      ? "translate3d(0, 0, 0)"
-                      : "translate3d(0, 105%, 0)",
-                }}
-              >
-                {char === " " ? "\u00A0" : char}
-              </span>
+              className="pointer-events-none absolute -top-2 -bottom-2 w-[2px] bg-[#00D9FF]/85 will-change-transform"
+              style={{
+                left: `${percent.toFixed(2)}%`,
+              }}
+            />
+          ) : null}
+        </div>
+
+        {/* Clean hairline progress rule + percentage readout */}
+        <div className="w-full max-w-xl space-y-3">
+          <div className="relative h-[2px] w-full overflow-hidden bg-[#F5F8FF]/12">
+            <div
+              className="h-full origin-left bg-gradient-to-r from-[#087FFF] to-[#00D9FF] will-change-transform"
+              style={{ transform: `scaleX(${percent / 100})` }}
+            />
+          </div>
+          <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-[#73829A]">
+            <span>{rounded < 100 ? "Filling Blueprint" : "Ready"}</span>
+            <span className="font-medium text-[#F5F8FF] tabular-nums">
+              {String(rounded).padStart(2, "0")}%
             </span>
-          ))}
+          </div>
         </div>
       </div>
     </div>
