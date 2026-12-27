@@ -5,9 +5,10 @@ import { SERVICES } from "@/data/services";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 
 export const metadata: Metadata = {
-  title: "Services | Website Development, AI Automation & Custom Software",
+  title:
+    "Website Development, AI Automation & Custom Web Application Services",
   description:
-    "Explore AIVA Labs services: website development, AI and workflow automation, custom software, business management solutions, data analytics, and technical maintenance.",
+    "Explore AIVA Labs services: website development, web application development, AI & business automation, custom software, management portals, data analytics, and maintenance.",
   alternates: {
     canonical: "/services",
   },

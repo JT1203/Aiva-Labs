@@ -5,9 +5,9 @@ import { DETAILED_SOLUTIONS, HOMEPAGE_INDUSTRIES } from "@/data/solutions";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 
 export const metadata: Metadata = {
-  title: "By Industry | Digital Systems by Business Type",
+  title: "Industry Solutions — Automation & Web Applications by Business Type",
   description:
-    "Explore digital solutions from AIVA Labs for restaurants, gyms, salons, flooring businesses, retail, healthcare, and general businesses.",
+    "Tailored website development, QR ordering apps, gym portals, and workflow automation for restaurants, gyms, salons, flooring showrooms, retail, and healthcare.",
   alternates: {
     canonical: "/solutions",
   },

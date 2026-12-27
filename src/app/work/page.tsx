@@ -4,9 +4,9 @@ import { PortfolioPreviewFrame } from "@/components/PortfolioPreviewFrame";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 
 export const metadata: Metadata = {
-  title: "Selected Projects | Our Work",
+  title: "Portfolio — Websites, Web Applications & Automation Systems",
   description:
-    "Explore live websites and working prototype systems built by AIVA Labs — including Shyam Agencies, Jeel Elegant Surfaces, Bajrang Restaurant, and HydraFit Gym.",
+    "Explore verified websites, QR ordering apps, role-based gym portals, and export catalogues built by AIVA Labs in Rajkot, Gujarat.",
   alternates: {
     canonical: "/work",
   },

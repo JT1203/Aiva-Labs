@@ -48,19 +48,42 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
   const otherServices = SERVICES.filter((s) => s.slug !== service.slug);
 
+  const baseUrl = SITE_CONFIG.siteUrl.replace(/\/$/, "");
   const serviceJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: service.title,
-    description: service.seoDescription,
-    provider: {
-      "@type": "Organization",
-      name: SITE_CONFIG.name,
-      url: SITE_CONFIG.siteUrl,
-      telephone: SITE_CONFIG.phoneDisplay,
-    },
-    areaServed: ["IN", "US", "GB"],
-    serviceType: service.capabilities,
+    "@graph": [
+      {
+        "@type": "Service",
+        name: service.title,
+        description: service.seoDescription,
+        provider: {
+          "@type": "Organization",
+          name: SITE_CONFIG.name,
+          url: baseUrl,
+          telephone: SITE_CONFIG.phoneDisplay,
+        },
+        areaServed: ["IN", "US", "GB"],
+        serviceType: service.capabilities,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Services",
+            item: `${baseUrl}/services`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: service.title,
+            item: `${baseUrl}/services/${service.slug}`,
+          },
+        ],
+      },
+    ],
   };
 
   return (

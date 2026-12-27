@@ -3,9 +3,9 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { SITE_CONFIG, buildWhatsAppUrl } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Start a Project | Contact AIVA Labs",
+  title: "Contact AIVA Labs — Start a Website, App or Automation Project",
   description:
-    "Start a project with AIVA Labs. Share your website, custom software, AI, or automation requirements or message directly on WhatsApp.",
+    "Hire AIVA Labs for website development, custom web applications, AI solutions, or business automation. Email aivalabs523@gmail.com or chat on WhatsApp.",
   alternates: {
     canonical: "/contact",
   },

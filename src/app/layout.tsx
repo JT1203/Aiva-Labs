@@ -44,48 +44,72 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
-    default: "AIVA Labs | AI-Powered Digital Innovation Studio",
+    default:
+      "AIVA Labs — Website Development, AI Automation & Custom Web Applications",
     template: "%s | AIVA Labs",
   },
   description:
-    "AIVA Labs transforms ambitious ideas into intelligent digital experiences through AI solutions, web development, custom software, and business automation.",
+    "AIVA Labs builds custom business websites, web applications, AI & business automation workflows, and tailored software from Rajkot, Gujarat for clients across India, USA, and UK.",
+  applicationName: SITE_CONFIG.name,
+  category: "Technology & Software Development",
   authors: [{ name: SITE_CONFIG.founder, url: SITE_CONFIG.siteUrl }],
   creator: SITE_CONFIG.legalName,
   publisher: SITE_CONFIG.legalName,
   keywords: [
     "AIVA Labs",
-    "AI digital innovation studio",
+    "website development",
+    "web application development",
+    "business automation",
     "AI automation agency",
-    "Web development studio",
-    "Custom software development",
-    "Business automation",
+    "custom software development",
+    "AI solutions",
+    "website development company in Rajkot",
+    "web developer Gujarat",
+    "automation developer India",
+    "Next.js development studio",
     "UI/UX design",
     "Jeel Talsaniya",
-    "Rajkot Gujarat",
   ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
+    alternateLocale: ["en_US", "en_GB"],
     url: SITE_CONFIG.siteUrl,
     siteName: SITE_CONFIG.name,
-    title: "AIVA Labs | We Build The Future Of Digital",
+    title:
+      "AIVA Labs — Website Development, AI Automation & Custom Web Applications",
     description:
-      "Intelligence. Innovation. Impact. AI-powered web engineering, automation, and immersive digital experiences.",
+      "Custom websites, web applications, AI & business automation, and tailored software engineered by AIVA Labs for India, USA & UK.",
     images: [
       {
         url: "/images/og-preview.jpg",
         width: 1200,
         height: 630,
-        alt: "AIVA Labs — We Build The Future Of Digital",
+        alt: "AIVA Labs — Website Development, AI Automation & Custom Web Applications",
         type: "image/jpeg",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AIVA Labs | We Build The Future Of Digital",
+    title:
+      "AIVA Labs — Website Development, AI Automation & Custom Web Applications",
     description:
-      "Intelligence. Innovation. Impact. AI-powered web engineering, automation, and immersive digital experiences.",
+      "Custom websites, web applications, AI & business automation, and tailored software engineered by AIVA Labs.",
     images: ["/images/og-preview.jpg"],
   },
   verification: gscVerification
@@ -100,38 +124,125 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const organizationJsonLd = {
+  const baseUrl = SITE_CONFIG.siteUrl.replace(/\/$/, "");
+  const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: SITE_CONFIG.name,
-    founder: {
-      "@type": "Person",
-      name: SITE_CONFIG.founder,
-    },
-    url: SITE_CONFIG.siteUrl,
-    logo: `${SITE_CONFIG.siteUrl.replace(/\/$/, "")}/brand/logo.png`,
-    description: SITE_CONFIG.description,
-    slogan: SITE_CONFIG.tagline,
-    telephone: SITE_CONFIG.phoneDisplay,
-    ...(SITE_CONFIG.optionalEmail ? { email: SITE_CONFIG.optionalEmail } : {}),
-    areaServed: ["IN", "US", "GB"],
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Rajkot",
-      addressRegion: "Gujarat",
-      addressCountry: "IN",
-    },
-    contactPoint: [
+    "@graph": [
       {
-        "@type": "ContactPoint",
+        "@type": ["Organization", "ProfessionalService"],
+        "@id": `${baseUrl}/#organization`,
+        name: SITE_CONFIG.name,
+        legalName: SITE_CONFIG.legalName,
+        url: baseUrl,
+        logo: `${baseUrl}/brand/logo.png`,
+        image: `${baseUrl}/images/og-preview.jpg`,
+        description:
+          "AIVA Labs provides website development, web application development, AI solutions, business automation, custom software development, and data analytics dashboards.",
+        slogan: SITE_CONFIG.tagline,
+        founder: {
+          "@type": "Person",
+          name: SITE_CONFIG.founder,
+        },
         telephone: SITE_CONFIG.phoneDisplay,
-        contactType: "customer service",
-        availableLanguage: ["English", "Hindi", "Gujarati"],
+        ...(SITE_CONFIG.optionalEmail ? { email: SITE_CONFIG.optionalEmail } : {}),
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Rajkot",
+          addressRegion: "Gujarat",
+          addressCountry: "IN",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 22.3039,
+          longitude: 70.8022,
+        },
+        areaServed: [
+          { "@type": "City", name: "Rajkot" },
+          { "@type": "State", name: "Gujarat" },
+          { "@type": "Country", name: "India" },
+          { "@type": "Country", name: "United States" },
+          { "@type": "Country", name: "United Kingdom" },
+        ],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "AIVA Labs Digital Services",
+          itemListElement: [
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Website Development",
+                url: `${baseUrl}/services/web-development`,
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "AI & Workflow Automation",
+                url: `${baseUrl}/services/ai-automation`,
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Custom Software & Web Application Development",
+                url: `${baseUrl}/services/custom-software`,
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Business Management Solutions",
+                url: `${baseUrl}/services/business-solutions`,
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Data Analytics & Dashboards",
+                url: `${baseUrl}/services/data-analytics`,
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Website Maintenance & Technical Support",
+                url: `${baseUrl}/services/maintenance`,
+              },
+            },
+          ],
+        },
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            telephone: SITE_CONFIG.phoneDisplay,
+            ...(SITE_CONFIG.optionalEmail
+              ? { email: SITE_CONFIG.optionalEmail }
+              : {}),
+            contactType: "customer service",
+            availableLanguage: ["English", "Hindi", "Gujarati"],
+          },
+        ],
+        ...(SITE_CONFIG.socialLinks.length > 0
+          ? { sameAs: SITE_CONFIG.socialLinks.map((s) => s.href) }
+          : {}),
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${baseUrl}/#website`,
+        url: baseUrl,
+        name: SITE_CONFIG.name,
+        description:
+          "Website development, AI automation, and custom web application development studio.",
+        publisher: { "@id": `${baseUrl}/#organization` },
+        inLanguage: "en",
       },
     ],
-    ...(SITE_CONFIG.socialLinks.length > 0
-      ? { sameAs: SITE_CONFIG.socialLinks.map((s) => s.href) }
-      : {}),
   };
 
   return (
@@ -162,7 +273,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
+            __html: JSON.stringify(structuredData),
           }}
         />
       </body>

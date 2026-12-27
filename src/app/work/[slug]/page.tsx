@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, ExternalLink } from "lucide-react";
 import { PORTFOLIO_PROJECTS, getProjectBySlug } from "@/data/work";
+import { SITE_CONFIG } from "@/data/site";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 
 interface ProjectPageProps {
@@ -53,16 +54,39 @@ export default async function ProjectCaseStudyPage({
   const desktopViews = project.views.filter((view) => !view.isMobile);
   const mobileViews = project.views.filter((view) => view.isMobile);
 
+  const baseUrl = SITE_CONFIG.siteUrl.replace(/\/$/, "");
   const caseStudyJsonLd = {
     "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: `${project.name} — ${project.category} Case Study`,
-    creator: {
-      "@type": "Organization",
-      name: project.developedBy,
-    },
-    about: project.industry,
-    ...(project.liveUrl ? { url: project.liveUrl } : {}),
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        name: `${project.name} — ${project.category} Case Study`,
+        creator: {
+          "@type": "Organization",
+          name: project.developedBy,
+        },
+        about: project.industry,
+        ...(project.liveUrl ? { url: project.liveUrl } : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Our Work",
+            item: `${baseUrl}/work`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: project.name,
+            item: `${baseUrl}/work/${project.slug}`,
+          },
+        ],
+      },
+    ],
   };
 
   return (
