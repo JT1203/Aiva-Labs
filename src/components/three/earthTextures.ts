@@ -134,9 +134,15 @@ function drawGeometryPath(
   }
 }
 
-export function generateEarthTextures(highRes = true): EarthTextureSet {
-  const width = highRes ? 2048 : 1024;
-  const height = highRes ? 1024 : 512;
+const textureCache = new Map<string, EarthTextureSet>();
+
+export function generateEarthTextures(highRes = false): EarthTextureSet {
+  const key = highRes ? "high" : "std";
+  const cached = textureCache.get(key);
+  if (cached) return cached;
+
+  const width = highRes ? 1536 : 1024;
+  const height = highRes ? 768 : 512;
 
   const topo = countriesTopology as unknown as Topology<{
     countries: GeometryCollection;
@@ -177,15 +183,12 @@ export function generateEarthTextures(highRes = true): EarthTextureSet {
   }
   aCtx.stroke();
 
-  // Coastal bathymetry soft glow before land fill
+  // Subtle coastal bathymetry glow (single pass for crisp fast startup)
   aCtx.save();
   aCtx.beginPath();
   drawGeometryPath(aCtx, coastMesh, width, height);
-  aCtx.strokeStyle = "rgba(0, 217, 255, 0.14)";
-  aCtx.lineWidth = highRes ? 14 : 8;
-  aCtx.stroke();
-  aCtx.strokeStyle = "rgba(8, 127, 255, 0.22)";
-  aCtx.lineWidth = highRes ? 5 : 3;
+  aCtx.strokeStyle = "rgba(8, 127, 255, 0.24)";
+  aCtx.lineWidth = highRes ? 8 : 5;
   aCtx.stroke();
   aCtx.restore();
 
@@ -205,7 +208,7 @@ export function generateEarthTextures(highRes = true): EarthTextureSet {
   // Clip inside land to paint subtle micro elevation / digital dot matrix
   aCtx.clip("evenodd");
   const rng = mulberry32(4207);
-  for (let i = 0; i < (highRes ? 1800 : 800); i++) {
+  for (let i = 0; i < (highRes ? 700 : 400); i++) {
     const x = rng() * width;
     const y = rng() * height;
     const r = (rng() * 14 + 4) * (highRes ? 1.4 : 1);
@@ -331,7 +334,7 @@ export function generateEarthTextures(highRes = true): EarthTextureSet {
   const configure = (canvas: HTMLCanvasElement, srgb: boolean) => {
     const tex = new THREE.CanvasTexture(canvas);
     tex.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-    tex.anisotropy = 4;
+    tex.anisotropy = 2;
     tex.wrapS = THREE.RepeatWrapping;
     tex.wrapT = THREE.ClampToEdgeWrapping;
     tex.needsUpdate = true;
@@ -343,16 +346,15 @@ export function generateEarthTextures(highRes = true): EarthTextureSet {
   const roughnessMap = configure(roughCanvas, false);
   const bumpMap = configure(bumpCanvas, false);
 
-  return {
+  const result: EarthTextureSet = {
     map,
     emissiveMap,
     roughnessMap,
     bumpMap,
     dispose: () => {
-      map.dispose();
-      emissiveMap.dispose();
-      roughnessMap.dispose();
-      bumpMap.dispose();
+      // Cached globally for instant re-mounting on scroll back to hero
     },
   };
+  textureCache.set(key, result);
+  return result;
 }

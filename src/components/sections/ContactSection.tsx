@@ -4,7 +4,8 @@ import dynamic from "next/dynamic";
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { SITE_CONFIG, buildWhatsAppUrl } from "@/data/site";
 import { ContactForm } from "@/components/ui/ContactForm";
-import { PortalFallback } from "@/components/three/PortalScene";
+import { PortalFallback } from "@/components/three/SceneFallbacks";
+import { LazyMount } from "@/components/three/LazyMount";
 
 const PortalScene = dynamic(() => import("@/components/three/PortalScene"), {
   ssr: false,
@@ -27,7 +28,9 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
         className="pointer-events-none absolute inset-0 z-0 opacity-75"
       >
         <div className="h-full w-full lg:-translate-x-[18%] lg:scale-110">
-          <PortalScene />
+          <LazyMount fallback={<PortalFallback />}>
+            <PortalScene />
+          </LazyMount>
         </div>
       </div>
 

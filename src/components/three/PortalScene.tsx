@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { SceneViewport } from "./SceneViewport";
+import { PortalFallback } from "./SceneFallbacks";
 
 const PORTAL_VERT = /* glsl */ `
   varying vec2 vUv;
@@ -208,19 +209,6 @@ function PortalRig({
         </mesh>
       </group>
     </>
-  );
-}
-
-export function PortalFallback() {
-  return (
-    <div
-      aria-hidden="true"
-      className="flex h-full w-full items-center justify-center bg-[#05070B]"
-    >
-      <div className="relative h-[300px] w-[300px] sm:h-[380px] sm:w-[380px] rounded-full border-2 border-[#00D9FF]/50 bg-[radial-gradient(circle,rgba(8,127,255,0.22)_0%,rgba(5,7,11,0.92)_68%)] shadow-[0_0_100px_rgba(8,127,255,0.28),inset_0_0_60px_rgba(0,217,255,0.18)]">
-        <div className="absolute -inset-6 rounded-full border border-[#087FFF]/25 animate-slow-spin" />
-      </div>
-    </div>
   );
 }
 

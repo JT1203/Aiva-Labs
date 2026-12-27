@@ -23,12 +23,11 @@ export function AivaLogo({
         style={{ width: imgSize, height: imgSize }}
       >
         <Image
-          src="/brand/logo.png"
+          src="/brand/logo-nav.webp"
           alt="AIVA Labs logo"
           width={imgSize}
           height={imgSize}
           unoptimized
-          priority
           className="h-full w-full object-cover scale-[1.06]"
         />
       </span>

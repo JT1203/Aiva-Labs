@@ -31,40 +31,67 @@ export function CustomCursor() {
     let ringX = -100;
     let ringY = -100;
     let rafId = 0;
+    let running = false;
+    let lastHovering = false;
+    let lastVisible = false;
+
+    const loop = () => {
+      const dx = mouseX - ringX;
+      const dy = mouseY - ringY;
+      ringX += dx * 0.22;
+      ringY += dy * 0.22;
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+      }
+      if (Math.abs(dx) > 0.2 || Math.abs(dy) > 0.2) {
+        rafId = requestAnimationFrame(loop);
+      } else {
+        running = false;
+      }
+    };
+
+    const startLoop = () => {
+      if (!running) {
+        running = true;
+        rafId = requestAnimationFrame(loop);
+      }
+    };
 
     const onMove = (e: MouseEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
-      setVisible(true);
+      if (!lastVisible) {
+        lastVisible = true;
+        setVisible(true);
+      }
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
       }
 
       const target = e.target as HTMLElement | null;
-      const interactive = target?.closest(
-        'a, button, input, textarea, select, [role="button"], [data-cursor="interactive"]'
+      const interactive = Boolean(
+        target?.closest(
+          'a, button, input, textarea, select, [role="button"], [data-cursor="interactive"]'
+        )
       );
-      setHovering(Boolean(interactive));
+      if (interactive !== lastHovering) {
+        lastHovering = interactive;
+        setHovering(interactive);
+      }
+      startLoop();
     };
 
-    const onLeave = () => setVisible(false);
+    const onLeave = () => {
+      lastVisible = false;
+      setVisible(false);
+    };
     const onDown = () => setPressed(true);
     const onUp = () => setPressed(false);
-
-    const loop = () => {
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
-      }
-      rafId = requestAnimationFrame(loop);
-    };
 
     window.addEventListener("mousemove", onMove, { passive: true });
     document.addEventListener("mouseleave", onLeave);
     window.addEventListener("mousedown", onDown);
     window.addEventListener("mouseup", onUp);
-    rafId = requestAnimationFrame(loop);
 
     return () => {
       cancelAnimationFrame(rafId);

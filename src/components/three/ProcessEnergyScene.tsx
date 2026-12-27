@@ -4,15 +4,17 @@ import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { SceneViewport } from "./SceneViewport";
+import { ProcessEnergyFallback } from "./SceneFallbacks";
 
 interface EnergyRigProps {
-  progress: number;
+  progressRef: React.MutableRefObject<number>;
   reducedMotion: boolean;
 }
 
-function EnergyRig({ progress, reducedMotion }: EnergyRigProps) {
+function EnergyRig({ progressRef, reducedMotion }: EnergyRigProps) {
   const pulseRef = useRef<THREE.Mesh>(null);
   const ringsRef = useRef<(THREE.Mesh | null)[]>([]);
+  const dotsRef = useRef<(THREE.Mesh | null)[]>([]);
 
   const { curve, baseLine, activeLine, baseGeo, activeGeo, baseMat, activeMat } =
     useMemo(() => {
@@ -63,6 +65,7 @@ function EnergyRig({ progress, reducedMotion }: EnergyRigProps) {
   }, [baseGeo, activeGeo, baseMat, activeMat]);
 
   useFrame(({ clock }) => {
+    const progress = progressRef.current;
     const t = reducedMotion ? progress : clock.getElapsedTime();
     const clamped = Math.max(0.05, Math.min(1, progress));
     const drawCount = Math.max(2, Math.floor(clamped * 121));
@@ -83,6 +86,14 @@ function EnergyRig({ progress, reducedMotion }: EnergyRigProps) {
       const mat = ring.material as THREE.MeshBasicMaterial;
       mat.opacity = lit ? 0.9 : 0.22;
       mat.color.set(lit ? "#00D9FF" : "#087FFF");
+    });
+
+    dotsRef.current.forEach((dot, idx) => {
+      if (!dot) return;
+      const lit = clamped >= idx * 0.25 - 0.05;
+      dot.scale.setScalar(lit ? 1.55 : 1);
+      const mat = dot.material as THREE.MeshBasicMaterial;
+      mat.color.set(lit ? "#00D9FF" : "#1F4F88");
     });
   });
 
@@ -107,50 +118,44 @@ function EnergyRig({ progress, reducedMotion }: EnergyRigProps) {
       </mesh>
 
       {/* Five stage anchor rings */}
-      {nodePositions.map((pos, idx) => {
-        const lit = progress >= idx * 0.25 - 0.05;
-        return (
-          <group key={idx} position={pos}>
-            <mesh>
-              <sphereGeometry args={[lit ? 0.095 : 0.06, 16, 16]} />
-              <meshBasicMaterial color={lit ? "#00D9FF" : "#1F4F88"} />
-            </mesh>
-            <mesh
-              ref={(el) => {
-                ringsRef.current[idx] = el;
-              }}
-            >
-              <torusGeometry args={[0.26, 0.012, 10, 48]} />
-              <meshBasicMaterial
-                color="#00D9FF"
-                transparent
-                opacity={0.5}
-                blending={THREE.AdditiveBlending}
-              />
-            </mesh>
-          </group>
-        );
-      })}
+      {nodePositions.map((pos, idx) => (
+        <group key={idx} position={pos}>
+          <mesh
+            ref={(el) => {
+              dotsRef.current[idx] = el;
+            }}
+          >
+            <sphereGeometry args={[0.06, 16, 16]} />
+            <meshBasicMaterial color="#1F4F88" />
+          </mesh>
+          <mesh
+            ref={(el) => {
+              ringsRef.current[idx] = el;
+            }}
+          >
+            <torusGeometry args={[0.26, 0.012, 10, 48]} />
+            <meshBasicMaterial
+              color="#00D9FF"
+              transparent
+              opacity={0.5}
+              blending={THREE.AdditiveBlending}
+            />
+          </mesh>
+        </group>
+      ))}
     </>
   );
 }
 
 export default function ProcessEnergyScene({
-  progress,
+  progressRef,
 }: {
-  progress: number;
+  progressRef: React.MutableRefObject<number>;
 }) {
   return (
     <SceneViewport
       className="h-full w-full"
-      fallback={
-        <div
-          aria-hidden="true"
-          className="h-full w-full flex items-center justify-center"
-        >
-          <div className="h-[2px] w-full bg-gradient-to-r from-[#087FFF]/30 via-[#00D9FF] to-[#087FFF]/30" />
-        </div>
-      }
+      fallback={<ProcessEnergyFallback />}
     >
       {({ active, dpr, reducedMotion }) => (
         <Canvas
@@ -160,7 +165,7 @@ export default function ProcessEnergyScene({
           gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
           className="h-full w-full"
         >
-          <EnergyRig progress={progress} reducedMotion={reducedMotion} />
+          <EnergyRig progressRef={progressRef} reducedMotion={reducedMotion} />
         </Canvas>
       )}
     </SceneViewport>

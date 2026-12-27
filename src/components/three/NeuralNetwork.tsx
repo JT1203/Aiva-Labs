@@ -5,6 +5,7 @@ import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import * as THREE from "three";
 import { NEURAL_CAPABILITIES, type NeuralCapability } from "@/data/site";
 import { SceneViewport } from "./SceneViewport";
+import { NeuralFallback } from "./SceneFallbacks";
 
 interface NeuralRigProps {
   activeId: string;
@@ -402,19 +403,6 @@ function NeuralRig({
         })}
       </group>
     </>
-  );
-}
-
-export function NeuralFallback({ activeId }: { activeId: string }) {
-  return (
-    <div className="relative flex h-full w-full items-center justify-center rounded-3xl border border-[#8998AE]/15 bg-[#070C17]">
-      <div className="relative flex h-32 w-32 items-center justify-center rounded-full border border-[#00D9FF]/50 bg-[#087FFF]/15 shadow-[0_0_60px_rgba(0,217,255,0.28)]">
-        <span className="font-display text-xs tracking-[0.2em] text-[#F5F8FF]">
-          AIVA
-        </span>
-      </div>
-      <span className="sr-only">Active capability: {activeId}</span>
-    </div>
   );
 }
 

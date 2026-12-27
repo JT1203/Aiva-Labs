@@ -177,7 +177,7 @@ export function ProjectGallery({ projects, onInspect }: ProjectGalleryProps) {
                         alt={view.alt}
                         fill
                         sizes="(max-width: 1024px) 92vw, 760px"
-                        priority={idx === 0}
+                        loading="lazy"
                         className="object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
                       />
                     )
@@ -330,7 +330,7 @@ export function ProjectGallery({ projects, onInspect }: ProjectGalleryProps) {
       </div>
 
       {/* Quick selector strip */}
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {projects.map((project, idx) => {
           const active = idx === activeIndex;
           return (

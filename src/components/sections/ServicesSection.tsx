@@ -7,7 +7,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { SERVICE_MODULES, type ServiceModule } from "@/data/experience";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServiceModal } from "@/components/ui/ServiceModal";
-import { ServiceObjectFallback } from "@/components/three/ServiceObjects";
+import { ServiceObjectFallback } from "@/components/three/SceneFallbacks";
+import { LazyMount } from "@/components/three/LazyMount";
 
 const ServiceObjects = dynamic(
   () => import("@/components/three/ServiceObjects"),
@@ -130,7 +131,9 @@ export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
               data-cursor="interactive"
               className="group relative block h-[320px] sm:h-[400px] lg:h-[440px] w-full overflow-hidden rounded-2xl border border-[#00D9FF]/20 bg-[#060A14] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
             >
-              <ServiceObjects variant={active.variant} />
+              <LazyMount fallback={<ServiceObjectFallback />}>
+                <ServiceObjects variant={active.variant} />
+              </LazyMount>
               <div className="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between font-mono text-[10px] tracking-[0.14em] text-[#8998AE] uppercase">
                 <span>Move cursor to rotate · Click for specs</span>
                 <span className="text-[#00D9FF] group-hover:translate-x-0.5 transition-transform">

@@ -65,9 +65,9 @@ export function computeQualityConfig(): QualityConfig {
   if (width < 768 || cores <= 2 || deviceMemory <= 2) {
     return {
       tier: "low",
-      dpr: [1, 1.25],
-      particleScale: 0.45,
-      sphereSegments: 36,
+      dpr: [1, 1],
+      particleScale: 0.4,
+      sphereSegments: 32,
       allowHighResTextures: false,
       reducedMotion,
       isTouch,
@@ -77,9 +77,9 @@ export function computeQualityConfig(): QualityConfig {
   if (width < 1280 || cores <= 4 || deviceMemory <= 4 || isTouch) {
     return {
       tier: "balanced",
-      dpr: [1, 1.5],
-      particleScale: 0.75,
-      sphereSegments: 52,
+      dpr: [1, 1.25],
+      particleScale: 0.65,
+      sphereSegments: 42,
       allowHighResTextures: false,
       reducedMotion,
       isTouch,
@@ -88,10 +88,10 @@ export function computeQualityConfig(): QualityConfig {
 
   return {
     tier: "high",
-    dpr: [1, 2],
-    particleScale: 1,
-    sphereSegments: 72,
-    allowHighResTextures: true,
+    dpr: [1, 1.5],
+    particleScale: 0.9,
+    sphereSegments: 52,
+    allowHighResTextures: false,
     reducedMotion,
     isTouch,
   };

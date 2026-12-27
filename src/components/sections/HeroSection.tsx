@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowDown, ArrowUpRight, Globe2, X } from "lucide-react";
 import { NETWORK_HUBS, type NetworkHub } from "@/data/site";
 import { ButtonLink } from "@/components/ui/Button";
-import { EarthFallback } from "@/components/three/EarthScene";
+import { EarthFallback } from "@/components/three/SceneFallbacks";
 
 const EarthScene = dynamic(() => import("@/components/three/EarthScene"), {
   ssr: false,
@@ -107,9 +107,9 @@ export function HeroSection() {
       <div className="relative z-[3] mx-auto w-full max-w-7xl px-6 pt-28 pb-24 lg:px-8">
         <div className="max-w-2xl space-y-6">
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ y: 8 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="inline-flex items-center gap-3 rounded-full border border-[#00D9FF]/25 bg-[#0B1220]/70 px-4 py-1.5 backdrop-blur-md"
           >
             <Globe2 className="h-3.5 w-3.5 text-[#00D9FF]" aria-hidden="true" />
@@ -119,9 +119,9 @@ export function HeroSection() {
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.72, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ y: 12 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.55, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
             className="font-display text-4xl font-bold leading-[1.03] tracking-[-0.035em] text-[#F5F8FF] uppercase sm:text-6xl lg:text-[4.35rem]"
           >
             We Build The{" "}
@@ -129,9 +129,9 @@ export function HeroSection() {
           </motion.h1>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ y: 10 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-3"
           >
             <p className="font-display text-lg font-medium tracking-[-0.01em] text-[#DCE6F5] sm:text-xl">
@@ -144,9 +144,9 @@ export function HeroSection() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ y: 8 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-wrap items-center gap-3.5 pt-2"
           >
             <ButtonLink
@@ -169,12 +169,7 @@ export function HeroSection() {
           </motion.div>
 
           {/* Compact interactive hub chips */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="flex flex-wrap items-center gap-2 pt-4"
-          >
+          <div className="flex flex-wrap items-center gap-2 pt-4">
             <span className="mr-1 font-mono text-[10px] tracking-[0.14em] text-[#8998AE]/80 uppercase">
               Click a node:
             </span>
@@ -198,7 +193,7 @@ export function HeroSection() {
                 </button>
               );
             })}
-          </motion.div>
+          </div>
         </div>
 
         {/* Selected Globe Node Information Panel */}

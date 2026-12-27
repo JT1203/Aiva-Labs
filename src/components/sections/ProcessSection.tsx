@@ -6,25 +6,28 @@ import { motion } from "motion/react";
 import { JOURNEY_STAGES } from "@/data/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
+import { ProcessEnergyFallback } from "@/components/three/SceneFallbacks";
+import { LazyMount } from "@/components/three/LazyMount";
+
 const ProcessEnergyScene = dynamic(
   () => import("@/components/three/ProcessEnergyScene"),
   {
     ssr: false,
-    loading: () => (
-      <div className="flex h-full w-full items-center justify-center">
-        <div className="h-[2px] w-full bg-gradient-to-r from-[#087FFF]/25 via-[#00D9FF] to-[#087FFF]/25" />
-      </div>
-    ),
+    loading: () => <ProcessEnergyFallback />,
   }
 );
 
 export function ProcessSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [scrollProgress, setScrollProgress] = useState(0.25);
-  const [manualIndex, setManualIndex] = useState<number | null>(null);
+  const progressRef = useRef(0.25);
+  const [activeIndex, setActiveIndex] = useState(1);
+  const [displayPercent, setDisplayPercent] = useState(25);
 
   useEffect(() => {
-    const onScroll = () => {
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
       const el = sectionRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
@@ -32,24 +35,43 @@ export function ProcessSection() {
       const total = Math.max(1, rect.height + vh * 0.4);
       const passed = vh * 0.85 - rect.top;
       const p = Math.max(0.05, Math.min(1, passed / total));
-      setScrollProgress(p);
-      setManualIndex(null);
+
+      progressRef.current = p;
+
+      const nextStage = Math.min(
+        JOURNEY_STAGES.length - 1,
+        Math.floor(p * JOURNEY_STAGES.length)
+      );
+      const nextPct = Math.round(p * 100);
+
+      setActiveIndex((prev) => (prev === nextStage ? prev : nextStage));
+      setDisplayPercent((prev) =>
+        Math.abs(prev - nextPct) >= 5 || nextPct === 100 || nextPct === 5
+          ? nextPct
+          : prev
+      );
     };
 
-    onScroll();
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const derivedIndex = Math.min(
-    JOURNEY_STAGES.length - 1,
-    Math.floor(scrollProgress * JOURNEY_STAGES.length)
-  );
-  const activeIndex = manualIndex ?? derivedIndex;
-  const conduitProgress =
-    manualIndex !== null
-      ? manualIndex / (JOURNEY_STAGES.length - 1)
-      : scrollProgress;
+  const handleSelectStage = (idx: number) => {
+    const p = idx / (JOURNEY_STAGES.length - 1);
+    progressRef.current = Math.max(0.05, p);
+    setActiveIndex(idx);
+    setDisplayPercent(Math.round(p * 100));
+  };
+
+  const conduitProgress = displayPercent / 100;
 
   return (
     <section
@@ -73,11 +95,13 @@ export function ProcessSection() {
 
         {/* 3D Glowing Energy Line Stage */}
         <div className="relative h-36 sm:h-48 w-full overflow-hidden rounded-3xl border border-[#8998AE]/15 bg-[#05070B]">
-          <ProcessEnergyScene progress={conduitProgress} />
+          <LazyMount fallback={<ProcessEnergyFallback />}>
+            <ProcessEnergyScene progressRef={progressRef} />
+          </LazyMount>
           <div className="pointer-events-none absolute inset-x-6 top-4 flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[#8998AE] uppercase">
             <span>Energy Conduit · Stage {JOURNEY_STAGES[activeIndex].step}</span>
-            <span className="text-[#00D9FF]">
-              {Math.round(conduitProgress * 100)}% Complete
+            <span className="text-[#00D9FF] tabular-nums">
+              {displayPercent}% Complete
             </span>
           </div>
         </div>
@@ -92,7 +116,7 @@ export function ProcessSection() {
               <motion.button
                 key={stage.step}
                 type="button"
-                onClick={() => setManualIndex(idx)}
+                onClick={() => handleSelectStage(idx)}
                 data-cursor="interactive"
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}

@@ -7,7 +7,8 @@ import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { NEURAL_CAPABILITIES, SITE_CONFIG } from "@/data/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { NeuralFallback } from "@/components/three/NeuralNetwork";
+import { NeuralFallback } from "@/components/three/SceneFallbacks";
+import { LazyMount } from "@/components/three/LazyMount";
 
 const NeuralNetwork = dynamic(() => import("@/components/three/NeuralNetwork"), {
   ssr: false,
@@ -116,12 +117,14 @@ export function AboutSection() {
           {/* Right: Interactive 3D Neural Network Stage */}
           <div className="lg:col-span-7">
             <div className="relative h-[420px] sm:h-[520px] lg:h-[580px] w-full overflow-hidden rounded-3xl border border-[#8998AE]/18 bg-[#05070B] shadow-[0_24px_80px_rgba(0,0,0,0.75)]">
-              <NeuralNetwork
-                activeId={activeId}
-                hoveredId={hoveredId}
-                onSelect={(id) => setActiveId(id)}
-                onHover={(id) => setHoveredId(id)}
-              />
+              <LazyMount fallback={<NeuralFallback activeId={activeId} />}>
+                <NeuralNetwork
+                  activeId={activeId}
+                  hoveredId={hoveredId}
+                  onSelect={(id) => setActiveId(id)}
+                  onHover={(id) => setHoveredId(id)}
+                />
+              </LazyMount>
 
               {/* Subtle bottom overlay readout */}
               <div className="pointer-events-none absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6 flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-[#8998AE]/15 bg-[#05070B]/78 p-4 backdrop-blur-md">

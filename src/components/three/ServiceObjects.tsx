@@ -6,6 +6,7 @@ import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 import type { ServiceModuleVariant } from "@/data/experience";
 import { SceneViewport } from "./SceneViewport";
+import { ServiceObjectFallback } from "./SceneFallbacks";
 
 function WebAppSculpture({ reducedMotion }: { reducedMotion: boolean }) {
   const groupRef = useRef<THREE.Group>(null);
@@ -377,17 +378,6 @@ function SculptureRig({
         {variant === "custom-software" && <CustomSoftwareSculpture reducedMotion={reducedMotion} />}
       </group>
     </>
-  );
-}
-
-export function ServiceObjectFallback() {
-  return (
-    <div
-      aria-hidden="true"
-      className="flex h-full w-full items-center justify-center rounded-3xl bg-[radial-gradient(circle_at_center,rgba(8,127,255,0.22)_0%,#060A14_70%)]"
-    >
-      <div className="h-36 w-36 rounded-2xl border border-[#00D9FF]/35 bg-[#0B1220]/70 rotate-12 shadow-[0_0_60px_rgba(0,217,255,0.25)]" />
-    </div>
   );
 }
 

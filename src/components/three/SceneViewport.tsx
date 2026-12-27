@@ -51,12 +51,12 @@ interface SceneViewportProps {
 export function SceneViewport({
   className = "",
   eager = false,
-  rootMargin = "240px",
+  rootMargin = "360px",
   fallback,
   children,
 }: SceneViewportProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [hasEntered, setHasEntered] = useState(eager);
+  const [mounted, setMounted] = useState(eager);
   const [inView, setInView] = useState(eager);
   const pageVisible = usePageVisibility();
   const quality = useQualityTier();
@@ -65,24 +65,36 @@ export function SceneViewport({
     const el = containerRef.current;
     if (!el) return;
 
-    const observer = new IntersectionObserver(
+    const mountObserver = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
         if (!entry) return;
-        setInView(entry.isIntersecting);
-        if (entry.isIntersecting) {
-          setHasEntered(true);
-        }
+        // Mount only when near viewport and unmount far off-screen to avoid
+        // keeping 5 simultaneous WebGL2 contexts competing for GPU memory/FPS.
+        setMounted(entry.isIntersecting);
       },
       { rootMargin, threshold: 0.01 }
     );
 
-    observer.observe(el);
-    return () => observer.disconnect();
+    const activeObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        setInView(entry.isIntersecting);
+      },
+      { rootMargin: "40px", threshold: 0.01 }
+    );
+
+    mountObserver.observe(el);
+    activeObserver.observe(el);
+    return () => {
+      mountObserver.disconnect();
+      activeObserver.disconnect();
+    };
   }, [rootMargin]);
 
   const shouldRenderCanvas =
-    quality.ready && quality.tier !== "fallback" && hasEntered;
+    quality.ready && quality.tier !== "fallback" && mounted;
 
   return (
     <div ref={containerRef} className={`relative ${className}`}>

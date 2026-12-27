@@ -6,7 +6,7 @@ import { FinalCtaSection } from "@/components/FinalCtaSection";
 export const metadata: Metadata = {
   title: "Selected Projects | Our Work",
   description:
-    "Explore live websites, AI automation platforms, and working prototype systems built by AIVA Labs — including Jeel Elegant Surfaces, Sineva AI, Bajrang Restaurant, and HydraFit Gym.",
+    "Explore live websites, AI automation platforms, and working prototype systems built by AIVA Labs — including Shyam Agencies, Jeel Elegant Surfaces, Sineva AI, Bajrang Restaurant, and HydraFit Gym.",
   alternates: {
     canonical: "/work",
   },

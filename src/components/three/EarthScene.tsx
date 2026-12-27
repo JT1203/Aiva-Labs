@@ -7,6 +7,7 @@ import type { NetworkHub } from "@/data/site";
 import { Earth } from "./Earth";
 import { NetworkConnections } from "./NetworkConnections";
 import { SceneViewport } from "./SceneViewport";
+import { EarthFallback } from "./SceneFallbacks";
 
 interface EarthRigProps {
   selectedHubId: string | null;
@@ -174,23 +175,6 @@ function EarthRig({
         />
       </group>
     </>
-  );
-}
-
-export function EarthFallback() {
-  return (
-    <div
-      aria-hidden="true"
-      className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#05070B]"
-    >
-      <div className="relative h-[340px] w-[340px] sm:h-[460px] sm:w-[460px] lg:translate-x-[18%] rounded-full border border-[#00D9FF]/30 bg-[radial-gradient(circle_at_35%_30%,#10386B_0%,#081931_42%,#05070B_75%)] shadow-[0_0_120px_rgba(8,127,255,0.28),inset_-24px_-24px_60px_rgba(0,0,0,0.85),inset_12px_12px_40px_rgba(0,217,255,0.22)]">
-        <div className="absolute -inset-6 rounded-full border border-[#087FFF]/20 animate-slow-spin" />
-        <div className="absolute -inset-12 rounded-full border border-dashed border-[#00D9FF]/15 animate-slow-spin" style={{ animationDirection: "reverse", animationDuration: "42s" }} />
-        <span className="absolute left-[48%] top-[44%] h-2.5 w-2.5 rounded-full bg-[#00D9FF] shadow-[0_0_14px_#00D9FF]" />
-        <span className="absolute left-[31%] top-[34%] h-1.5 w-1.5 rounded-full bg-[#087FFF]" />
-        <span className="absolute left-[68%] top-[52%] h-1.5 w-1.5 rounded-full bg-[#00D9FF]" />
-      </div>
-    </div>
   );
 }
 
