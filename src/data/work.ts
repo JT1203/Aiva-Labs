@@ -128,13 +128,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     logoPath: "/images/work/bajrang-logo.svg",
     views: [
       {
-        id: "dining-floor",
-        label: "Interactive dining floor",
-        image: "/images/work/bajrang-restaurant-desktop.png",
-        alt: "Bajrang Restaurant interactive dining floor and table QR ordering interface",
-        width: 1024,
-        height: 432,
-        badge: "Table QR Floor",
+        id: "main-site",
+        label: "Restaurant website",
+        image: "/images/work/bajrang-restaurant-desktop.webp",
+        alt: "Bajrang Restaurant main website hero showing Gujarati and Kathiyawadi thali ordering interface",
+        width: 1440,
+        height: 810,
+        badge: "1440px",
       },
     ],
     shortDescription:
@@ -184,13 +184,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     logoPath: "/images/work/hydrafit-logo.svg",
     views: [
       {
-        id: "portal-login",
-        label: "Management portal",
-        image: "/images/work/hydrafit-gym-desktop.png",
-        alt: "HydraFit Gym role-based management portal login and demo role selector",
-        width: 1024,
-        height: 472,
-        badge: "Role-Based Portal",
+        id: "owner-dashboard",
+        label: "Owner dashboard",
+        image: "/images/work/hydrafit-gym-desktop.webp",
+        alt: "HydraFit Gym owner management dashboard showing memberships, collections, renewals, and attendance overview",
+        width: 1440,
+        height: 810,
+        badge: "Dashboard",
       },
     ],
     shortDescription:
