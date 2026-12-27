@@ -49,6 +49,9 @@ export const metadata: Metadata = {
   },
   description:
     "AIVA Labs transforms ambitious ideas into intelligent digital experiences through AI solutions, web development, custom software, and business automation.",
+  authors: [{ name: SITE_CONFIG.founder, url: SITE_CONFIG.siteUrl }],
+  creator: SITE_CONFIG.legalName,
+  publisher: SITE_CONFIG.legalName,
   keywords: [
     "AIVA Labs",
     "AI digital innovation studio",

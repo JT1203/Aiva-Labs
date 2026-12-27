@@ -127,7 +127,8 @@ export function Footer() {
 
         <div className="flex flex-col items-start justify-between gap-4 border-t border-[#F3F3EE]/12 pt-6 font-mono text-[11px] uppercase tracking-[0.1em] text-[#7F7F87] sm:flex-row sm:items-center">
           <p>
-            &copy; {currentYear} {SITE_CONFIG.legalName} &middot; {SITE_CONFIG.location}
+            &copy; {currentYear} {SITE_CONFIG.legalName}. All rights reserved. &middot;{" "}
+            {SITE_CONFIG.location}
           </p>
           <div className="flex flex-wrap items-center gap-6">
             {SITE_CONFIG.socialLinks.map((social) => (

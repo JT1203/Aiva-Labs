@@ -53,13 +53,24 @@ export default function TermsAndConditionsPage() {
 
           <section className="space-y-2 py-6">
             <h2 className="font-display text-xl font-semibold text-[#F3F3EE]">
-              3. Intellectual Property
+              3. Copyright &amp; Intellectual Property
             </h2>
             <p>
-              All AIVA Labs branding, copy, website code, and original visual
-              elements on this site belong to {SITE_CONFIG.legalName}. Client
-              trademarks and project screenshots displayed in our portfolio
-              remain the property of their respective owners.
+              &copy; {new Date().getFullYear()} {SITE_CONFIG.legalName}. All
+              rights reserved. All original content on this website — including
+              the AIVA Labs name, logo, geometric brand mark, website design,
+              layouts, source code, 3D visuals, animations, graphics, and copy —
+              is the exclusive intellectual property of {SITE_CONFIG.legalName}{" "}
+              (founded by {SITE_CONFIG.founder}) and is protected under
+              applicable copyright and intellectual property laws.
+            </p>
+            <p>
+              You may not copy, reproduce, republish, mirror, scrape, modify,
+              distribute, or use any part of this website or its brand assets
+              for commercial purposes without prior written permission from{" "}
+              {SITE_CONFIG.legalName}. Client trademarks, brand logos, and
+              project screenshots displayed in the portfolio remain the property
+              of their respective owners and are shown solely as work samples.
             </p>
           </section>
 
