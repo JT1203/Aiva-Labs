@@ -19,14 +19,12 @@ export function MarqueeStrip() {
     let lastTime = performance.now();
     let smoothedBoost = 0;
     let lastScrollY = window.scrollY;
-
-    const baseSpeed = 58; // px/sec
+    const baseSpeed = 54;
 
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      // Read Lenis velocity if active, otherwise fall back to window scroll delta
       const lenisVel = window.__lenisVelocity;
       let rawVel = 0;
       if (typeof lenisVel === "number") {
@@ -37,13 +35,12 @@ export function MarqueeStrip() {
         lastScrollY = sy;
       }
 
-      const targetBoost = Math.min(260, Math.abs(rawVel) * 18);
+      const targetBoost = Math.min(240, Math.abs(rawVel) * 18);
       smoothedBoost += (targetBoost - smoothedBoost) * 0.08;
 
       if (!pausedRef.current) {
         const direction = rawVel < -0.5 ? -1 : 1;
-        const speed = baseSpeed + smoothedBoost;
-        x -= speed * dt * direction;
+        x -= (baseSpeed + smoothedBoost) * dt * direction;
 
         const halfWidth = track.scrollWidth / 2;
         if (halfWidth > 0) {
@@ -72,7 +69,7 @@ export function MarqueeStrip() {
       onMouseLeave={() => {
         pausedRef.current = false;
       }}
-      className="relative w-full overflow-hidden border-y border-[#F3F3EE]/12 bg-[#141418] py-4 select-none"
+      className="relative w-full overflow-hidden border-y border-[#F5F8FF]/10 bg-[#0B0F17] py-4 select-none"
     >
       <div
         ref={trackRef}
@@ -80,12 +77,12 @@ export function MarqueeStrip() {
       >
         {track.map((label, idx) => (
           <div key={`${label}-${idx}`} className="flex shrink-0 items-center">
-            <span className="px-6 font-display text-sm font-medium uppercase tracking-[0.04em] text-[#F3F3EE] sm:text-base">
+            <span className="px-6 font-display text-sm font-medium uppercase tracking-[0.06em] text-[#F5F8FF] sm:text-base">
               {label}
             </span>
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 shrink-0 bg-[#C6F135]"
+              className="h-1.5 w-1.5 shrink-0 bg-[#00D9FF]"
             />
           </div>
         ))}

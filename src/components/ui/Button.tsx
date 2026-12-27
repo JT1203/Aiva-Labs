@@ -12,16 +12,17 @@ interface SharedProps {
 }
 
 const variantClasses: Record<Variant, string> = {
-  primary: "bg-[#C6F135] text-[#0E0E11] border border-[#C6F135]",
+  primary:
+    "bg-[#087FFF] text-[#F5F8FF] border border-[#087FFF] hover:border-[#00D9FF] hover:text-[#05070B]",
   secondary:
-    "bg-transparent text-[#F3F3EE] border border-[#F3F3EE]/25 hover:border-[#F3F3EE] hover:text-[#0E0E11]",
+    "bg-transparent text-[#F5F8FF] border border-[#F5F8FF]/22 hover:border-[#00D9FF] hover:text-[#05070B]",
   ghost:
-    "bg-transparent text-[#9E9EA6] border border-transparent hover:text-[#F3F3EE]",
+    "bg-transparent text-[#94A3B8] border border-transparent hover:text-[#F5F8FF]",
 };
 
 const fillClasses: Record<Variant, string> = {
-  primary: "bg-[#F3F3EE]",
-  secondary: "bg-[#F3F3EE]",
+  primary: "bg-[#00D9FF]",
+  secondary: "bg-[#F5F8FF]",
   ghost: "bg-transparent",
 };
 
@@ -56,7 +57,7 @@ export function Button({
 }: SharedProps & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
-      className={`group relative inline-flex items-center justify-center overflow-hidden rounded-[2px] font-mono font-medium uppercase transition-[color,border-color,transform] duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6F135] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E0E11] disabled:opacity-50 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      className={`group relative inline-flex items-center justify-center overflow-hidden rounded-[3px] font-mono font-medium uppercase transition-[color,border-color,transform] duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070B] disabled:opacity-50 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
       {...props}
     >
       <span
@@ -81,7 +82,7 @@ export function ButtonLink({
   external?: boolean;
   onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const classes = `group relative inline-flex items-center justify-center overflow-hidden rounded-[2px] font-mono font-medium uppercase transition-[color,border-color,transform] duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6F135] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E0E11] ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+  const classes = `group relative inline-flex items-center justify-center overflow-hidden rounded-[3px] font-mono font-medium uppercase transition-[color,border-color,transform] duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070B] ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
 
   const inner = (
     <>

@@ -1,9 +1,10 @@
 export type ServiceModuleVariant =
-  | "web-app"
   | "ai-neural"
+  | "web-app"
   | "automation"
+  | "custom-software"
   | "ui-ux"
-  | "custom-software";
+  | "ai-tools";
 
 export interface ServiceModule {
   id: string;
@@ -26,22 +27,65 @@ export interface ServiceModule {
 
 export const SERVICE_MODULES: ServiceModule[] = [
   {
-    id: "web-app-development",
+    id: "ai-solutions",
     code: "01",
-    variant: "web-app",
-    title: "Website & Web App Development",
-    shortTitle: "Web Platforms",
-    accentLabel: "INTERFACE · ARCHITECTURE · SPEED",
+    variant: "ai-neural",
+    title: "AI Solutions",
+    shortTitle: "AI Solutions",
+    accentLabel: "MODELS · ASSISTANTS · INTELLIGENCE",
     description:
-      "We design and develop modern, responsive digital platforms that help businesses establish a powerful online presence.",
+      "Context-aware AI integrations, intelligent assistants, and document pipelines engineered safely for daily operations.",
     extendedOverview:
-      "Every web platform we build is crafted from the ground up with Next.js, React, and TypeScript—combining sharp visual storytelling, responsive ergonomics across mobile and desktop, structured SEO metadata, and fast production performance.",
-    contactServiceValue: "Website Development",
+      "We bridge practical business needs with modern AI capabilities — building context-aware assistants, automated content pipelines, document intelligence flows, and secure server-side API proxies with strict credential protection.",
+    contactServiceValue: "AI Solutions & Integration",
+    routeSlug: "ai-automation",
+    highlights: [
+      "AI assistants & chatbots",
+      "Secure LLM API integrations",
+      "Document & brief processing",
+      "Knowledge base querying",
+    ],
+    deliverables: [
+      "Server-side AI integration architecture protecting API keys and quotas",
+      "Business-specific assistants grounded in verified documentation and data",
+      "Automated extraction, drafting, summarization, and classification flows",
+      "Clear fallback handling, latency optimization, and usage boundaries",
+    ],
+    useCases: [
+      {
+        title: "Smart Customer Assistance",
+        detail:
+          "Answer enquiries, qualify project needs, and guide users smoothly toward booking or contact.",
+      },
+      {
+        title: "Multi-Modal Content Pipelines",
+        detail:
+          "Unite brand rules, copy generation, visual synthesis, and scheduling in one AI studio.",
+      },
+      {
+        title: "Operational Knowledge Access",
+        detail:
+          "Help teams query product catalogues, SOPs, and internal records through natural language.",
+      },
+    ],
+  },
+  {
+    id: "website-development",
+    code: "02",
+    variant: "web-app",
+    title: "Website Development",
+    shortTitle: "Web Development",
+    accentLabel: "ARCHITECTURE · PERFORMANCE · SEO",
+    description:
+      "Fast, responsive business websites, interactive catalogues, and web platforms built cleanly with Next.js and TypeScript.",
+    extendedOverview:
+      "Every web platform we build is crafted from the ground up with Next.js, React, and TypeScript — combining sharp visual storytelling, responsive ergonomics across mobile and desktop, structured SEO metadata, and fast production performance.",
+    contactServiceValue: "Website & Web App Development",
     routeSlug: "web-development",
     highlights: [
       "Business & corporate websites",
-      "Interactive web applications",
-      "E-commerce & product catalogues",
+      "Interactive product catalogues",
+      "Cost estimators & configurators",
       "SEO-structured responsive builds",
     ],
     deliverables: [
@@ -69,49 +113,6 @@ export const SERVICE_MODULES: ServiceModule[] = [
     ],
   },
   {
-    id: "ai-solutions",
-    code: "02",
-    variant: "ai-neural",
-    title: "AI Solutions & Integration",
-    shortTitle: "AI Integration",
-    accentLabel: "MODELS · ASSISTANTS · INTELLIGENCE",
-    description:
-      "We integrate artificial intelligence into business operations, products and digital experiences.",
-    extendedOverview:
-      "We bridge practical business needs with modern AI capabilities—building context-aware assistants, automated content/image pipelines, document intelligence flows, and secure server-side API proxies with strict credential protection.",
-    contactServiceValue: "AI Automation",
-    routeSlug: "ai-automation",
-    highlights: [
-      "AI assistants & chatbots",
-      "Secure LLM API integrations",
-      "Document & brief processing",
-      "AI-powered product workflows",
-    ],
-    deliverables: [
-      "Server-side AI integration architecture protecting API keys and quotas",
-      "Business-specific assistants grounded in verified documentation and data",
-      "Automated extraction, drafting, summarization, and classification flows",
-      "Clear fallback handling, latency optimization, and usage boundaries",
-    ],
-    useCases: [
-      {
-        title: "Smart Customer Assistance",
-        detail:
-          "Answer enquiries, qualify project needs, and guide users smoothly toward booking or contact.",
-      },
-      {
-        title: "Multi-Modal Content Pipelines",
-        detail:
-          "Unite brand rules, copy generation, visual synthesis, and scheduling in one AI studio.",
-      },
-      {
-        title: "Operational Knowledge Access",
-        detail:
-          "Help teams query product catalogues, SOPs, and internal records through natural language.",
-      },
-    ],
-  },
-  {
     id: "business-automation",
     code: "03",
     variant: "automation",
@@ -119,10 +120,10 @@ export const SERVICE_MODULES: ServiceModule[] = [
     shortTitle: "Automation",
     accentLabel: "WORKFLOWS · APIS · PRECISION",
     description:
-      "We simplify repetitive operations through intelligent automation and connected systems.",
+      "Connected pipelines linking web forms, WhatsApp enquiries, email alerts, CRM records, and third-party APIs.",
     extendedOverview:
       "Manual copy-pasting, missed follow-ups, and disconnected tools slow down growing teams. We connect your forms, WhatsApp messages, emails, databases, and third-party APIs into dependable automated pipelines that run quietly in the background.",
-    contactServiceValue: "AI Automation",
+    contactServiceValue: "Business Automation",
     routeSlug: "ai-automation",
     highlights: [
       "Lead capture & instant routing",
@@ -155,17 +156,60 @@ export const SERVICE_MODULES: ServiceModule[] = [
     ],
   },
   {
-    id: "ui-ux-experiences",
+    id: "custom-software-development",
     code: "04",
+    variant: "custom-software",
+    title: "Custom Software Development",
+    shortTitle: "Custom Software",
+    accentLabel: "MODULAR · SECURE · SCALABLE",
+    description:
+      "Role-based web portals for CRM, billing, QR dining floors, gym operations, booking workflows, and internal management.",
+    extendedOverview:
+      "When off-the-shelf software forces awkward workarounds, bespoke tools unlock real speed. We design role-based web applications — covering CRM, inventory, QR dining floors, gym portals, booking tools, and executive dashboards — built cleanly for growth.",
+    contactServiceValue: "Custom Software Solutions",
+    routeSlug: "custom-software",
+    highlights: [
+      "Role-based web portals",
+      "CRM, billing & inventory",
+      "Booking & QR management",
+      "Analytics & reporting suites",
+    ],
+    deliverables: [
+      "Structured relational data models and modular API architecture",
+      "Role-scoped dashboards for owners, staff, trainers, or customers",
+      "Security-first validation, rate limiting, and row-level access controls",
+      "Long-term maintainability with clean TypeScript documentation",
+    ],
+    useCases: [
+      {
+        title: "Industry Operations Portals",
+        detail:
+          "Purpose-built platforms for gyms, restaurants, salons, showrooms, and service providers.",
+      },
+      {
+        title: "Internal Management Tools",
+        detail:
+          "Unifying client pipelines, project tracking, receipts, and daily records under one login.",
+      },
+      {
+        title: "Performance Dashboards",
+        detail:
+          "Structuring operational data into clear executive reporting and KPI views.",
+      },
+    ],
+  },
+  {
+    id: "digital-experiences",
+    code: "05",
     variant: "ui-ux",
-    title: "UI/UX & Digital Experiences",
-    shortTitle: "UI/UX Design",
+    title: "Digital Experiences",
+    shortTitle: "Digital Experiences",
     accentLabel: "SYSTEMS · MOTION · CRAFT",
     description:
-      "We create intuitive, visually sophisticated digital experiences that put usability first.",
+      "Intuitive UI/UX design systems, purposeful motion choreography, and interactive WebGL experiences that stand apart.",
     extendedOverview:
       "Great design balances unmistakable craft with effortless clarity. We architect cohesive design systems, responsive interaction patterns, tactile micro-animations, and purposeful 3D visuals that elevate brand perception without sacrificing usability.",
-    contactServiceValue: "Website Development",
+    contactServiceValue: "UI/UX & Digital Experiences",
     routeSlug: "web-development",
     highlights: [
       "UI/UX interface architecture",
@@ -198,45 +242,45 @@ export const SERVICE_MODULES: ServiceModule[] = [
     ],
   },
   {
-    id: "custom-software",
-    code: "05",
-    variant: "custom-software",
-    title: "Custom Software Solutions",
-    shortTitle: "Custom Software",
-    accentLabel: "MODULAR · SECURE · SCALABLE",
+    id: "ai-powered-business-tools",
+    code: "06",
+    variant: "ai-tools",
+    title: "AI-Powered Business Tools",
+    shortTitle: "AI Business Tools",
+    accentLabel: "DASHBOARDS · COPILOTS · INSIGHTS",
     description:
-      "We engineer tailored software solutions designed around real business requirements.",
+      "Purpose-built internal tools combining structured data dashboards, quoting estimators, and smart operational helpers.",
     extendedOverview:
-      "When off-the-shelf software forces awkward workarounds, bespoke tools unlock real speed. We design role-based web applications—covering CRM, inventory, QR dining floors, gym portals, booking tools, and executive dashboards—built cleanly for growth.",
-    contactServiceValue: "Custom Software",
-    routeSlug: "custom-software",
+      "We turn fragmented spreadsheets and manual calculators into focused web tools tailored to your team — combining clean dashboards, intelligent quoting helpers, automated summaries, and clear operational reporting.",
+    contactServiceValue: "Data Analytics",
+    routeSlug: "data-analytics",
     highlights: [
-      "Role-based web portals",
-      "CRM, billing & inventory",
-      "Booking & QR management",
-      "Analytics & reporting suites",
+      "Interactive quoting & estimators",
+      "Operational KPI dashboards",
+      "Smart document generators",
+      "Team utility web apps",
     ],
     deliverables: [
-      "Structured relational data models and modular API architecture",
-      "Role-scoped dashboards for owners, staff, trainers, or customers",
-      "Security-first validation, rate limiting, and row-level access controls",
-      "Long-term maintainability with clean TypeScript documentation",
+      "Dedicated browser-based internal tools scoped to one high-impact workflow",
+      "Clean executive summary views with exportable records and clear metrics",
+      "Safe role access and straightforward onboarding for non-technical staff",
+      "Modular foundations ready for future AI features and API connections",
     ],
     useCases: [
       {
-        title: "Industry Operations Portals",
+        title: "Quotation & Cost Calculators",
         detail:
-          "Purpose-built platforms for gyms, restaurants, salons, showrooms, and service providers.",
+          "Let sales teams or customers estimate material, area, and installation scope in seconds.",
       },
       {
-        title: "Internal Management Tools",
+        title: "Executive Reporting Portals",
         detail:
-          "Unifying client pipelines, project tracking, receipts, and daily records under one login.",
+          "Bring membership, collection, renewal, and enquiry totals into one clear view.",
       },
       {
-        title: "Performance Dashboards",
+        title: "Internal Team Utilities",
         detail:
-          "Structuring operational data into clear executive reporting and KPI views.",
+          "Replace error-prone manual sheets with validated forms and automated summaries.",
       },
     ],
   },

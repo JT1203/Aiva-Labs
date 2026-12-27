@@ -15,16 +15,16 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <>
-      <section className="bg-[#0E0E11] pt-32 pb-16 sm:pt-36 sm:pb-20">
+      <section className="bg-[#05070B] pt-32 pb-16 sm:pt-36 sm:pb-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="max-w-4xl space-y-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C6F135]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#00D9FF]">
               Selected Projects
             </p>
-            <h1 className="font-display text-4xl font-bold leading-[0.98] tracking-[-0.035em] text-[#F3F3EE] sm:text-6xl lg:text-7xl">
+            <h1 className="font-display text-4xl font-bold leading-[0.98] tracking-[-0.035em] text-[#F5F8FF] sm:text-6xl lg:text-7xl">
               Live launches and working prototypes
             </h1>
-            <p className="max-w-2xl text-base leading-relaxed text-[#9E9EA6] sm:text-lg">
+            <p className="max-w-2xl text-base leading-relaxed text-[#94A3B8] sm:text-lg">
               Every project shown here was genuinely built by AIVA Labs.
               Prototype systems are clearly labeled alongside live hosted
               deployments.
@@ -33,7 +33,7 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <section className="bg-[#0E0E11] pb-20">
+      <section className="bg-[#05070B] pb-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8 space-y-12">
           {PORTFOLIO_PROJECTS.map((project, idx) => (
             <PortfolioPreviewFrame

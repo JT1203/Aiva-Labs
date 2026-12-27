@@ -42,7 +42,8 @@ export const PRIMARY_NAV = [
   { label: "Home", href: "/#home", sectionId: "home" },
   { label: "About", href: "/#about", sectionId: "about" },
   { label: "Services", href: "/#services", sectionId: "services" },
-  { label: "Projects", href: "/#projects", sectionId: "projects" },
+  { label: "Technology", href: "/#technology", sectionId: "technology" },
+  { label: "Work", href: "/#projects", sectionId: "projects" },
   { label: "Process", href: "/#process", sectionId: "process" },
   { label: "Contact", href: "/#contact", sectionId: "contact" },
 ] as const;
@@ -240,6 +241,83 @@ export const NEURAL_CAPABILITIES: NeuralCapability[] = [
   },
 ];
 
+export const PIPELINE_STAGES = [
+  {
+    step: "01",
+    label: "IDEA",
+    title: "Concept & Opportunity",
+    description:
+      "Define the core business problem, user need, and target operational outcome before writing code.",
+  },
+  {
+    step: "02",
+    label: "DESIGN",
+    title: "Wireframes & Systems",
+    description:
+      "Shape information architecture, interface hierarchy, responsive flows, and interactive visual direction.",
+  },
+  {
+    step: "03",
+    label: "DEVELOPMENT",
+    title: "Engineering & Assembly",
+    description:
+      "Build modular Next.js frontends, typed APIs, relational data layers, and scalable cloud architecture.",
+  },
+  {
+    step: "04",
+    label: "INTELLIGENCE",
+    title: "AI & Automation Layer",
+    description:
+      "Connect intelligent assistants, workflow triggers, document pipelines, and cross-platform API bridges.",
+  },
+  {
+    step: "05",
+    label: "SOLUTION",
+    title: "Real-World Product",
+    description:
+      "Ship a fast, verified, client-owned digital system engineered to convert visitors and save team hours.",
+  },
+] as const;
+
+export const WHY_AIVA_PILLARS = [
+  {
+    code: "01",
+    title: "Innovation-first approach",
+    description:
+      "Every engagement starts with practical modern engineering — choosing tools that deliver real durability over passing trends.",
+  },
+  {
+    code: "02",
+    title: "Intelligent automation",
+    description:
+      "Eliminate repetitive lead handling, follow-ups, and manual data entry by connecting forms, WhatsApp, APIs, and AI.",
+  },
+  {
+    code: "03",
+    title: "Custom-built solutions",
+    description:
+      "Websites, operational portals, and internal software shaped around your actual workflow rather than rigid page builders.",
+  },
+  {
+    code: "04",
+    title: "Modern technology",
+    description:
+      "Engineered on Next.js, React, TypeScript, Tailwind CSS, and structured cloud APIs for fast load times and clean handoff.",
+  },
+  {
+    code: "05",
+    title: "Scalable architecture",
+    description:
+      "Modular codebases and clean data schemas ready to absorb new features, roles, catalogues, and integrations as you grow.",
+  },
+  {
+    code: "06",
+    title: "User-focused experiences",
+    description:
+      "Clear visual hierarchy, responsive mobile ergonomics, accessible contrast, and purposeful motion that guides action.",
+  },
+] as const;
+
 export const JOURNEY_STAGES = [
   {
     step: "01",
@@ -255,7 +333,7 @@ export const JOURNEY_STAGES = [
   },
   {
     step: "02",
-    title: "STRATEGISE",
+    title: "STRATEGIZE",
     subtitle: "Architecture & Plan",
     summary:
       "Identify the right technology and solution architecture with transparent scope, milestones and deliverables.",
@@ -280,17 +358,29 @@ export const JOURNEY_STAGES = [
   {
     step: "04",
     title: "DEVELOP",
-    subtitle: "Build & Optimise",
+    subtitle: "Build & Integrate",
     summary:
-      "Build, integrate, test and optimise the solution with clean TypeScript code, APIs and rigorous quality checks.",
+      "Build and integrate the solution with clean TypeScript code, connected APIs, and intelligent automation flows.",
     details: [
       "Full-stack engineering",
       "AI & workflow integration",
-      "Performance & QA testing",
+      "Clean modular codebase",
     ],
   },
   {
     step: "05",
+    title: "TEST",
+    subtitle: "Verify & Optimize",
+    summary:
+      "Audit responsiveness, accessibility, validation, edge cases, and runtime performance across desktop and mobile.",
+    details: [
+      "Cross-device responsive QA",
+      "Form & security validation",
+      "Speed & metadata checks",
+    ],
+  },
+  {
+    step: "06",
     title: "DEPLOY",
     subtitle: "Launch & Evolution",
     summary:

@@ -12,23 +12,23 @@ export const metadata: Metadata = {
 
 export default function TermsAndConditionsPage() {
   return (
-    <section className="bg-[#0E0E11] pt-32 pb-24 sm:pt-36">
+    <section className="bg-[#05070B] pt-32 pb-24 sm:pt-36">
       <div className="mx-auto max-w-4xl px-6 lg:px-8 space-y-10">
-        <div className="space-y-3 border-b border-[#F3F3EE]/12 pb-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C6F135]">
+        <div className="space-y-3 border-b border-[#F5F8FF]/12 pb-8">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#00D9FF]">
             Legal
           </p>
-          <h1 className="font-display text-4xl font-bold tracking-[-0.03em] text-[#F3F3EE] sm:text-5xl">
+          <h1 className="font-display text-4xl font-bold tracking-[-0.03em] text-[#F5F8FF] sm:text-5xl">
             Terms &amp; Conditions
           </h1>
-          <p className="text-sm text-[#9E9EA6]">
+          <p className="text-sm text-[#94A3B8]">
             Governing website usage for {SITE_CONFIG.legalName}
           </p>
         </div>
 
-        <div className="divide-y divide-[#F3F3EE]/10 text-sm leading-relaxed text-[#9E9EA6] sm:text-base">
+        <div className="divide-y divide-[#F5F8FF]/10 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
           <section className="space-y-2 py-6 first:pt-0">
-            <h2 className="font-display text-xl font-semibold text-[#F3F3EE]">
+            <h2 className="font-display text-xl font-semibold text-[#F5F8FF]">
               1. Acceptance of Terms
             </h2>
             <p>
@@ -39,7 +39,7 @@ export default function TermsAndConditionsPage() {
           </section>
 
           <section className="space-y-2 py-6">
-            <h2 className="font-display text-xl font-semibold text-[#F3F3EE]">
+            <h2 className="font-display text-xl font-semibold text-[#F5F8FF]">
               2. Services &amp; Project Quotations
             </h2>
             <p>
@@ -52,7 +52,7 @@ export default function TermsAndConditionsPage() {
           </section>
 
           <section className="space-y-2 py-6">
-            <h2 className="font-display text-xl font-semibold text-[#F3F3EE]">
+            <h2 className="font-display text-xl font-semibold text-[#F5F8FF]">
               3. Copyright &amp; Intellectual Property
             </h2>
             <p>
@@ -75,7 +75,7 @@ export default function TermsAndConditionsPage() {
           </section>
 
           <section className="space-y-2 py-6">
-            <h2 className="font-display text-xl font-semibold text-[#F3F3EE]">
+            <h2 className="font-display text-xl font-semibold text-[#F5F8FF]">
               4. External Links
             </h2>
             <p>
@@ -87,7 +87,7 @@ export default function TermsAndConditionsPage() {
           </section>
 
           <section className="space-y-2 py-6">
-            <h2 className="font-display text-xl font-semibold text-[#F3F3EE]">
+            <h2 className="font-display text-xl font-semibold text-[#F5F8FF]">
               5. Contact
             </h2>
             <p>
@@ -95,7 +95,7 @@ export default function TermsAndConditionsPage() {
               {SITE_CONFIG.legalName} via our contact page, at{" "}
               <a
                 href={`mailto:${SITE_CONFIG.optionalEmail}`}
-                className="text-[#F3F3EE] underline decoration-[#C6F135]/60 underline-offset-4 hover:text-[#C6F135]"
+                className="text-[#F5F8FF] underline decoration-[#00D9FF]/60 underline-offset-4 hover:text-[#00D9FF]"
               >
                 {SITE_CONFIG.optionalEmail}
               </a>

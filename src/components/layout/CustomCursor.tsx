@@ -122,23 +122,22 @@ export function CustomCursor() {
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
-      {/* Trailing ring / VIEW badge */}
       <div
         ref={ringRef}
-        className="fixed left-0 top-0 -translate-x-1/2 -translate-y-1/2 will-change-transform"
+        className="fixed left-0 top-0 will-change-transform"
         style={{ marginLeft: "-32px", marginTop: "-32px" }}
       >
         <div
           className={`flex h-16 w-16 items-center justify-center rounded-full border transition-[transform,background-color,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             isView
-              ? "scale-100 border-[#C6F135] bg-[#C6F135]"
+              ? "scale-100 border-[#00D9FF] bg-[#087FFF]"
               : isLink
-                ? "scale-75 border-[#C6F135] bg-[#C6F135]/10"
-                : "scale-50 border-[#F3F3EE]/50 bg-transparent"
+                ? "scale-75 border-[#00D9FF] bg-[#087FFF]/12"
+                : "scale-50 border-[#F5F8FF]/45 bg-transparent"
           } ${pressed ? "scale-[0.42]" : ""}`}
         >
           <span
-            className={`font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0E0E11] transition-opacity duration-200 ${
+            className={`font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F5F8FF] transition-opacity duration-200 ${
               isView ? "opacity-100" : "opacity-0"
             }`}
           >
@@ -147,14 +146,13 @@ export function CustomCursor() {
         </div>
       </div>
 
-      {/* Crisp small leading dot */}
       <div
         ref={dotRef}
         className="fixed left-0 top-0 will-change-transform"
         style={{ marginLeft: "-3px", marginTop: "-3px" }}
       >
         <div
-          className={`h-1.5 w-1.5 rounded-full bg-[#C6F135] transition-opacity duration-150 ${
+          className={`h-1.5 w-1.5 rounded-full bg-[#00D9FF] transition-opacity duration-150 ${
             isView ? "opacity-0" : "opacity-100"
           }`}
         />

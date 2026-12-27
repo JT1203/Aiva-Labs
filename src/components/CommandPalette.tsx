@@ -151,15 +151,15 @@ export function CommandPalette() {
       role="dialog"
       aria-modal="true"
       aria-label="Quick navigation"
-      className="fixed inset-0 z-[100] flex items-start justify-center bg-[#0E0E11]/85 px-4 pt-24"
+      className="fixed inset-0 z-[100] flex items-start justify-center bg-[#05070B]/85 px-4 pt-24"
       onClick={() => setOpen(false)}
     >
       <div
-        className="w-full max-w-xl overflow-hidden rounded-[2px] border border-[#F3F3EE]/20 bg-[#141418]"
+        className="w-full max-w-xl overflow-hidden rounded-[2px] border border-[#F5F8FF]/20 bg-[#0B0F17]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-[#F3F3EE]/12 px-4 py-3.5">
-          <Search className="h-4 w-4 text-[#C6F135]" strokeWidth={1.5} aria-hidden="true" />
+        <div className="flex items-center gap-3 border-b border-[#F5F8FF]/12 px-4 py-3.5">
+          <Search className="h-4 w-4 text-[#00D9FF]" strokeWidth={1.5} aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
@@ -170,21 +170,21 @@ export function CommandPalette() {
             }}
             onKeyDown={onInputKeyDown}
             placeholder="Jump to a section, service, or project"
-            className="flex-1 bg-transparent text-sm text-[#F3F3EE] placeholder-[#7F7F87] focus:outline-none"
+            className="flex-1 bg-transparent text-sm text-[#F5F8FF] placeholder-[#73829A] focus:outline-none"
           />
           <button
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Close quick navigation"
-            className="rounded-[2px] p-1 text-[#9E9EA6] hover:bg-[#1B1B20] hover:text-[#F3F3EE]"
+            className="rounded-[2px] p-1 text-[#94A3B8] hover:bg-[#101622] hover:text-[#F5F8FF]"
           >
             <X className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
 
-        <div className="max-h-80 overflow-y-auto divide-y divide-[#F3F3EE]/8">
+        <div className="max-h-80 overflow-y-auto divide-y divide-[#F5F8FF]/8">
           {filtered.length === 0 ? (
-            <p className="px-4 py-8 text-center text-sm text-[#9E9EA6]">
+            <p className="px-4 py-8 text-center text-sm text-[#94A3B8]">
               No matching pages or projects found
             </p>
           ) : (
@@ -198,14 +198,14 @@ export function CommandPalette() {
                   onClick={() => selectItem(item)}
                   className={`flex w-full items-center justify-between px-4 py-3 text-left text-sm transition-colors duration-100 ${
                     active
-                      ? "bg-[#C6F135] text-[#0E0E11]"
-                      : "text-[#F3F3EE] hover:bg-[#1B1B20]"
+                      ? "bg-[#00D9FF] text-[#05070B]"
+                      : "text-[#F5F8FF] hover:bg-[#101622]"
                   }`}
                 >
                   <div className="flex items-center gap-4">
                     <span
                       className={`w-16 font-mono text-[10px] uppercase tracking-[0.12em] ${
-                        active ? "text-[#0E0E11]/75" : "text-[#7F7F87]"
+                        active ? "text-[#05070B]/75" : "text-[#73829A]"
                       }`}
                     >
                       {item.category}

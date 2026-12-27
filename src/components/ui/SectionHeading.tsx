@@ -30,7 +30,7 @@ export function SectionHeading({
     return (
       <>
         {parts[0]}
-        <span className="text-[#C6F135]">{highlight}</span>
+        <span className="text-[#00D9FF]">{highlight}</span>
         {parts.slice(1).join(highlight)}
       </>
     );
@@ -42,7 +42,7 @@ export function SectionHeading({
     >
       <Reveal y={16} className={`flex items-center gap-3 ${centered ? "justify-center" : ""}`}>
         {index ? (
-          <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#C6F135] tabular-nums">
+          <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#00D9FF] tabular-nums">
             {Number.isFinite(numericIndex) ? (
               <CountUp value={numericIndex} pad={2} duration={650} />
             ) : (
@@ -50,21 +50,21 @@ export function SectionHeading({
             )}
           </span>
         ) : null}
-        <span className="h-px w-8 bg-[#F3F3EE]/25" aria-hidden="true" />
-        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9E9EA6]">
+        <span className="h-px w-8 bg-[#087FFF]/70" aria-hidden="true" />
+        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#94A3B8]">
           {eyebrow}
         </span>
       </Reveal>
 
       <ClipReveal delay={0.05}>
-        <h2 className="font-display text-3xl font-bold leading-[1.04] tracking-[-0.03em] text-[#F3F3EE] sm:text-5xl lg:text-[3.5rem]">
+        <h2 className="font-display text-3xl font-bold leading-[1.04] tracking-[-0.03em] text-[#F5F8FF] sm:text-5xl lg:text-[3.25rem]">
           {renderTitle()}
         </h2>
       </ClipReveal>
 
       {description ? (
         <Reveal delay={0.12} y={20}>
-          <p className="max-w-2xl text-sm leading-relaxed text-[#9E9EA6] sm:text-base">
+          <p className="max-w-2xl text-sm leading-relaxed text-[#94A3B8] sm:text-base">
             {description}
           </p>
         </Reveal>

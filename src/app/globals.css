@@ -5,39 +5,33 @@
   --font-display: var(--font-display-space), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-jetbrains), ui-monospace, SFMono-Regular, monospace;
 
-  --color-bg: #0E0E11;
-  --color-surface: #141418;
-  --color-raised: #1B1B20;
-  --color-lime: #C6F135;
-  --color-ink: #F3F3EE;
-  --color-muted: #9E9EA6;
-  --color-meta: #7F7F87;
-
-  /* Backwards-compatible semantic aliases */
-  --color-space: #0E0E11;
-  --color-navy: #141418;
-  --color-electric: #C6F135;
-  --color-cyan: #C6F135;
-  --color-ice: #F3F3EE;
-  --color-slate-muted: #9E9EA6;
+  --color-bg: #05070B;
+  --color-surface: #0B0F17;
+  --color-raised: #101622;
+  --color-electric: #087FFF;
+  --color-cyan: #00D9FF;
+  --color-ink: #F5F8FF;
+  --color-muted: #94A3B8;
+  --color-meta: #73829A;
 }
 
 :root {
   color-scheme: dark;
-  --bg: #0E0E11;
-  --surface: #141418;
-  --raised: #1B1B20;
-  --accent: #C6F135;
-  --text-primary: #F3F3EE;
-  --text-secondary: #9E9EA6;
-  --text-muted: #7F7F87;
-  --border-subtle: rgba(243, 243, 238, 0.12);
-  --border-strong: rgba(243, 243, 238, 0.24);
-  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --bg: #05070B;
+  --surface: #0B0F17;
+  --raised: #101622;
+  --accent: #087FFF;
+  --accent-secondary: #00D9FF;
+  --text-primary: #F5F8FF;
+  --text-secondary: #94A3B8;
+  --text-muted: #73829A;
+  --border-subtle: rgba(245, 248, 255, 0.1);
+  --border-strong: rgba(0, 217, 255, 0.32);
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
-  background-color: #0E0E11;
+  background-color: #05070B;
 }
 
 html.lenis,
@@ -54,8 +48,8 @@ html.lenis body {
 }
 
 body {
-  background-color: #0E0E11;
-  color: #F3F3EE;
+  background-color: #05070B;
+  color: #F5F8FF;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -75,56 +69,43 @@ h4,
 }
 
 ::selection {
-  background-color: #C6F135;
-  color: #0E0E11;
+  background-color: rgba(8, 127, 255, 0.42);
+  color: #F5F8FF;
 }
 
-/* Flat dark scrollbar */
+/* Refined technical scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0E0E11;
+  background: #05070B;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(243, 243, 238, 0.18);
+  background: rgba(148, 163, 184, 0.24);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C6F135;
+  background: #087FFF;
 }
 
-/* Subtle architectural grain texture (inline SVG, zero network requests) */
+/* Subtle architectural grid background (low opacity, no neon glow) */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(245, 248, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 248, 255, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Subtle inline SVG grain texture */
 .bg-grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   background-size: 200px 200px;
 }
 
-/* Infinite editorial marquee */
-@keyframes marquee-scroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 34s linear infinite;
-  will-change: transform;
-}
-
-.marquee-wrapper:hover .animate-marquee {
-  animation-play-state: paused;
-}
-
-/* Lime wipe curtain keyframes for section transitions */
+/* Electric blue/cyan wipe curtain keyframes for section transitions */
 @keyframes wipe-in {
   0% {
     transform: scaleY(0);
@@ -144,7 +125,7 @@ h4,
 }
 
 .animate-wipe-in {
-  animation: wipe-in 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: wipe-in 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-wipe-out {
@@ -152,7 +133,6 @@ h4,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
   .animate-wipe-in,
   .animate-wipe-out {
     animation: none;

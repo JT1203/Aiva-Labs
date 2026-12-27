@@ -12,23 +12,23 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <section className="bg-[#0E0E11] pt-32 pb-24 sm:pt-36">
+    <section className="bg-[#05070B] pt-32 pb-24 sm:pt-36">
       <div className="mx-auto max-w-4xl px-6 lg:px-8 space-y-10">
-        <div className="space-y-3 border-b border-[#F3F3EE]/12 pb-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C6F135]">
+        <div className="space-y-3 border-b border-[#F5F8FF]/12 pb-8">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#00D9FF]">
             Legal
           </p>
-          <h1 className="font-display text-4xl font-bold tracking-[-0.03em] text-[#F3F3EE] sm:text-5xl">
+          <h1 className="font-display text-4xl font-bold tracking-[-0.03em] text-[#F5F8FF] sm:text-5xl">
             Privacy Policy
           </h1>
-          <p className="text-sm text-[#9E9EA6]">
+          <p className="text-sm text-[#94A3B8]">
             Effective for {SITE_CONFIG.legalName} ({SITE_CONFIG.tagline})
           </p>
         </div>
 
-        <div className="divide-y divide-[#F3F3EE]/10 text-sm leading-relaxed text-[#9E9EA6] sm:text-base">
+        <div className="divide-y divide-[#F5F8FF]/10 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
           <section className="space-y-2 py-6 first:pt-0">
-            <h2 className="font-display text-xl font-semibold text-[#F3F3EE]">
+            <h2 className="font-display text-xl font-semibold text-[#F5F8FF]">
               1. Information We Collect
             </h2>
             <p>
@@ -41,7 +41,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-2 py-6">
-            <h2 className="font-display text-xl font-semibold text-[#F3F3EE]">
+            <h2 className="font-display text-xl font-semibold text-[#F5F8FF]">
               2. How We Use Your Information
             </h2>
             <p>
@@ -54,7 +54,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-2 py-6">
-            <h2 className="font-display text-xl font-semibold text-[#F3F3EE]">
+            <h2 className="font-display text-xl font-semibold text-[#F5F8FF]">
               3. Communication Channels &amp; Optional Analytics
             </h2>
             <p>
@@ -67,7 +67,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-2 py-6">
-            <h2 className="font-display text-xl font-semibold text-[#F3F3EE]">
+            <h2 className="font-display text-xl font-semibold text-[#F5F8FF]">
               4. Data Security &amp; Retention
             </h2>
             <p>
@@ -79,7 +79,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-2 py-6">
-            <h2 className="font-display text-xl font-semibold text-[#F3F3EE]">
+            <h2 className="font-display text-xl font-semibold text-[#F5F8FF]">
               5. Contact Regarding Privacy
             </h2>
             <p>
@@ -87,7 +87,7 @@ export default function PrivacyPolicyPage() {
               submitted, please contact {SITE_CONFIG.legalName} directly at{" "}
               <a
                 href={`mailto:${SITE_CONFIG.optionalEmail}`}
-                className="text-[#F3F3EE] underline decoration-[#C6F135]/60 underline-offset-4 hover:text-[#C6F135]"
+                className="text-[#F5F8FF] underline decoration-[#00D9FF]/60 underline-offset-4 hover:text-[#00D9FF]"
               >
                 {SITE_CONFIG.optionalEmail}
               </a>{" "}

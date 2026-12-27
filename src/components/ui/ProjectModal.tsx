@@ -46,7 +46,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
           onClick={onClose}
-          className="fixed inset-0 z-[110] flex items-center justify-center bg-[#0E0E11]/88 p-4"
+          className="fixed inset-0 z-[110] flex items-center justify-center bg-[#05070B]/88 p-4"
         >
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -55,13 +55,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
             data-lenis-prevent
-            className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-[2px] border border-[#F3F3EE]/20 bg-[#141418] p-6 sm:p-10"
+            className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-[2px] border border-[#F5F8FF]/20 bg-[#0B0F17] p-6 sm:p-10"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close project details"
-              className="absolute right-5 top-5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-[#F3F3EE]/18 text-[#9E9EA6] transition-colors hover:border-[#F3F3EE] hover:text-[#F3F3EE]"
+              className="absolute right-5 top-5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-[#F5F8FF]/18 text-[#94A3B8] transition-colors hover:border-[#F5F8FF] hover:text-[#F5F8FF]"
             >
               <X className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </button>
@@ -69,13 +69,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <div className="space-y-6">
               <div className="space-y-2 pr-10">
                 <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em]">
-                  <span className="text-[#C6F135] tabular-nums">{project.id}</span>
-                  <span className="text-[#7F7F87]">&middot;</span>
-                  <span className="text-[#9E9EA6]">{project.industry}</span>
-                  <span className="inline-flex items-center gap-1.5 text-[#F3F3EE]">
+                  <span className="text-[#00D9FF] tabular-nums">{project.id}</span>
+                  <span className="text-[#73829A]">&middot;</span>
+                  <span className="text-[#94A3B8]">{project.industry}</span>
+                  <span className="inline-flex items-center gap-1.5 text-[#F5F8FF]">
                     <span
                       className={`h-1.5 w-1.5 ${
-                        project.isPrototype ? "bg-[#9E9EA6]" : "bg-[#C6F135]"
+                        project.isPrototype ? "bg-[#94A3B8]" : "bg-[#00D9FF]"
                       }`}
                       aria-hidden="true"
                     />
@@ -84,19 +84,19 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
                 <h3
                   id="project-modal-title"
-                  className="font-display text-3xl font-bold tracking-[-0.03em] text-[#F3F3EE] sm:text-4xl"
+                  className="font-display text-3xl font-bold tracking-[-0.03em] text-[#F5F8FF] sm:text-4xl"
                 >
                   {project.name}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#9E9EA6]">
+                <p className="text-sm leading-relaxed text-[#94A3B8]">
                   {project.overview}
                 </p>
               </div>
 
               {currentView ? (
-                <div className="overflow-hidden border border-[#F3F3EE]/14 bg-[#0E0E11]">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F3F3EE]/12 px-4 py-2.5">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#9E9EA6]">
+                <div className="overflow-hidden border border-[#F5F8FF]/14 bg-[#05070B]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F5F8FF]/12 px-4 py-2.5">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8]">
                       {currentView.label}
                     </span>
                     {project.views.length > 1 ? (
@@ -113,8 +113,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                             }
                             className={`rounded-[2px] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors ${
                               view.id === currentView.id
-                                ? "bg-[#C6F135] text-[#0E0E11]"
-                                : "text-[#9E9EA6] hover:text-[#F3F3EE]"
+                                ? "bg-[#00D9FF] text-[#05070B]"
+                                : "text-[#94A3B8] hover:text-[#F5F8FF]"
                             }`}
                           >
                             {view.label}
@@ -125,7 +125,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   </div>
                   {currentView.isMobile ? (
                     <div className="flex justify-center p-6">
-                      <div className="relative aspect-[9/16] w-[240px] overflow-hidden border border-[#F3F3EE]/18">
+                      <div className="relative aspect-[9/16] w-[240px] overflow-hidden border border-[#F5F8FF]/18">
                         <Image
                           src={currentView.image}
                           alt={currentView.alt}
@@ -148,15 +148,15 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
               ) : null}
 
-              <div className="grid gap-8 border-t border-[#F3F3EE]/12 pt-6 sm:grid-cols-2">
+              <div className="grid gap-8 border-t border-[#F5F8FF]/12 pt-6 sm:grid-cols-2">
                 <div className="space-y-3">
-                  <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C6F135]">
+                  <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#00D9FF]">
                     Verified Features
                   </h4>
-                  <ul className="space-y-2 text-sm text-[#F3F3EE]">
+                  <ul className="space-y-2 text-sm text-[#F5F8FF]">
                     {project.verifiedFeatures.map((feat) => (
                       <li key={feat} className="flex items-baseline gap-2.5">
-                        <span className="text-[#C6F135]" aria-hidden="true">
+                        <span className="text-[#00D9FF]" aria-hidden="true">
                           &mdash;
                         </span>
                         <span className="capitalize">{feat}</span>
@@ -166,14 +166,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
 
                 <div className="space-y-3">
-                  <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C6F135]">
+                  <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#00D9FF]">
                     Technology Stack
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {project.technologyStack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-[2px] border border-[#F3F3EE]/15 px-2.5 py-1 font-mono text-[11px] text-[#9E9EA6]"
+                        className="rounded-[2px] border border-[#F5F8FF]/15 px-2.5 py-1 font-mono text-[11px] text-[#94A3B8]"
                       >
                         {tech}
                       </span>
@@ -182,11 +182,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 border-t border-[#F3F3EE]/12 pt-6">
+              <div className="flex flex-wrap items-center gap-3 border-t border-[#F5F8FF]/12 pt-6">
                 <Link
                   href={`/work/${project.slug}`}
                   onClick={onClose}
-                  className="inline-flex h-11 items-center gap-2 rounded-[2px] bg-[#C6F135] px-6 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#0E0E11] transition-colors hover:bg-[#F3F3EE]"
+                  className="inline-flex h-11 items-center gap-2 rounded-[2px] bg-[#00D9FF] px-6 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#05070B] transition-colors hover:bg-[#F5F8FF]"
                 >
                   <span>Full Case Study Page</span>
                   <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
@@ -196,7 +196,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-[#F3F3EE]/25 px-6 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#F3F3EE] transition-colors hover:bg-[#F3F3EE] hover:text-[#0E0E11]"
+                    className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-[#F5F8FF]/25 px-6 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#F5F8FF] transition-colors hover:bg-[#F5F8FF] hover:text-[#05070B]"
                   >
                     <span>Visit Live Website</span>
                     <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />

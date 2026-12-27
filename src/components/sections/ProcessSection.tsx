@@ -10,17 +10,14 @@ import { LazyMount } from "@/components/three/LazyMount";
 
 const ProcessEnergyScene = dynamic(
   () => import("@/components/three/ProcessEnergyScene"),
-  {
-    ssr: false,
-    loading: () => <ProcessEnergyFallback />,
-  }
+  { ssr: false, loading: () => <ProcessEnergyFallback /> }
 );
 
 export function ProcessSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const progressRef = useRef(0.2);
+  const progressRef = useRef(0.18);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [displayPercent, setDisplayPercent] = useState(20);
+  const [displayPercent, setDisplayPercent] = useState(17);
 
   useEffect(() => {
     let ticking = false;
@@ -74,102 +71,97 @@ export function ProcessSection() {
     <section
       id="process"
       ref={sectionRef}
-      className="relative border-t border-[#F3F3EE]/12 bg-[#0E0E11] py-24 sm:py-32"
+      className="relative border-t border-[#F5F8FF]/10 bg-[#05070B] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8 space-y-12">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            index="05"
-            eyebrow="How We Work · The Development Journey"
-            title="From Idea To Intelligent Launch."
-            highlight="Intelligent Launch."
-            description="A transparent five-stage engineering workflow driven by clarity, speed and measurable reliability."
+            index="07"
+            eyebrow="Our Development Process"
+            title="Six Disciplined Stages To Launch."
+            highlight="Stages To Launch."
+            description="A transparent engineering timeline from initial discovery through verification and production deployment."
           />
 
           <Reveal className="flex items-baseline gap-3 font-mono text-xs uppercase tracking-[0.14em]">
-            <span className="text-[#7F7F87]">
+            <span className="text-[#73829A]">
               Stage {JOURNEY_STAGES[activeIndex].step}
             </span>
-            <span className="text-[#C6F135] tabular-nums">
+            <span className="text-[#00D9FF] tabular-nums">
               {displayPercent}% Complete
             </span>
           </Reveal>
         </div>
 
-        {/* Restored 3D Energy Conduit Stage with 3D scroll depth */}
         <Scroll3DStage tilt={5} depthY={22}>
-          <div className="relative h-36 w-full overflow-hidden border border-[#F3F3EE]/12 bg-[#141418] sm:h-44">
+          <div className="relative h-36 w-full overflow-hidden border border-[#F5F8FF]/12 bg-[#0B0F17] sm:h-44">
             <LazyMount fallback={<ProcessEnergyFallback />}>
               <ProcessEnergyScene progressRef={progressRef} />
             </LazyMount>
-            <div className="pointer-events-none absolute inset-x-6 top-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#7F7F87]">
+            <div className="pointer-events-none absolute inset-x-6 top-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#73829A]">
               <span>Energy Conduit &middot; Stage {JOURNEY_STAGES[activeIndex].step}</span>
-              <span className="text-[#C6F135] tabular-nums">
+              <span className="text-[#00D9FF] tabular-nums">
                 {displayPercent}% Complete
               </span>
             </div>
           </div>
         </Scroll3DStage>
 
-        {/* Flat razor-thin progress line */}
-        <div className="relative h-[2px] w-full bg-[#F3F3EE]/12" aria-hidden="true">
+        <div className="relative h-[2px] w-full bg-[#F5F8FF]/10" aria-hidden="true">
           <div
-            className="h-full origin-left bg-[#C6F135] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            className="h-full origin-left bg-[#00D9FF] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
             style={{ transform: `scaleX(${displayPercent / 100})` }}
           />
         </div>
 
-        {/* Editorial five-stage grid with thin divider rules */}
-        <div className="grid border-b border-[#F3F3EE]/12 md:grid-cols-5 md:divide-x md:divide-[#F3F3EE]/12">
+        {/* Six stages */}
+        <div className="grid border-b border-[#F5F8FF]/12 sm:grid-cols-2 lg:grid-cols-6 lg:divide-x lg:divide-[#F5F8FF]/10">
           {JOURNEY_STAGES.map((stage, idx) => {
             const active = idx === activeIndex;
-
             return (
-              <Reveal key={stage.step} delay={idx * 0.06} y={24}>
+              <Reveal key={stage.step} delay={idx * 0.05} y={24}>
                 <button
                   type="button"
                   onClick={() => handleSelectStage(idx)}
-                  className={`group flex h-full w-full flex-col justify-between gap-8 border-t border-[#F3F3EE]/12 p-6 text-left transition-[background-color,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] md:border-t-0 ${
+                  className={`group flex h-full w-full flex-col justify-between gap-6 border-t border-[#F5F8FF]/10 p-5 text-left transition-[background-color,color] duration-300 lg:border-t-0 ${
                     active
-                      ? "bg-[#141418] text-[#F3F3EE]"
-                      : "bg-transparent text-[#9E9EA6] hover:bg-[#141418]/60"
+                      ? "bg-[#0B0F17] text-[#F5F8FF]"
+                      : "bg-transparent text-[#94A3B8] hover:bg-[#0B0F17]/60"
                   }`}
                 >
-                  <div className="space-y-4">
+                  <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <span
-                        className={`font-display text-4xl font-bold leading-none tabular-nums transition-colors duration-300 ${
-                          active ? "text-[#C6F135]" : "text-[#F3F3EE]/22"
+                        className={`font-display text-3xl font-bold leading-none tabular-nums transition-colors duration-300 ${
+                          active ? "text-[#00D9FF]" : "text-[#F5F8FF]/22"
                         }`}
                       >
                         <CountUp value={idx + 1} pad={2} duration={650} />
                       </span>
                       <span
                         aria-hidden="true"
-                        className={`h-1.5 w-1.5 transition-colors duration-300 ${
-                          active ? "bg-[#C6F135]" : "bg-[#F3F3EE]/20"
+                        className={`h-1.5 w-1.5 ${
+                          active ? "bg-[#00D9FF]" : "bg-[#F5F8FF]/20"
                         }`}
                       />
                     </div>
-
                     <div>
-                      <h3 className="font-display text-xl font-bold tracking-[-0.01em] text-[#F3F3EE]">
+                      <h3 className="font-display text-lg font-bold tracking-[-0.01em] text-[#F5F8FF]">
                         {stage.title}
                       </h3>
-                      <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#7F7F87]">
+                      <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#73829A]">
                         {stage.subtitle}
                       </p>
                     </div>
-
-                    <p className="text-xs leading-relaxed text-[#9E9EA6]">
+                    <p className="text-xs leading-relaxed text-[#94A3B8]">
                       {stage.summary}
                     </p>
                   </div>
 
-                  <ul className="space-y-2 border-t border-[#F3F3EE]/12 pt-4 font-mono text-[11px] text-[#9E9EA6]">
+                  <ul className="space-y-1.5 border-t border-[#F5F8FF]/10 pt-3 font-mono text-[10px] text-[#94A3B8]">
                     {stage.details.map((d) => (
                       <li key={d} className="flex items-baseline gap-2">
-                        <span className="text-[#C6F135]" aria-hidden="true">
+                        <span className="text-[#00D9FF]" aria-hidden="true">
                           &mdash;
                         </span>
                         <span>{d}</span>

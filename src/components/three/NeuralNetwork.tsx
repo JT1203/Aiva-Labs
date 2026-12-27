@@ -59,10 +59,10 @@ function NeuralDust({ count }: { count: number }) {
   return (
     <points ref={ref} geometry={geometry}>
       <pointsMaterial
-        size={0.025}
-        color="#F3F3EE"
+        size={0.028}
+        color="#00D9FF"
         transparent
-        opacity={0.22}
+        opacity={0.28}
         sizeAttenuation
         depthWrite={false}
       />
@@ -107,7 +107,7 @@ function NeuralRig({
       const pts = curve.getPoints(40);
       const geometry = new THREE.BufferGeometry().setFromPoints(pts);
       const material = new THREE.LineBasicMaterial({
-        color: "#F3F3EE",
+        color: "#087FFF",
         transparent: true,
         opacity: 0.28,
         depthWrite: false,
@@ -138,9 +138,9 @@ function NeuralRig({
       const pts = curve.getPoints(30);
       const geometry = new THREE.BufferGeometry().setFromPoints(pts);
       const material = new THREE.LineBasicMaterial({
-        color: "#F3F3EE",
+        color: "#087FFF",
         transparent: true,
-        opacity: 0.12,
+        opacity: 0.14,
         depthWrite: false,
       });
       list.push({
@@ -170,11 +170,11 @@ function NeuralRig({
     filaments.forEach((f) => {
       const isMatch = f.capId.split(":").includes(focusId);
       if (isMatch) {
-        f.material.color.set("#C6F135");
-        f.material.opacity = f.secondary ? 0.45 : 0.9;
+        f.material.color.set("#00D9FF");
+        f.material.opacity = f.secondary ? 0.5 : 0.92;
       } else {
-        f.material.color.set("#F3F3EE");
-        f.material.opacity = f.secondary ? 0.08 : 0.18;
+        f.material.color.set("#087FFF");
+        f.material.opacity = f.secondary ? 0.1 : 0.24;
       }
     });
   }, [filaments, focusId]);
@@ -248,10 +248,10 @@ function NeuralRig({
 
   return (
     <>
-      <color attach="background" args={["#141418"]} />
-      <ambientLight intensity={0.45} color="#F3F3EE" />
-      <directionalLight position={[4, 5, 5]} intensity={1.4} color="#F3F3EE" />
-      <pointLight position={[0, 0, 2]} intensity={8} distance={9} color="#C6F135" />
+      <color attach="background" args={["#0B0F17"]} />
+      <ambientLight intensity={0.48} color="#DCE8FF" />
+      <directionalLight position={[4, 5, 5]} intensity={1.5} color="#F5F8FF" />
+      <pointLight position={[0, 0, 2]} intensity={10} distance={9} color="#00D9FF" />
 
       <NeuralDust count={dustCount} />
 
@@ -266,34 +266,29 @@ function NeuralRig({
           frustumCulled={false}
         >
           <sphereGeometry args={[0.032, 8, 8]} />
-          <meshBasicMaterial color="#C6F135" transparent opacity={0.9} depthWrite={false} />
+          <meshBasicMaterial color="#00D9FF" transparent opacity={0.95} depthWrite={false} />
         </instancedMesh>
 
-        {/* Central Core Node */}
         <group>
           <mesh ref={coreRef}>
             <icosahedronGeometry args={[0.6, 1]} />
-            <meshStandardMaterial
-              color="#1B1B20"
-              metalness={0.65}
-              roughness={0.35}
-            />
+            <meshStandardMaterial color="#0E1B33" metalness={0.7} roughness={0.28} />
           </mesh>
           <mesh scale={1.08}>
             <icosahedronGeometry args={[0.6, 1]} />
-            <meshBasicMaterial color="#F3F3EE" wireframe transparent opacity={0.35} />
+            <meshBasicMaterial color="#00D9FF" wireframe transparent opacity={0.4} />
           </mesh>
           <mesh>
             <sphereGeometry args={[0.24, 20, 20]} />
-            <meshBasicMaterial color="#C6F135" />
+            <meshBasicMaterial color="#087FFF" />
           </mesh>
           <mesh ref={coreRingARef} rotation={[Math.PI * 0.36, 0.3, 0]}>
             <torusGeometry args={[0.98, 0.009, 10, 84]} />
-            <meshBasicMaterial color="#C6F135" transparent opacity={0.6} />
+            <meshBasicMaterial color="#00D9FF" transparent opacity={0.62} />
           </mesh>
           <mesh ref={coreRingBRef} rotation={[Math.PI * 0.58, -0.45, 0]}>
             <torusGeometry args={[1.18, 0.006, 10, 84]} />
-            <meshBasicMaterial color="#F3F3EE" transparent opacity={0.25} />
+            <meshBasicMaterial color="#087FFF" transparent opacity={0.34} />
           </mesh>
         </group>
 
@@ -327,28 +322,28 @@ function NeuralRig({
               <mesh scale={lit ? 1.24 : 1}>
                 <octahedronGeometry args={[0.28, 0]} />
                 <meshStandardMaterial
-                  color={lit ? "#C6F135" : "#24242A"}
-                  metalness={0.55}
-                  roughness={0.38}
+                  color={lit ? "#00D9FF" : "#12243F"}
+                  metalness={0.6}
+                  roughness={0.32}
                 />
               </mesh>
 
               <mesh scale={lit ? 1.5 : 1.22}>
                 <octahedronGeometry args={[0.28, 0]} />
                 <meshBasicMaterial
-                  color={lit ? "#C6F135" : "#F3F3EE"}
+                  color={lit ? "#00D9FF" : "#087FFF"}
                   wireframe
                   transparent
-                  opacity={lit ? 0.8 : 0.25}
+                  opacity={lit ? 0.85 : 0.32}
                 />
               </mesh>
 
               <mesh rotation={[Math.PI * 0.42, 0.3, 0]}>
                 <torusGeometry args={[0.46, lit ? 0.009 : 0.005, 8, 40]} />
                 <meshBasicMaterial
-                  color={lit ? "#C6F135" : "#F3F3EE"}
+                  color={lit ? "#00D9FF" : "#087FFF"}
                   transparent
-                  opacity={lit ? 0.85 : 0.2}
+                  opacity={lit ? 0.85 : 0.25}
                 />
               </mesh>
 

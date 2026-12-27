@@ -27,12 +27,12 @@ const PORTAL_FRAG = /* glsl */ `
     float innerWave = sin(dist * 16.0 - uTime * 1.4) * 0.5 + 0.5;
     float arc = smoothstep(0.3, 0.9, sin(angle * 3.0 - uTime * 0.7) * 0.5 + 0.5);
 
-    vec3 charcoal = vec3(0.055, 0.055, 0.067);
-    vec3 lime = vec3(0.776, 0.945, 0.208);
-    vec3 offWhite = vec3(0.953, 0.953, 0.933);
+    vec3 deep = vec3(0.02, 0.03, 0.05);
+    vec3 blue = vec3(0.03, 0.50, 1.0);
+    vec3 cyan = vec3(0.0, 0.85, 1.0);
 
-    vec3 col = mix(charcoal, offWhite, innerWave * 0.06 * smoothstep(0.85, 0.1, dist));
-    col += lime * ring * (0.28 + 0.32 * arc);
+    vec3 col = mix(deep, blue, innerWave * 0.12 * smoothstep(0.85, 0.1, dist));
+    col += cyan * ring * (0.28 + 0.35 * arc);
 
     float alpha = smoothstep(1.02, 0.6, dist) * 0.55;
     gl_FragColor = vec4(col, alpha);
@@ -73,7 +73,7 @@ function PortalParticles({ count }: { count: number }) {
     <points ref={ref} geometry={geometry}>
       <pointsMaterial
         size={0.032}
-        color="#F3F3EE"
+        color="#00D9FF"
         transparent
         opacity={0.28}
         sizeAttenuation
@@ -154,9 +154,9 @@ function PortalRig({
 
   return (
     <>
-      <color attach="background" args={["#0E0E11"]} />
-      <ambientLight intensity={0.45} color="#F3F3EE" />
-      <directionalLight position={[4, 4, 5]} intensity={1.2} color="#F3F3EE" />
+      <color attach="background" args={["#05070B"]} />
+      <ambientLight intensity={0.45} color="#D8E8FF" />
+      <directionalLight position={[4, 4, 5]} intensity={1.3} color="#F5F8FF" />
 
       <PortalParticles count={particleCount} />
 
@@ -168,22 +168,22 @@ function PortalRig({
 
         <mesh ref={ringARef}>
           <torusGeometry args={[2.08, 0.04, 16, 120]} />
-          <meshStandardMaterial color="#25252C" metalness={0.85} roughness={0.28} />
+          <meshStandardMaterial color="#0D1F38" metalness={0.85} roughness={0.25} />
         </mesh>
 
         <mesh position={[0, 0, 0.08]}>
-          <torusGeometry args={[1.9, 0.014, 12, 120]} />
-          <meshBasicMaterial color="#C6F135" transparent opacity={0.65} />
+          <torusGeometry args={[1.9, 0.015, 12, 120]} />
+          <meshBasicMaterial color="#00D9FF" transparent opacity={0.72} />
         </mesh>
 
         <mesh ref={ringBRef} position={[0, 0, 0.18]}>
-          <torusGeometry args={[2.38, 0.01, 10, 96, Math.PI * 1.35]} />
-          <meshBasicMaterial color="#F3F3EE" transparent opacity={0.35} />
+          <torusGeometry args={[2.38, 0.011, 12, 96, Math.PI * 1.35]} />
+          <meshBasicMaterial color="#087FFF" transparent opacity={0.45} />
         </mesh>
 
         <mesh ref={ringCRef} position={[0, 0, -0.28]}>
           <torusGeometry args={[2.68, 0.012, 12, 96]} />
-          <meshBasicMaterial color="#F3F3EE" transparent opacity={0.14} />
+          <meshBasicMaterial color="#F5F8FF" transparent opacity={0.14} />
         </mesh>
       </group>
     </>

@@ -37,7 +37,7 @@ const jetbrainsMono = JetBrains_Mono({
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
 
 export const viewport: Viewport = {
-  themeColor: "#0E0E11",
+  themeColor: "#05070B",
   colorScheme: "dark",
 };
 
@@ -139,10 +139,10 @@ export default function RootLayout({
       lang="en"
       className={`dark ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-[#0E0E11] text-[#F3F3EE] antialiased selection:bg-[#C6F135] selection:text-[#0E0E11]">
+      <body className="min-h-screen flex flex-col bg-[#05070B] text-[#F5F8FF] antialiased selection:bg-[#00D9FF] selection:text-[#05070B]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:bg-[#C6F135] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#0E0E11]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:bg-[#00D9FF] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#05070B]"
         >
           Skip to main content
         </a>

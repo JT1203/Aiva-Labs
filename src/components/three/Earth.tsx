@@ -98,19 +98,19 @@ export function Earth({ radius = 2.05, segments = 48 }: EarthProps) {
 
   return (
     <group>
-      {/* Solid dark occluding core matching page charcoal */}
+      {/* Solid dark occluding core matching page black */}
       <mesh>
         <sphereGeometry args={[radius - 0.006, segments, segments]} />
-        <meshBasicMaterial color="#0E0E11" />
+        <meshBasicMaterial color="#05070B" />
       </mesh>
 
-      {/* Subtle architectural rim ring */}
+      {/* Subtle atmospheric rim tint */}
       <mesh>
         <sphereGeometry args={[radius, segments, segments]} />
         <meshBasicMaterial
-          color="#F3F3EE"
+          color="#087FFF"
           transparent
-          opacity={0.025}
+          opacity={0.05}
           depthWrite={false}
         />
       </mesh>
@@ -118,9 +118,9 @@ export function Earth({ radius = 2.05, segments = 48 }: EarthProps) {
       {/* Quiet latitude/longitude graticule wireframe */}
       <lineSegments geometry={graticuleGeometry}>
         <lineBasicMaterial
-          color="#F3F3EE"
+          color="#087FFF"
           transparent
-          opacity={0.06}
+          opacity={0.14}
           depthWrite={false}
         />
       </lineSegments>
@@ -128,9 +128,9 @@ export function Earth({ radius = 2.05, segments = 48 }: EarthProps) {
       {/* Crisp vector continent outlines (TopoJSON land-110m) */}
       <lineSegments geometry={coastGeometry}>
         <lineBasicMaterial
-          color="#F3F3EE"
+          color="#00D9FF"
           transparent
-          opacity={0.28}
+          opacity={0.34}
           depthWrite={false}
         />
       </lineSegments>

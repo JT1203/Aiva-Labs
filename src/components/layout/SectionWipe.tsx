@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Lime wipe transition between homepage sections triggered by anchor clicks.
- * Pure GPU transform (scaleY) — zero layout thrashing.
+ * Restrained electric-blue curtain wipe between sections on anchor click.
  */
 export function SectionWipe() {
   const [stage, setStage] = useState<"idle" | "in" | "out">("idle");
@@ -48,7 +47,7 @@ export function SectionWipe() {
       const t1 = window.setTimeout(() => {
         jumpToTarget();
         setStage("out");
-      }, 280);
+      }, 260);
 
       const t2 = window.setTimeout(() => {
         setStage("idle");
@@ -69,7 +68,7 @@ export function SectionWipe() {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 z-[150] bg-[#C6F135] will-change-transform ${
+      className={`pointer-events-none fixed inset-0 z-[150] bg-[#087FFF] will-change-transform ${
         stage === "in" ? "origin-bottom animate-wipe-in" : "origin-top animate-wipe-out"
       }`}
     />

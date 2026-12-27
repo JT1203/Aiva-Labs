@@ -80,7 +80,7 @@ export function ProjectGallery({ projects, onInspect }: ProjectGalleryProps) {
   return (
     <div className="space-y-10">
       {/* Selector index strip */}
-      <div className="grid grid-cols-2 border-y border-[#F3F3EE]/16 sm:grid-cols-4 sm:divide-x sm:divide-[#F3F3EE]/12">
+      <div className="grid grid-cols-2 border-y border-[#F5F8FF]/16 sm:grid-cols-4 sm:divide-x sm:divide-[#F5F8FF]/12">
         {projects.map((project, idx) => {
           const active = idx === activeIndex;
           return (
@@ -90,8 +90,8 @@ export function ProjectGallery({ projects, onInspect }: ProjectGalleryProps) {
               onClick={() => setActiveIndex(idx)}
               className={`group flex flex-col justify-between gap-2 p-5 text-left transition-[background-color,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 active
-                  ? "bg-[#C6F135] text-[#0E0E11]"
-                  : "bg-transparent text-[#9E9EA6] hover:bg-[#141418] hover:text-[#F3F3EE]"
+                  ? "bg-[#00D9FF] text-[#05070B]"
+                  : "bg-transparent text-[#94A3B8] hover:bg-[#0B0F17] hover:text-[#F5F8FF]"
               }`}
             >
               <div className="flex w-full items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em]">
@@ -100,10 +100,10 @@ export function ProjectGallery({ projects, onInspect }: ProjectGalleryProps) {
                   <span
                     className={`h-1.5 w-1.5 ${
                       active
-                        ? "bg-[#0E0E11]"
+                        ? "bg-[#05070B]"
                         : project.isPrototype
-                          ? "bg-[#7F7F87]"
-                          : "bg-[#C6F135]"
+                          ? "bg-[#73829A]"
+                          : "bg-[#00D9FF]"
                     }`}
                     aria-hidden="true"
                   />
@@ -113,14 +113,14 @@ export function ProjectGallery({ projects, onInspect }: ProjectGalleryProps) {
               <div>
                 <p
                   className={`font-display text-base font-bold tracking-[-0.01em] ${
-                    active ? "text-[#0E0E11]" : "text-[#F3F3EE]"
+                    active ? "text-[#05070B]" : "text-[#F5F8FF]"
                   }`}
                 >
                   {project.name}
                 </p>
                 <p
                   className={`mt-0.5 truncate text-xs ${
-                    active ? "text-[#0E0E11]/75" : "text-[#7F7F87]"
+                    active ? "text-[#05070B]/75" : "text-[#73829A]"
                   }`}
                 >
                   {project.category}
@@ -145,8 +145,8 @@ export function ProjectGallery({ projects, onInspect }: ProjectGalleryProps) {
           >
             {/* Real screenshot frame: scale 1.05 + parallax inside frame + VIEW cursor */}
             <div className="lg:col-span-8 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F3F3EE]/12 pb-3 font-mono text-[11px] uppercase tracking-[0.12em]">
-                <span className="text-[#9E9EA6] truncate max-w-[320px]">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F5F8FF]/12 pb-3 font-mono text-[11px] uppercase tracking-[0.12em]">
+                <span className="text-[#94A3B8] truncate max-w-[320px]">
                   {activeProject.liveUrl
                     ? activeProject.liveUrl.replace(/^https?:\/\//, "")
                     : `${activeProject.id} · ${activeProject.location}`}
@@ -168,8 +168,8 @@ export function ProjectGallery({ projects, onInspect }: ProjectGalleryProps) {
                           }
                           className={`pb-0.5 transition-colors duration-200 ${
                             selected
-                              ? "border-b border-[#C6F135] text-[#C6F135]"
-                              : "text-[#7F7F87] hover:text-[#F3F3EE]"
+                              ? "border-b border-[#00D9FF] text-[#00D9FF]"
+                              : "text-[#73829A] hover:text-[#F5F8FF]"
                           }`}
                         >
                           {view.label}
@@ -178,7 +178,7 @@ export function ProjectGallery({ projects, onInspect }: ProjectGalleryProps) {
                     })}
                   </div>
                 ) : (
-                  <span className="text-[#7F7F87]">{activeView?.label}</span>
+                  <span className="text-[#73829A]">{activeView?.label}</span>
                 )}
               </div>
 
@@ -189,7 +189,7 @@ export function ProjectGallery({ projects, onInspect }: ProjectGalleryProps) {
                 onMouseLeave={handleImageLeave}
                 aria-label={`Inspect ${activeProject.name} case study`}
                 data-cursor="view"
-                className="relative block aspect-[16/10] w-full overflow-hidden border border-[#F3F3EE]/14 bg-[#141418] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6F135]"
+                className="relative block aspect-[16/10] w-full overflow-hidden border border-[#F5F8FF]/14 bg-[#0B0F17] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
               >
                 <div
                   ref={imgWrapRef}
@@ -197,8 +197,8 @@ export function ProjectGallery({ projects, onInspect }: ProjectGalleryProps) {
                 >
                   {activeView ? (
                     activeView.isMobile ? (
-                      <div className="flex h-full w-full items-center justify-center bg-[#141418] p-6">
-                        <div className="relative h-full aspect-[9/19] overflow-hidden border border-[#F3F3EE]/20">
+                      <div className="flex h-full w-full items-center justify-center bg-[#0B0F17] p-6">
+                        <div className="relative h-full aspect-[9/19] overflow-hidden border border-[#F5F8FF]/20">
                           <Image
                             src={activeView.image}
                             alt={activeView.alt}
@@ -223,42 +223,42 @@ export function ProjectGallery({ projects, onInspect }: ProjectGalleryProps) {
             </div>
 
             {/* Right editorial project dossier */}
-            <div className="lg:col-span-4 space-y-6 lg:border-l lg:border-[#F3F3EE]/12 lg:pl-8">
+            <div className="lg:col-span-4 space-y-6 lg:border-l lg:border-[#F5F8FF]/12 lg:pl-8">
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.14em]">
-                  <span className="text-[#C6F135] tabular-nums">
+                  <span className="text-[#00D9FF] tabular-nums">
                     {activeProject.id}
                   </span>
-                  <span className="text-[#7F7F87]">&middot;</span>
-                  <span className="text-[#9E9EA6]">{activeProject.location}</span>
+                  <span className="text-[#73829A]">&middot;</span>
+                  <span className="text-[#94A3B8]">{activeProject.location}</span>
                 </div>
-                <h3 className="font-display text-3xl font-bold tracking-[-0.03em] text-[#F3F3EE] sm:text-4xl">
+                <h3 className="font-display text-3xl font-bold tracking-[-0.03em] text-[#F5F8FF] sm:text-4xl">
                   {activeProject.name}
                 </h3>
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#9E9EA6]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8]">
                   {activeProject.industry}
                 </p>
               </div>
 
-              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#F3F3EE]">
+              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#F5F8FF]">
                 <span
                   className={`h-1.5 w-1.5 ${
-                    activeProject.isPrototype ? "bg-[#7F7F87]" : "bg-[#C6F135]"
+                    activeProject.isPrototype ? "bg-[#73829A]" : "bg-[#00D9FF]"
                   }`}
                   aria-hidden="true"
                 />
                 <span>{activeProject.status}</span>
               </div>
 
-              <p className="text-sm leading-relaxed text-[#9E9EA6]">
+              <p className="text-sm leading-relaxed text-[#94A3B8]">
                 {activeProject.shortDescription}
               </p>
 
-              <div className="space-y-2 border-t border-[#F3F3EE]/12 pt-5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7F7F87]">
+              <div className="space-y-2 border-t border-[#F5F8FF]/12 pt-5">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#73829A]">
                   Technology Stack
                 </p>
-                <p className="font-mono text-xs leading-relaxed text-[#F3F3EE]">
+                <p className="font-mono text-xs leading-relaxed text-[#F5F8FF]">
                   {activeProject.technologyStack.slice(0, 6).join(" · ")}
                 </p>
               </div>
@@ -282,7 +282,7 @@ export function ProjectGallery({ projects, onInspect }: ProjectGalleryProps) {
                     href={activeProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-[2px] border border-[#F3F3EE]/25 px-5 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#F3F3EE] transition-colors duration-300 hover:bg-[#F3F3EE] hover:text-[#0E0E11]"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-[2px] border border-[#F5F8FF]/25 px-5 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#F5F8FF] transition-colors duration-300 hover:bg-[#F5F8FF] hover:text-[#05070B]"
                   >
                     <span>Live Demo</span>
                     <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
@@ -290,16 +290,16 @@ export function ProjectGallery({ projects, onInspect }: ProjectGalleryProps) {
                 ) : null}
               </div>
 
-              <div className="flex items-center justify-between border-t border-[#F3F3EE]/12 pt-5">
+              <div className="flex items-center justify-between border-t border-[#F5F8FF]/12 pt-5">
                 <button
                   type="button"
                   onClick={prev}
                   aria-label="Previous project"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#F3F3EE]/20 text-[#F3F3EE] transition-[background-color,color,border-color] duration-300 hover:border-[#C6F135] hover:bg-[#C6F135] hover:text-[#0E0E11]"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#F5F8FF]/20 text-[#F5F8FF] transition-[background-color,color,border-color] duration-300 hover:border-[#00D9FF] hover:bg-[#00D9FF] hover:text-[#05070B]"
                 >
                   <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </button>
-                <span className="font-mono text-xs text-[#9E9EA6] tabular-nums">
+                <span className="font-mono text-xs text-[#94A3B8] tabular-nums">
                   {String(activeIndex + 1).padStart(2, "0")} /{" "}
                   {String(count).padStart(2, "0")}
                 </span>
@@ -307,7 +307,7 @@ export function ProjectGallery({ projects, onInspect }: ProjectGalleryProps) {
                   type="button"
                   onClick={next}
                   aria-label="Next project"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#F3F3EE]/20 text-[#F3F3EE] transition-[background-color,color,border-color] duration-300 hover:border-[#C6F135] hover:bg-[#C6F135] hover:text-[#0E0E11]"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#F5F8FF]/20 text-[#F5F8FF] transition-[background-color,color,border-color] duration-300 hover:border-[#00D9FF] hover:bg-[#00D9FF] hover:text-[#05070B]"
                 >
                   <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </button>

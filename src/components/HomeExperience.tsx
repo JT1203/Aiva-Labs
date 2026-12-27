@@ -5,7 +5,9 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { MarqueeStrip } from "@/components/MarqueeStrip";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
+import { TechShowcaseSection } from "@/components/sections/TechShowcaseSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { WhyAivaSection } from "@/components/sections/WhyAivaSection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 
@@ -16,11 +18,7 @@ export function HomeExperience() {
     setSelectedService(serviceTitle);
     const contactEl = document.getElementById("contact");
     if (!contactEl) return;
-    const lenis = (
-      window as unknown as {
-        __lenis?: { scrollTo: (el: HTMLElement) => void };
-      }
-    ).__lenis;
+    const lenis = window.__lenis;
     if (lenis) lenis.scrollTo(contactEl);
     else contactEl.scrollIntoView({ behavior: "smooth" });
   };
@@ -31,7 +29,9 @@ export function HomeExperience() {
       <MarqueeStrip />
       <AboutSection />
       <ServicesSection onEnquireService={handleEnquireService} />
+      <TechShowcaseSection />
       <ProjectsSection />
+      <WhyAivaSection />
       <ProcessSection />
       <ContactSection selectedService={selectedService} />
     </>

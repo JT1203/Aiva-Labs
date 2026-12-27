@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   motion,
   useInView,
@@ -34,11 +29,7 @@ export function Reveal({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
-      transition={{
-        duration: 0.65,
-        delay,
-        ease: EDITORIAL_EASE,
-      }}
+      transition={{ duration: 0.65, delay, ease: EDITORIAL_EASE }}
       className={className}
     >
       {children}
@@ -60,11 +51,7 @@ export function ClipReveal({
       initial={{ clipPath: "inset(100% 0% 0% 0%)", opacity: 0.01 }}
       whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
       viewport={{ once: true, amount: "some" }}
-      transition={{
-        duration: 0.72,
-        delay,
-        ease: EDITORIAL_EASE,
-      }}
+      transition={{ duration: 0.72, delay, ease: EDITORIAL_EASE }}
       className={className}
     >
       {children}
@@ -84,7 +71,7 @@ export function ScrollProgressBar() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 z-[80] h-[2px] origin-left bg-[#C6F135]"
+      className="fixed top-0 left-0 right-0 z-[80] h-[2px] origin-left bg-[#00D9FF]"
     />
   );
 }
@@ -111,10 +98,6 @@ export function InteractiveCard({
   );
 }
 
-/**
- * Magnetic attraction wrapper: attracts within 40px radius of the element bounds.
- * Automatically disabled on touch/mobile and prefers-reduced-motion.
- */
 export function MagneticButton({
   children,
   className = "",
@@ -152,16 +135,11 @@ export function MagneticButton({
       if (rafId) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
         const rect = el.getBoundingClientRect();
-        const expandedLeft = rect.left - radius;
-        const expandedRight = rect.right + radius;
-        const expandedTop = rect.top - radius;
-        const expandedBottom = rect.bottom + radius;
-
         if (
-          e.clientX >= expandedLeft &&
-          e.clientX <= expandedRight &&
-          e.clientY >= expandedTop &&
-          e.clientY <= expandedBottom
+          e.clientX >= rect.left - radius &&
+          e.clientX <= rect.right + radius &&
+          e.clientY >= rect.top - radius &&
+          e.clientY <= rect.bottom + radius
         ) {
           active = true;
           const dx = e.clientX - (rect.left + rect.width / 2);
@@ -176,14 +154,12 @@ export function MagneticButton({
       });
     };
 
-    const onLeave = () => reset();
-
     window.addEventListener("mousemove", onMove, { passive: true });
-    document.addEventListener("mouseleave", onLeave);
+    document.addEventListener("mouseleave", reset);
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("mousemove", onMove);
-      document.removeEventListener("mouseleave", onLeave);
+      document.removeEventListener("mouseleave", reset);
     };
   }, [radius, strength]);
 
@@ -194,9 +170,6 @@ export function MagneticButton({
   );
 }
 
-/**
- * Counts up a numeric value once when scrolled into view.
- */
 export function CountUp({
   value,
   pad = 0,
@@ -220,7 +193,6 @@ export function CountUp({
   useEffect(() => {
     if (!inView || hasAnimated.current) return;
     hasAnimated.current = true;
-
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setDisplay(value);
       return;
@@ -230,12 +202,9 @@ export function CountUp({
     let rafId = 0;
 
     const tick = (now: number) => {
-      const elapsed = now - start;
-      const t = Math.min(1, elapsed / duration);
-      // cubic-bezier-like exponential ease out
+      const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3.2);
-      const current = Math.round(value * eased);
-      setDisplay(current);
+      setDisplay(Math.round(value * eased));
       if (t < 1) {
         rafId = requestAnimationFrame(tick);
       } else {
@@ -260,10 +229,6 @@ export function CountUp({
   );
 }
 
-/**
- * Subtle 3D perspective scroll-depth wrapper (GPU transform only).
- * Tilts cleanly into view as the user scrolls past.
- */
 export function Scroll3DStage({
   children,
   className = "",
@@ -293,12 +258,7 @@ export function Scroll3DStage({
   return (
     <div ref={ref} style={{ perspective: "1400px" }} className={className}>
       <motion.div
-        style={{
-          rotateX,
-          y,
-          scale,
-          transformStyle: "preserve-3d",
-        }}
+        style={{ rotateX, y, scale, transformStyle: "preserve-3d" }}
         className="will-change-transform"
       >
         {children}
@@ -307,9 +267,6 @@ export function Scroll3DStage({
   );
 }
 
-/**
- * Triggers the lime wipe transition between sections on anchor click.
- */
 export function navigateWithWipe(targetId: string) {
   window.dispatchEvent(
     new CustomEvent("aiva:section-wipe", { detail: { targetId } })

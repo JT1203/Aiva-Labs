@@ -30,12 +30,12 @@ function EnergyRig({ progressRef, reducedMotion }: EnergyRigProps) {
       const baseGeo = new THREE.BufferGeometry().setFromPoints(sampled);
       const activeGeo = new THREE.BufferGeometry().setFromPoints(sampled);
       const baseMat = new THREE.LineBasicMaterial({
-        color: "#F3F3EE",
+        color: "#087FFF",
         transparent: true,
-        opacity: 0.16,
+        opacity: 0.25,
       });
       const activeMat = new THREE.LineBasicMaterial({
-        color: "#C6F135",
+        color: "#00D9FF",
         transparent: true,
         opacity: 0.95,
       });
@@ -101,8 +101,8 @@ function EnergyRig({ progressRef, reducedMotion }: EnergyRigProps) {
       const lit = clamped >= threshold - 0.05;
       ring.rotation.z += reducedMotion ? 0 : lit ? 0.02 : 0.005;
       const mat = ring.material as THREE.MeshBasicMaterial;
-      mat.opacity = lit ? 0.85 : 0.18;
-      mat.color.set(lit ? "#C6F135" : "#F3F3EE");
+      mat.opacity = lit ? 0.85 : 0.2;
+      mat.color.set(lit ? "#00D9FF" : "#087FFF");
     });
 
     dotsRef.current.forEach((dot, idx) => {
@@ -110,19 +110,19 @@ function EnergyRig({ progressRef, reducedMotion }: EnergyRigProps) {
       const lit = clamped >= idx * 0.25 - 0.05;
       dot.scale.setScalar(lit ? 1.4 : 1);
       const mat = dot.material as THREE.MeshBasicMaterial;
-      mat.color.set(lit ? "#C6F135" : "#7F7F87");
+      mat.color.set(lit ? "#00D9FF" : "#4A6285");
     });
   });
 
   return (
     <>
-      <color attach="background" args={["#141418"]} />
+      <color attach="background" args={["#0B0F17"]} />
       <primitive object={baseLine} />
       <primitive object={activeLine} />
 
       <mesh ref={pulseRef}>
         <sphereGeometry args={[0.11, 16, 16]} />
-        <meshBasicMaterial color="#C6F135" />
+        <meshBasicMaterial color="#00D9FF" />
       </mesh>
 
       {nodePositions.map((pos, idx) => (
@@ -141,7 +141,7 @@ function EnergyRig({ progressRef, reducedMotion }: EnergyRigProps) {
             }}
           >
             <torusGeometry args={[0.24, 0.009, 10, 40]} />
-            <meshBasicMaterial color="#F3F3EE" transparent opacity={0.3} />
+            <meshBasicMaterial color="#087FFF" transparent opacity={0.3} />
           </mesh>
         </group>
       ))}

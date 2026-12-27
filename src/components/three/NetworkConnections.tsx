@@ -59,9 +59,9 @@ export function NetworkConnections({
       );
       const geometry = new THREE.BufferGeometry().setFromPoints(pts);
       const material = new THREE.LineBasicMaterial({
-        color: "#F3F3EE",
+        color: "#087FFF",
         transparent: true,
-        opacity: 0.16,
+        opacity: 0.28,
         depthWrite: false,
       });
       const lineObject = new THREE.Line(geometry, material);
@@ -93,14 +93,14 @@ export function NetworkConnections({
       const mat = arc.material;
       const connected = focusId && (arc.from === focusId || arc.to === focusId);
       if (connected) {
-        mat.color.set("#C6F135");
-        mat.opacity = 0.85;
+        mat.color.set("#00D9FF");
+        mat.opacity = 0.92;
       } else if (focusId) {
-        mat.color.set("#F3F3EE");
-        mat.opacity = 0.06;
+        mat.color.set("#087FFF");
+        mat.opacity = 0.1;
       } else {
-        mat.color.set("#F3F3EE");
-        mat.opacity = 0.16;
+        mat.color.set("#087FFF");
+        mat.opacity = 0.28;
       }
     });
   }, [arcs, focusId]);
@@ -142,7 +142,7 @@ export function NetworkConnections({
               scale={active ? 1.4 : hub.isPrimary ? 1.25 : 0.85}
             >
               <sphereGeometry args={[0.032, 12, 12]} />
-              <meshBasicMaterial color={isLime ? "#C6F135" : "#F3F3EE"} />
+              <meshBasicMaterial color={isLime ? "#00D9FF" : "#F5F8FF"} />
             </mesh>
 
             {/* Hit target */}
@@ -170,9 +170,9 @@ export function NetworkConnections({
               <mesh position={[0, 0, 0.004]}>
                 <ringGeometry args={[0.056, 0.072, 24]} />
                 <meshBasicMaterial
-                  color="#C6F135"
+                  color="#00D9FF"
                   transparent
-                  opacity={active ? 0.9 : 0.5}
+                  opacity={active ? 0.9 : 0.55}
                   side={THREE.DoubleSide}
                   depthWrite={false}
                 />
