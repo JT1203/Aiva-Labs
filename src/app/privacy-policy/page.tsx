@@ -85,7 +85,13 @@ export default function PrivacyPolicyPage() {
             <p>
               To request correction or deletion of enquiry details you
               submitted, please contact {SITE_CONFIG.legalName} directly at{" "}
-              {SITE_CONFIG.phoneDisplay}.
+              <a
+                href={`mailto:${SITE_CONFIG.optionalEmail}`}
+                className="text-[#F3F3EE] underline decoration-[#C6F135]/60 underline-offset-4 hover:text-[#C6F135]"
+              >
+                {SITE_CONFIG.optionalEmail}
+              </a>{" "}
+              or {SITE_CONFIG.phoneDisplay}.
             </p>
           </section>
         </div>

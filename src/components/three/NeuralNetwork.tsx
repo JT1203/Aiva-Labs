@@ -12,6 +12,7 @@ interface NeuralRigProps {
   hoveredId: string | null;
   onSelect: (id: string) => void;
   onHover: (id: string | null) => void;
+  scrollProgressRef?: React.MutableRefObject<number>;
   particleScale: number;
   reducedMotion: boolean;
 }
@@ -38,7 +39,7 @@ function NeuralDust({ count }: { count: number }) {
       return (seed - 1) / 2147483646;
     };
     for (let i = 0; i < count; i++) {
-      const r = 2.6 + rand() * 3.8;
+      const r = 2.6 + rand() * 3.6;
       const theta = rand() * Math.PI * 2;
       const phi = Math.acos(2 * rand() - 1);
       pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
@@ -52,18 +53,17 @@ function NeuralDust({ count }: { count: number }) {
   useEffect(() => () => geometry.dispose(), [geometry]);
 
   useFrame((_, delta) => {
-    if (ref.current) ref.current.rotation.y += delta * 0.02;
+    if (ref.current) ref.current.rotation.y += delta * 0.018;
   });
 
   return (
     <points ref={ref} geometry={geometry}>
       <pointsMaterial
-        size={0.032}
-        color="#38CFFF"
+        size={0.025}
+        color="#F3F3EE"
         transparent
-        opacity={0.45}
+        opacity={0.22}
         sizeAttenuation
-        blending={THREE.AdditiveBlending}
         depthWrite={false}
       />
     </points>
@@ -75,6 +75,7 @@ function NeuralRig({
   hoveredId,
   onSelect,
   onHover,
+  scrollProgressRef,
   particleScale,
   reducedMotion,
 }: NeuralRigProps) {
@@ -96,7 +97,6 @@ function NeuralRig({
     const list: FilamentData[] = [];
     const origin = new THREE.Vector3(0, 0, 0);
 
-    // Primary spokes from central AIVA core to each capability node
     NEURAL_CAPABILITIES.forEach((cap, idx) => {
       const target = new THREE.Vector3(...cap.position);
       const mid = origin.clone().lerp(target, 0.5);
@@ -104,13 +104,12 @@ function NeuralRig({
       mid.z += idx % 2 === 0 ? 0.4 : -0.3;
 
       const curve = new THREE.QuadraticBezierCurve3(origin, mid, target);
-      const pts = curve.getPoints(42);
+      const pts = curve.getPoints(40);
       const geometry = new THREE.BufferGeometry().setFromPoints(pts);
       const material = new THREE.LineBasicMaterial({
-        color: "#00D9FF",
+        color: "#F3F3EE",
         transparent: true,
-        opacity: 0.45,
-        blending: THREE.AdditiveBlending,
+        opacity: 0.28,
         depthWrite: false,
       });
       list.push({
@@ -123,7 +122,6 @@ function NeuralRig({
       });
     });
 
-    // Subtle lateral links connecting adjacent capabilities
     const pairs: [number, number][] = [
       [0, 1],
       [1, 3],
@@ -137,13 +135,12 @@ function NeuralRig({
       const pB = new THREE.Vector3(...b.position);
       const mid = pA.clone().lerp(pB, 0.5).multiplyScalar(1.08);
       const curve = new THREE.QuadraticBezierCurve3(pA, mid, pB);
-      const pts = curve.getPoints(32);
+      const pts = curve.getPoints(30);
       const geometry = new THREE.BufferGeometry().setFromPoints(pts);
       const material = new THREE.LineBasicMaterial({
-        color: "#087FFF",
+        color: "#F3F3EE",
         transparent: true,
-        opacity: 0.2,
-        blending: THREE.AdditiveBlending,
+        opacity: 0.12,
         depthWrite: false,
       });
       list.push({
@@ -173,11 +170,11 @@ function NeuralRig({
     filaments.forEach((f) => {
       const isMatch = f.capId.split(":").includes(focusId);
       if (isMatch) {
-        f.material.color.set(f.secondary ? "#38CBFF" : "#80F1FF");
-        f.material.opacity = f.secondary ? 0.52 : 0.95;
+        f.material.color.set("#C6F135");
+        f.material.opacity = f.secondary ? 0.45 : 0.9;
       } else {
-        f.material.color.set("#087FFF");
-        f.material.opacity = f.secondary ? 0.1 : 0.2;
+        f.material.color.set("#F3F3EE");
+        f.material.opacity = f.secondary ? 0.08 : 0.18;
       }
     });
   }, [filaments, focusId]);
@@ -187,59 +184,58 @@ function NeuralRig({
     const t = reducedMotion ? 0.4 : state.clock.getElapsedTime();
 
     if (coreRef.current) {
-      coreRef.current.rotation.y += delta * 0.28;
-      coreRef.current.rotation.x += delta * 0.16;
-      const pulse = 1 + Math.sin(t * 2.2) * 0.04;
+      coreRef.current.rotation.y += delta * 0.22;
+      coreRef.current.rotation.x += delta * 0.12;
+      const pulse = 1 + Math.sin(t * 2) * 0.03;
       coreRef.current.scale.setScalar(pulse);
     }
     if (coreRingARef.current) {
-      coreRingARef.current.rotation.z += delta * 0.35;
+      coreRingARef.current.rotation.z += delta * 0.28;
     }
     if (coreRingBRef.current) {
-      coreRingBRef.current.rotation.x += delta * 0.25;
-      coreRingBRef.current.rotation.y -= delta * 0.2;
+      coreRingBRef.current.rotation.x += delta * 0.2;
+      coreRingBRef.current.rotation.y -= delta * 0.16;
     }
 
-    // Gentle floating motion on the 4 capability nodes
     NEURAL_CAPABILITIES.forEach((cap, idx) => {
       const g = nodeRefs.current[idx];
       if (!g) return;
-      g.position.y = cap.position[1] + Math.sin(t * 1.1 + idx * 1.4) * 0.08;
-      g.rotation.y += delta * (cap.id === focusId ? 0.75 : 0.3);
+      g.position.y = cap.position[1] + Math.sin(t * 1.0 + idx * 1.4) * 0.07;
+      g.rotation.y += delta * (cap.id === focusId ? 0.6 : 0.24);
     });
 
-    // Subtle pointer tilt on entire neural system
+    const sp = scrollProgressRef?.current ?? 0.5;
     if (groupRef.current) {
       groupRef.current.rotation.y = THREE.MathUtils.lerp(
         groupRef.current.rotation.y,
-        pointer.x * 0.22,
-        0.04
+        pointer.x * 0.24 + (sp - 0.5) * 0.85,
+        0.045
       );
       groupRef.current.rotation.x = THREE.MathUtils.lerp(
         groupRef.current.rotation.x,
-        -pointer.y * 0.14,
-        0.04
+        -pointer.y * 0.14 + (sp - 0.5) * 0.35,
+        0.045
       );
     }
 
-    // Smooth camera drift toward focused capability
-    const targetCamX = focusedCap.position[0] * 0.24;
-    const targetCamY = focusedCap.position[1] * 0.16;
-    state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, targetCamX, 0.035);
-    state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, targetCamY, 0.035);
-    state.camera.lookAt(focusedCap.position[0] * 0.09, focusedCap.position[1] * 0.06, 0);
+    const targetCamX = focusedCap.position[0] * 0.2;
+    const targetCamY = focusedCap.position[1] * 0.14;
+    const targetCamZ = 6.35 - Math.sin(sp * Math.PI) * 0.8;
+    state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, targetCamX, 0.04);
+    state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, targetCamY, 0.04);
+    state.camera.position.z = THREE.MathUtils.lerp(state.camera.position.z, targetCamZ, 0.04);
+    state.camera.lookAt(focusedCap.position[0] * 0.08, focusedCap.position[1] * 0.05, 0);
 
-    // Moving energy particles along filaments
     const inst = pulseInstRef.current;
     if (inst) {
       filaments.forEach((f, idx) => {
         const isMatch = f.capId.split(":").includes(focusId);
-        const speed = isMatch ? 0.58 : 0.22;
+        const speed = isMatch ? 0.48 : 0.18;
         for (let p = 0; p < 2; p++) {
           const progress = (t * speed + idx * 0.19 + p * 0.5) % 1;
           f.curve.getPoint(progress, tmpPos);
           dummy.position.copy(tmpPos);
-          dummy.scale.setScalar(isMatch ? 1.45 : 0.75);
+          dummy.scale.setScalar(isMatch ? 1.3 : 0.65);
           dummy.updateMatrix();
           inst.setMatrixAt(idx * 2 + p, dummy.matrix);
         }
@@ -248,86 +244,56 @@ function NeuralRig({
     }
   });
 
-  const dustCount = Math.max(80, Math.round(220 * particleScale));
+  const dustCount = Math.max(60, Math.round(160 * particleScale));
 
   return (
     <>
-      <color attach="background" args={["#05070B"]} />
-      <ambientLight intensity={0.4} color="#589BFF" />
-      <directionalLight position={[4, 5, 5]} intensity={1.5} color="#CBE9FF" />
-      <pointLight position={[0, 0, 1.5]} intensity={18} distance={9} color="#00D9FF" />
-      <pointLight position={[-4, -2, 2]} intensity={8} distance={10} color="#087FFF" />
+      <color attach="background" args={["#141418"]} />
+      <ambientLight intensity={0.45} color="#F3F3EE" />
+      <directionalLight position={[4, 5, 5]} intensity={1.4} color="#F3F3EE" />
+      <pointLight position={[0, 0, 2]} intensity={8} distance={9} color="#C6F135" />
 
       <NeuralDust count={dustCount} />
 
       <group ref={groupRef}>
-        {/* Neural connection filaments */}
         {filaments.map((f) => (
           <primitive key={f.id} object={f.lineObject} />
         ))}
 
-        {/* Energy pulse particles */}
         <instancedMesh
           ref={pulseInstRef}
           args={[undefined, undefined, filaments.length * 2]}
           frustumCulled={false}
         >
-          <sphereGeometry args={[0.036, 10, 10]} />
-          <meshBasicMaterial
-            color="#B5F6FF"
-            transparent
-            opacity={0.95}
-            blending={THREE.AdditiveBlending}
-            depthWrite={false}
-          />
+          <sphereGeometry args={[0.032, 8, 8]} />
+          <meshBasicMaterial color="#C6F135" transparent opacity={0.9} depthWrite={false} />
         </instancedMesh>
 
-        {/* Central glowing AIVA Core Node */}
+        {/* Central Core Node */}
         <group>
           <mesh ref={coreRef}>
-            <icosahedronGeometry args={[0.62, 1]} />
-            <meshPhysicalMaterial
-              color="#0B2344"
-              emissive="#087FFF"
-              emissiveIntensity={0.85}
-              metalness={0.7}
-              roughness={0.18}
-              clearcoat={1}
-              clearcoatRoughness={0.1}
-              wireframe={false}
+            <icosahedronGeometry args={[0.6, 1]} />
+            <meshStandardMaterial
+              color="#1B1B20"
+              metalness={0.65}
+              roughness={0.35}
             />
           </mesh>
           <mesh scale={1.08}>
-            <icosahedronGeometry args={[0.62, 1]} />
-            <meshBasicMaterial
-              color="#00D9FF"
-              wireframe
-              transparent
-              opacity={0.5}
-              blending={THREE.AdditiveBlending}
-            />
+            <icosahedronGeometry args={[0.6, 1]} />
+            <meshBasicMaterial color="#F3F3EE" wireframe transparent opacity={0.35} />
           </mesh>
           <mesh>
-            <sphereGeometry args={[0.3, 24, 24]} />
-            <meshBasicMaterial color="#A8F2FF" />
+            <sphereGeometry args={[0.24, 20, 20]} />
+            <meshBasicMaterial color="#C6F135" />
           </mesh>
           <mesh ref={coreRingARef} rotation={[Math.PI * 0.36, 0.3, 0]}>
-            <torusGeometry args={[0.98, 0.012, 12, 96]} />
-            <meshBasicMaterial
-              color="#00D9FF"
-              transparent
-              opacity={0.62}
-              blending={THREE.AdditiveBlending}
-            />
+            <torusGeometry args={[0.98, 0.009, 10, 84]} />
+            <meshBasicMaterial color="#C6F135" transparent opacity={0.6} />
           </mesh>
           <mesh ref={coreRingBRef} rotation={[Math.PI * 0.58, -0.45, 0]}>
-            <torusGeometry args={[1.18, 0.008, 12, 96]} />
-            <meshBasicMaterial
-              color="#087FFF"
-              transparent
-              opacity={0.45}
-              blending={THREE.AdditiveBlending}
-            />
+            <torusGeometry args={[1.18, 0.006, 10, 84]} />
+            <meshBasicMaterial color="#F3F3EE" transparent opacity={0.25} />
           </mesh>
         </group>
 
@@ -358,42 +324,34 @@ function NeuralRig({
                 onHover(null);
               }}
             >
-              {/* Core geometric node */}
-              <mesh scale={lit ? 1.28 : 1}>
-                <octahedronGeometry args={[0.3, 0]} />
-                <meshPhysicalMaterial
-                  color={lit ? "#0F3D75" : "#0A1A33"}
-                  emissive={lit ? "#00D9FF" : "#087FFF"}
-                  emissiveIntensity={lit ? 1.25 : 0.48}
-                  metalness={0.72}
-                  roughness={0.2}
+              <mesh scale={lit ? 1.24 : 1}>
+                <octahedronGeometry args={[0.28, 0]} />
+                <meshStandardMaterial
+                  color={lit ? "#C6F135" : "#24242A"}
+                  metalness={0.55}
+                  roughness={0.38}
                 />
               </mesh>
 
-              {/* Outer wireframe cage */}
-              <mesh scale={lit ? 1.55 : 1.24}>
-                <octahedronGeometry args={[0.3, 0]} />
+              <mesh scale={lit ? 1.5 : 1.22}>
+                <octahedronGeometry args={[0.28, 0]} />
                 <meshBasicMaterial
-                  color={lit ? "#7EF2FF" : "#00AFFF"}
+                  color={lit ? "#C6F135" : "#F3F3EE"}
                   wireframe
                   transparent
-                  opacity={lit ? 0.72 : 0.28}
-                  blending={THREE.AdditiveBlending}
+                  opacity={lit ? 0.8 : 0.25}
                 />
               </mesh>
 
-              {/* Orbital ring */}
               <mesh rotation={[Math.PI * 0.42, 0.3, 0]}>
-                <torusGeometry args={[0.48, lit ? 0.011 : 0.006, 8, 48]} />
+                <torusGeometry args={[0.46, lit ? 0.009 : 0.005, 8, 40]} />
                 <meshBasicMaterial
-                  color={lit ? "#00D9FF" : "#087FFF"}
+                  color={lit ? "#C6F135" : "#F3F3EE"}
                   transparent
-                  opacity={lit ? 0.85 : 0.32}
-                  blending={THREE.AdditiveBlending}
+                  opacity={lit ? 0.85 : 0.2}
                 />
               </mesh>
 
-              {/* Larger click target */}
               <mesh>
                 <sphereGeometry args={[0.62, 8, 8]} />
                 <meshBasicMaterial transparent opacity={0} depthWrite={false} />
@@ -411,6 +369,7 @@ interface NeuralNetworkProps {
   hoveredId: string | null;
   onSelect: (id: string) => void;
   onHover: (id: string | null) => void;
+  scrollProgressRef?: React.MutableRefObject<number>;
 }
 
 export default function NeuralNetwork({
@@ -418,6 +377,7 @@ export default function NeuralNetwork({
   hoveredId,
   onSelect,
   onHover,
+  scrollProgressRef,
 }: NeuralNetworkProps) {
   return (
     <SceneViewport
@@ -437,6 +397,7 @@ export default function NeuralNetwork({
             hoveredId={hoveredId}
             onSelect={onSelect}
             onHover={onHover}
+            scrollProgressRef={scrollProgressRef}
             particleScale={particleScale}
             reducedMotion={reducedMotion}
           />

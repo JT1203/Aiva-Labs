@@ -1,4 +1,4 @@
-import { Reveal } from "@/components/MotionPrimitives";
+import { ClipReveal, CountUp, Reveal } from "@/components/MotionPrimitives";
 
 interface SectionHeadingProps {
   index?: string;
@@ -20,6 +20,7 @@ export function SectionHeading({
   className = "",
 }: SectionHeadingProps) {
   const centered = align === "center";
+  const numericIndex = index ? Number.parseInt(index, 10) : NaN;
 
   const renderTitle = () => {
     if (!highlight || !title.includes(highlight)) {
@@ -36,32 +37,38 @@ export function SectionHeading({
   };
 
   return (
-    <Reveal
+    <div
       className={`space-y-4 ${centered ? "mx-auto max-w-3xl text-center" : "max-w-3xl"} ${className}`}
     >
-      <div
-        className={`flex items-center gap-3 ${centered ? "justify-center" : ""}`}
-      >
+      <Reveal y={16} className={`flex items-center gap-3 ${centered ? "justify-center" : ""}`}>
         {index ? (
           <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#C6F135] tabular-nums">
-            {index}
+            {Number.isFinite(numericIndex) ? (
+              <CountUp value={numericIndex} pad={2} duration={650} />
+            ) : (
+              index
+            )}
           </span>
         ) : null}
         <span className="h-px w-8 bg-[#F3F3EE]/25" aria-hidden="true" />
-        <span className="font-mono text-[11px] tracking-[0.16em] text-[#9E9EA6] uppercase">
+        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9E9EA6]">
           {eyebrow}
         </span>
-      </div>
+      </Reveal>
 
-      <h2 className="font-display text-3xl font-bold leading-[1.04] tracking-[-0.03em] text-[#F3F3EE] sm:text-5xl lg:text-[3.5rem]">
-        {renderTitle()}
-      </h2>
+      <ClipReveal delay={0.05}>
+        <h2 className="font-display text-3xl font-bold leading-[1.04] tracking-[-0.03em] text-[#F3F3EE] sm:text-5xl lg:text-[3.5rem]">
+          {renderTitle()}
+        </h2>
+      </ClipReveal>
 
       {description ? (
-        <p className="max-w-2xl text-sm leading-relaxed text-[#9E9EA6] sm:text-base">
-          {description}
-        </p>
+        <Reveal delay={0.12} y={20}>
+          <p className="max-w-2xl text-sm leading-relaxed text-[#9E9EA6] sm:text-base">
+            {description}
+          </p>
+        </Reveal>
       ) : null}
-    </Reveal>
+    </div>
   );
 }

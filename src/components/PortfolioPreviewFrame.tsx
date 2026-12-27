@@ -91,7 +91,7 @@ export function PortfolioPreviewFrame({
                 </div>
               </div>
             ) : (
-              <div className="overflow-hidden border border-[#F3F3EE]/14 bg-[#141418]">
+              <div data-cursor="view" className="overflow-hidden border border-[#F3F3EE]/14 bg-[#141418]">
                 <Image
                   src={currentView.image}
                   alt={currentView.alt}
@@ -99,7 +99,7 @@ export function PortfolioPreviewFrame({
                   height={currentView.height}
                   sizes="(max-width: 1024px) 100vw, 56vw"
                   priority={priority}
-                  className="block h-auto w-full"
+                  className="block h-auto w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.05]"
                 />
               </div>
             )

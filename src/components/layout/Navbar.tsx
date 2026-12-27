@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Menu, Search, X } from "lucide-react";
 import { AivaLogo } from "@/components/AivaLogo";
 import { PRIMARY_NAV, SECONDARY_LINKS } from "@/data/site";
+import { navigateWithWipe } from "@/components/MotionPrimitives";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -61,17 +62,7 @@ export function Navbar() {
     if (target) {
       e.preventDefault();
       setActiveSection(sectionId);
-      const lenis = (
-        window as unknown as {
-          __lenis?: { scrollTo: (el: HTMLElement, opts?: { offset?: number }) => void };
-        }
-      ).__lenis;
-      if (lenis) {
-        lenis.scrollTo(target, { offset: 0 });
-      } else {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-      window.history.replaceState(null, "", `#${sectionId}`);
+      navigateWithWipe(sectionId);
     }
   };
 

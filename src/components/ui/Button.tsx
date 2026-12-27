@@ -12,12 +12,17 @@ interface SharedProps {
 }
 
 const variantClasses: Record<Variant, string> = {
-  primary:
-    "bg-[#C6F135] text-[#0E0E11] border border-[#C6F135] hover:bg-[#F3F3EE] hover:border-[#F3F3EE] active:scale-[0.98]",
+  primary: "bg-[#C6F135] text-[#0E0E11] border border-[#C6F135]",
   secondary:
-    "bg-transparent text-[#F3F3EE] border border-[#F3F3EE]/25 hover:bg-[#F3F3EE] hover:text-[#0E0E11] hover:border-[#F3F3EE] active:scale-[0.98]",
+    "bg-transparent text-[#F3F3EE] border border-[#F3F3EE]/25 hover:border-[#F3F3EE] hover:text-[#0E0E11]",
   ghost:
     "bg-transparent text-[#9E9EA6] border border-transparent hover:text-[#F3F3EE]",
+};
+
+const fillClasses: Record<Variant, string> = {
+  primary: "bg-[#F3F3EE]",
+  secondary: "bg-[#F3F3EE]",
+  ghost: "bg-transparent",
 };
 
 const sizeClasses: Record<Size, string> = {
@@ -25,6 +30,22 @@ const sizeClasses: Record<Size, string> = {
   md: "h-11 px-6 text-xs tracking-[0.12em]",
   lg: "h-12 px-7 text-xs tracking-[0.14em]",
 };
+
+function RollingContent({ children }: { children: ReactNode }) {
+  return (
+    <span className="relative z-[2] block overflow-hidden leading-none">
+      <span className="flex items-center justify-center gap-2 transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
+        {children}
+      </span>
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-full flex items-center justify-center gap-2 transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full"
+      >
+        {children}
+      </span>
+    </span>
+  );
+}
 
 export function Button({
   variant = "primary",
@@ -35,10 +56,14 @@ export function Button({
 }: SharedProps & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
-      className={`inline-flex items-center justify-center gap-2 rounded-[2px] font-mono font-medium uppercase transition-[background-color,color,border-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6F135] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E0E11] disabled:opacity-50 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      className={`group relative inline-flex items-center justify-center overflow-hidden rounded-[2px] font-mono font-medium uppercase transition-[color,border-color,transform] duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6F135] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E0E11] disabled:opacity-50 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
       {...props}
     >
-      {children}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 z-[1] translate-y-[102%] transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 ${fillClasses[variant]}`}
+      />
+      <RollingContent>{children}</RollingContent>
     </button>
   );
 }
@@ -56,7 +81,17 @@ export function ButtonLink({
   external?: boolean;
   onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const classes = `inline-flex items-center justify-center gap-2 rounded-[2px] font-mono font-medium uppercase transition-[background-color,color,border-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6F135] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E0E11] ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+  const classes = `group relative inline-flex items-center justify-center overflow-hidden rounded-[2px] font-mono font-medium uppercase transition-[color,border-color,transform] duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6F135] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E0E11] ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+
+  const inner = (
+    <>
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 z-[1] translate-y-[102%] transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 ${fillClasses[variant]}`}
+      />
+      <RollingContent>{children}</RollingContent>
+    </>
+  );
 
   if (external) {
     return (
@@ -67,14 +102,14 @@ export function ButtonLink({
         onClick={onClick}
         className={classes}
       >
-        {children}
+        {inner}
       </a>
     );
   }
 
   return (
     <Link href={href} onClick={onClick} className={classes}>
-      {children}
+      {inner}
     </Link>
   );
 }

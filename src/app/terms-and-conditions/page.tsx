@@ -81,8 +81,14 @@ export default function TermsAndConditionsPage() {
             </h2>
             <p>
               For questions regarding these terms, contact{" "}
-              {SITE_CONFIG.legalName} via our contact page or at{" "}
-              {SITE_CONFIG.phoneDisplay}.
+              {SITE_CONFIG.legalName} via our contact page, at{" "}
+              <a
+                href={`mailto:${SITE_CONFIG.optionalEmail}`}
+                className="text-[#F3F3EE] underline decoration-[#C6F135]/60 underline-offset-4 hover:text-[#C6F135]"
+              >
+                {SITE_CONFIG.optionalEmail}
+              </a>
+              , or at {SITE_CONFIG.phoneDisplay}.
             </p>
           </section>
         </div>

@@ -21,78 +21,49 @@ function WebAppSculpture({ reducedMotion }: { reducedMotion: boolean }) {
 
   return (
     <group ref={groupRef} rotation={[0.14, -0.35, 0.04]}>
-      {/* Back wireframe architecture frame */}
-      <RoundedBox args={[2.55, 1.65, 0.04]} radius={0.08} position={[-0.22, 0.14, -0.45]}>
-        <meshPhysicalMaterial
-          color="#081C3A"
-          transparent
-          opacity={0.55}
-          metalness={0.4}
-          roughness={0.25}
-        />
+      <RoundedBox args={[2.55, 1.65, 0.04]} radius={0.04} position={[-0.22, 0.14, -0.45]}>
+        <meshStandardMaterial color="#1E1E24" metalness={0.45} roughness={0.45} />
       </RoundedBox>
 
-      {/* Main glass browser window */}
       <group position={[0, 0, 0]}>
-        <RoundedBox args={[2.55, 1.65, 0.06]} radius={0.09}>
-          <meshPhysicalMaterial
-            color="#0B2242"
-            emissive="#087FFF"
-            emissiveIntensity={0.22}
-            transparent
-            opacity={0.78}
-            metalness={0.55}
-            roughness={0.14}
-            clearcoat={1}
-          />
+        <RoundedBox args={[2.55, 1.65, 0.06]} radius={0.04}>
+          <meshStandardMaterial color="#18181D" metalness={0.5} roughness={0.35} />
         </RoundedBox>
-        {/* Header bar */}
         <mesh position={[0, 0.64, 0.036]}>
           <boxGeometry args={[2.32, 0.14, 0.015]} />
-          <meshBasicMaterial color="#0A3B73" />
+          <meshBasicMaterial color="#27272E" />
         </mesh>
-        {/* Window dots */}
         {[-1.02, -0.88, -0.74].map((x, idx) => (
           <mesh key={x} position={[x, 0.64, 0.05]}>
             <sphereGeometry args={[0.032, 10, 10]} />
-            <meshBasicMaterial color={idx === 0 ? "#00D9FF" : "#3A8FFF"} />
+            <meshBasicMaterial color={idx === 0 ? "#C6F135" : "#F3F3EE"} />
           </mesh>
         ))}
-        {/* UI blocks */}
         <mesh position={[-0.55, 0.08, 0.04]}>
           <boxGeometry args={[1.1, 0.72, 0.02]} />
-          <meshBasicMaterial color="#00D9FF" transparent opacity={0.28} />
+          <meshBasicMaterial color="#C6F135" transparent opacity={0.22} />
         </mesh>
         <mesh position={[0.62, 0.25, 0.04]}>
           <boxGeometry args={[0.92, 0.34, 0.02]} />
-          <meshBasicMaterial color="#087FFF" transparent opacity={0.42} />
+          <meshBasicMaterial color="#F3F3EE" transparent opacity={0.14} />
         </mesh>
         <mesh position={[0.62, -0.18, 0.04]}>
           <boxGeometry args={[0.92, 0.22, 0.02]} />
-          <meshBasicMaterial color="#58DAFF" transparent opacity={0.22} />
+          <meshBasicMaterial color="#F3F3EE" transparent opacity={0.08} />
         </mesh>
       </group>
 
-      {/* Foreground floating mobile/component glass slab */}
       <group position={[0.92, -0.46, 0.45]}>
-        <RoundedBox args={[0.88, 1.18, 0.05]} radius={0.07}>
-          <meshPhysicalMaterial
-            color="#0B2E58"
-            emissive="#00D9FF"
-            emissiveIntensity={0.35}
-            transparent
-            opacity={0.85}
-            metalness={0.6}
-            roughness={0.12}
-          />
+        <RoundedBox args={[0.88, 1.18, 0.05]} radius={0.04}>
+          <meshStandardMaterial color="#222228" metalness={0.6} roughness={0.3} />
         </RoundedBox>
         <mesh position={[0, 0.22, 0.035]}>
           <boxGeometry args={[0.66, 0.42, 0.015]} />
-          <meshBasicMaterial color="#00D9FF" transparent opacity={0.4} />
+          <meshBasicMaterial color="#C6F135" />
         </mesh>
         <mesh position={[0, -0.22, 0.035]}>
           <boxGeometry args={[0.66, 0.14, 0.015]} />
-          <meshBasicMaterial color="#F5F8FF" transparent opacity={0.5} />
+          <meshBasicMaterial color="#F3F3EE" transparent opacity={0.6} />
         </mesh>
       </group>
     </group>
@@ -119,63 +90,43 @@ function AiNeuralSculpture({ reducedMotion }: { reducedMotion: boolean }) {
     if (reducedMotion) return;
     const d = Math.min(rawDelta, 0.05);
     if (outerRef.current) {
-      outerRef.current.rotation.y += d * 0.28;
-      outerRef.current.rotation.x += d * 0.14;
+      outerRef.current.rotation.y += d * 0.26;
+      outerRef.current.rotation.x += d * 0.12;
     }
     if (satsRef.current) {
-      satsRef.current.rotation.y -= d * 0.35;
-      satsRef.current.rotation.z += d * 0.12;
+      satsRef.current.rotation.y -= d * 0.3;
+      satsRef.current.rotation.z += d * 0.1;
     }
   });
 
   return (
     <group>
       <mesh>
-        <sphereGeometry args={[0.42, 24, 24]} />
-        <meshBasicMaterial color="#A8F4FF" />
+        <sphereGeometry args={[0.38, 22, 22]} />
+        <meshBasicMaterial color="#C6F135" />
       </mesh>
       <mesh>
-        <icosahedronGeometry args={[0.92, 2]} />
-        <meshPhysicalMaterial
-          color="#0A2850"
-          emissive="#087FFF"
-          emissiveIntensity={0.68}
-          transparent
-          opacity={0.58}
-          metalness={0.6}
-          roughness={0.18}
-        />
+        <icosahedronGeometry args={[0.9, 1]} />
+        <meshStandardMaterial color="#1B1B20" metalness={0.65} roughness={0.35} transparent opacity={0.78} />
       </mesh>
       <mesh ref={outerRef}>
         <icosahedronGeometry args={[1.18, 1]} />
-        <meshBasicMaterial
-          color="#00D9FF"
-          wireframe
-          transparent
-          opacity={0.62}
-          blending={THREE.AdditiveBlending}
-        />
+        <meshBasicMaterial color="#F3F3EE" wireframe transparent opacity={0.42} />
       </mesh>
       <group ref={satsRef}>
         {satPositions.map((pos, idx) => (
-          <group key={idx} position={pos}>
-            <mesh>
-              <sphereGeometry args={[0.095, 16, 16]} />
-              <meshStandardMaterial
-                color="#00D9FF"
-                emissive="#00D9FF"
-                emissiveIntensity={1.6}
-              />
-            </mesh>
-          </group>
+          <mesh key={idx} position={pos}>
+            <sphereGeometry args={[0.085, 14, 14]} />
+            <meshBasicMaterial color={idx % 2 === 0 ? "#C6F135" : "#F3F3EE"} />
+          </mesh>
         ))}
         <mesh rotation={[Math.PI * 0.4, 0.2, 0]}>
-          <torusGeometry args={[1.48, 0.01, 10, 96]} />
-          <meshBasicMaterial color="#087FFF" transparent opacity={0.45} />
+          <torusGeometry args={[1.48, 0.008, 10, 84]} />
+          <meshBasicMaterial color="#F3F3EE" transparent opacity={0.28} />
         </mesh>
         <mesh rotation={[-Math.PI * 0.3, 0.7, 0]}>
-          <torusGeometry args={[1.62, 0.008, 10, 96]} />
-          <meshBasicMaterial color="#00D9FF" transparent opacity={0.3} />
+          <torusGeometry args={[1.62, 0.006, 10, 84]} />
+          <meshBasicMaterial color="#C6F135" transparent opacity={0.4} />
         </mesh>
       </group>
     </group>
@@ -191,52 +142,33 @@ function AutomationSculpture({ reducedMotion }: { reducedMotion: boolean }) {
   useFrame((_, rawDelta) => {
     if (reducedMotion) return;
     const d = Math.min(rawDelta, 0.05);
-    if (ringA.current) ringA.current.rotation.z += d * 0.55;
-    if (ringB.current) ringB.current.rotation.z -= d * 0.4;
-    if (ringC.current) ringC.current.rotation.x += d * 0.45;
-    if (nodesRef.current) nodesRef.current.rotation.y += d * 0.35;
+    if (ringA.current) ringA.current.rotation.z += d * 0.45;
+    if (ringB.current) ringB.current.rotation.z -= d * 0.35;
+    if (ringC.current) ringC.current.rotation.x += d * 0.35;
+    if (nodesRef.current) nodesRef.current.rotation.y += d * 0.3;
   });
 
   return (
     <group rotation={[0.25, -0.2, 0]}>
       <mesh ref={ringA} position={[-0.62, 0.22, 0]}>
-        <torusGeometry args={[0.82, 0.11, 16, 48]} />
-        <meshPhysicalMaterial
-          color="#0F2D54"
-          emissive="#087FFF"
-          emissiveIntensity={0.42}
-          metalness={0.85}
-          roughness={0.22}
-        />
+        <torusGeometry args={[0.82, 0.1, 14, 48]} />
+        <meshStandardMaterial color="#25252C" metalness={0.8} roughness={0.28} />
       </mesh>
       <mesh ref={ringB} position={[0.72, -0.28, 0.18]} rotation={[0.45, 0.3, 0]}>
-        <torusGeometry args={[0.66, 0.09, 16, 40]} />
-        <meshPhysicalMaterial
-          color="#0B3B6B"
-          emissive="#00D9FF"
-          emissiveIntensity={0.55}
-          metalness={0.85}
-          roughness={0.18}
-        />
+        <torusGeometry args={[0.66, 0.085, 14, 40]} />
+        <meshStandardMaterial color="#C6F135" metalness={0.4} roughness={0.4} />
       </mesh>
       <mesh ref={ringC} rotation={[Math.PI * 0.5, 0.2, 0]}>
-        <torusGeometry args={[1.55, 0.014, 10, 96]} />
-        <meshBasicMaterial color="#00D9FF" transparent opacity={0.5} />
+        <torusGeometry args={[1.55, 0.01, 10, 84]} />
+        <meshBasicMaterial color="#F3F3EE" transparent opacity={0.3} />
       </mesh>
       <group ref={nodesRef}>
         {[0, 1, 2, 3].map((i) => {
           const angle = (i * Math.PI) / 2;
           return (
-            <mesh
-              key={i}
-              position={[Math.cos(angle) * 1.55, 0, Math.sin(angle) * 1.55]}
-            >
-              <octahedronGeometry args={[0.14, 0]} />
-              <meshStandardMaterial
-                color="#E4FBFF"
-                emissive="#00D9FF"
-                emissiveIntensity={1.6}
-              />
+            <mesh key={i} position={[Math.cos(angle) * 1.55, 0, Math.sin(angle) * 1.55]}>
+              <octahedronGeometry args={[0.13, 0]} />
+              <meshBasicMaterial color={i % 2 === 0 ? "#C6F135" : "#F3F3EE"} />
             </mesh>
           );
         })}
@@ -252,31 +184,26 @@ function UiUxSculpture({ reducedMotion }: { reducedMotion: boolean }) {
     if (!stackRef.current || reducedMotion) return;
     const t = clock.getElapsedTime();
     stackRef.current.children.forEach((child, i) => {
-      child.position.y = (i - 1.5) * 0.42 + Math.sin(t * 1.2 + i * 0.8) * 0.08;
+      child.position.y = (i - 1.5) * 0.42 + Math.sin(t * 1.1 + i * 0.8) * 0.07;
     });
   });
 
   const layers = [
-    { w: 2.15, h: 1.4, color: "#071B37", emissive: "#087FFF", op: 0.55 },
-    { w: 2.0, h: 1.28, color: "#0B2950", emissive: "#087FFF", op: 0.65 },
-    { w: 1.85, h: 1.15, color: "#0D3566", emissive: "#00D9FF", op: 0.72 },
-    { w: 1.55, h: 0.92, color: "#144B86", emissive: "#00D9FF", op: 0.82 },
+    { w: 2.15, h: 1.4, color: "#19191E" },
+    { w: 2.0, h: 1.28, color: "#222229" },
+    { w: 1.85, h: 1.15, color: "#2C2C35" },
+    { w: 1.55, h: 0.92, color: "#C6F135" },
   ];
 
   return (
     <group ref={stackRef} rotation={[0.68, -0.45, 0.3]}>
       {layers.map((layer, idx) => (
         <group key={idx} position={[0, (idx - 1.5) * 0.42, 0]}>
-          <RoundedBox args={[layer.w, layer.h, 0.04]} radius={0.07} rotation={[-Math.PI / 2, 0, 0]}>
-            <meshPhysicalMaterial
+          <RoundedBox args={[layer.w, layer.h, 0.04]} radius={0.04} rotation={[-Math.PI / 2, 0, 0]}>
+            <meshStandardMaterial
               color={layer.color}
-              emissive={layer.emissive}
-              emissiveIntensity={0.28 + idx * 0.1}
-              transparent
-              opacity={layer.op}
-              metalness={0.45}
-              roughness={0.14}
-              clearcoat={1}
+              metalness={idx === 3 ? 0.3 : 0.65}
+              roughness={0.35}
             />
           </RoundedBox>
         </group>
@@ -308,7 +235,7 @@ function CustomSoftwareSculpture({ reducedMotion }: { reducedMotion: boolean }) 
     const t = clock.getElapsedTime();
     groupRef.current.children.forEach((child, idx) => {
       if (idx < cubes.length) {
-        child.position.y = cubes[idx][1] + Math.sin(t * 1.15 + idx * 0.65) * 0.07;
+        child.position.y = cubes[idx][1] + Math.sin(t * 1.1 + idx * 0.65) * 0.06;
       }
     });
   });
@@ -316,14 +243,11 @@ function CustomSoftwareSculpture({ reducedMotion }: { reducedMotion: boolean }) 
   return (
     <group ref={groupRef} rotation={[0.3, -0.55, 0.08]}>
       {cubes.map(([x, y, z, accent], idx) => (
-        <RoundedBox key={idx} args={[0.56, 0.56, 0.56]} radius={0.07} position={[x, y, z]}>
-          <meshPhysicalMaterial
-            color={accent ? "#0E3C70" : "#0A1E3B"}
-            emissive={accent ? "#00D9FF" : "#087FFF"}
-            emissiveIntensity={accent ? 0.55 : 0.22}
-            metalness={0.75}
-            roughness={0.18}
-            clearcoat={1}
+        <RoundedBox key={idx} args={[0.54, 0.54, 0.54]} radius={0.04} position={[x, y, z]}>
+          <meshStandardMaterial
+            color={accent ? "#C6F135" : "#24242B"}
+            metalness={accent ? 0.25 : 0.7}
+            roughness={accent ? 0.42 : 0.3}
           />
         </RoundedBox>
       ))}
@@ -341,11 +265,10 @@ function SculptureRig({
   const wrapperRef = useRef<THREE.Group>(null);
   const { pointer } = useThree();
 
-  useFrame((_, rawDelta) => {
+  useFrame(() => {
     if (!wrapperRef.current) return;
-    const d = Math.min(rawDelta, 0.05);
-    const targetY = pointer.x * 0.55;
-    const targetX = -pointer.y * 0.35;
+    const targetY = pointer.x * 0.5;
+    const targetX = -pointer.y * 0.3;
     wrapperRef.current.rotation.y = THREE.MathUtils.lerp(
       wrapperRef.current.rotation.y,
       targetY,
@@ -357,18 +280,17 @@ function SculptureRig({
       0.06
     );
     if (!reducedMotion) {
-      wrapperRef.current.rotation.z = Math.sin(performance.now() * 0.0007) * 0.04;
+      wrapperRef.current.rotation.z = Math.sin(performance.now() * 0.0006) * 0.03;
     }
-    void d;
   });
 
   return (
     <>
-      <color attach="background" args={["#060A14"]} />
-      <ambientLight intensity={0.48} color="#7CB3FF" />
-      <directionalLight position={[4, 5, 6]} intensity={2.0} color="#E6F5FF" />
-      <directionalLight position={[-5, -2, -4]} intensity={1.1} color="#087FFF" />
-      <pointLight position={[2, 1, 3.5]} intensity={16} distance={10} color="#00D9FF" />
+      <color attach="background" args={["#0E0E11"]} />
+      <ambientLight intensity={0.55} color="#F3F3EE" />
+      <directionalLight position={[4, 5, 6]} intensity={1.8} color="#F3F3EE" />
+      <directionalLight position={[-5, -2, -4]} intensity={0.65} color="#9E9EA6" />
+      <pointLight position={[2, 1, 3.5]} intensity={10} distance={10} color="#C6F135" />
 
       <group ref={wrapperRef}>
         {variant === "web-app" && <WebAppSculpture reducedMotion={reducedMotion} />}
@@ -387,10 +309,7 @@ export default function ServiceObjects({
   variant: ServiceModuleVariant;
 }) {
   return (
-    <SceneViewport
-      className="h-full w-full"
-      fallback={<ServiceObjectFallback />}
-    >
+    <SceneViewport className="h-full w-full" fallback={<ServiceObjectFallback />}>
       {({ active, dpr, reducedMotion }) => (
         <Canvas
           dpr={dpr}

@@ -30,15 +30,14 @@ function EnergyRig({ progressRef, reducedMotion }: EnergyRigProps) {
       const baseGeo = new THREE.BufferGeometry().setFromPoints(sampled);
       const activeGeo = new THREE.BufferGeometry().setFromPoints(sampled);
       const baseMat = new THREE.LineBasicMaterial({
-        color: "#1B3F6E",
+        color: "#F3F3EE",
         transparent: true,
-        opacity: 0.45,
+        opacity: 0.16,
       });
       const activeMat = new THREE.LineBasicMaterial({
-        color: "#00D9FF",
+        color: "#C6F135",
         transparent: true,
         opacity: 0.95,
-        blending: THREE.AdditiveBlending,
       });
       return {
         curve,
@@ -64,60 +63,68 @@ function EnergyRig({ progressRef, reducedMotion }: EnergyRigProps) {
     };
   }, [baseGeo, activeGeo, baseMat, activeMat]);
 
-  useFrame(({ clock }) => {
+  useFrame((state) => {
     const progress = progressRef.current;
-    const t = reducedMotion ? progress : clock.getElapsedTime();
+    const t = reducedMotion ? progress : state.clock.getElapsedTime();
     const clamped = Math.max(0.05, Math.min(1, progress));
     const drawCount = Math.max(2, Math.floor(clamped * 121));
     activeGeo.setDrawRange(0, drawCount);
 
+    const headPos = curve.getPoint(clamped);
     if (pulseRef.current) {
-      const pos = curve.getPoint(clamped);
-      pulseRef.current.position.copy(pos);
-      const s = 1 + Math.sin(t * 4) * 0.14;
+      pulseRef.current.position.copy(headPos);
+      const s = 1 + Math.sin(t * 3.5) * 0.14;
       pulseRef.current.scale.setScalar(s);
     }
+
+    // Subtle 3D camera parallax tracking the energy pulse
+    state.camera.position.x = THREE.MathUtils.lerp(
+      state.camera.position.x,
+      headPos.x * 0.18,
+      0.045
+    );
+    state.camera.position.y = THREE.MathUtils.lerp(
+      state.camera.position.y,
+      headPos.y * 0.35 + (clamped - 0.5) * 0.35,
+      0.045
+    );
+    state.camera.position.z = THREE.MathUtils.lerp(
+      state.camera.position.z,
+      5.55 - Math.sin(clamped * Math.PI) * 0.7,
+      0.045
+    );
+    state.camera.lookAt(headPos.x * 0.12, headPos.y * 0.1, 0);
 
     ringsRef.current.forEach((ring, idx) => {
       if (!ring) return;
       const threshold = idx * 0.25;
       const lit = clamped >= threshold - 0.05;
-      ring.rotation.z += reducedMotion ? 0 : lit ? 0.025 : 0.006;
+      ring.rotation.z += reducedMotion ? 0 : lit ? 0.02 : 0.005;
       const mat = ring.material as THREE.MeshBasicMaterial;
-      mat.opacity = lit ? 0.9 : 0.22;
-      mat.color.set(lit ? "#00D9FF" : "#087FFF");
+      mat.opacity = lit ? 0.85 : 0.18;
+      mat.color.set(lit ? "#C6F135" : "#F3F3EE");
     });
 
     dotsRef.current.forEach((dot, idx) => {
       if (!dot) return;
       const lit = clamped >= idx * 0.25 - 0.05;
-      dot.scale.setScalar(lit ? 1.55 : 1);
+      dot.scale.setScalar(lit ? 1.4 : 1);
       const mat = dot.material as THREE.MeshBasicMaterial;
-      mat.color.set(lit ? "#00D9FF" : "#1F4F88");
+      mat.color.set(lit ? "#C6F135" : "#7F7F87");
     });
   });
 
   return (
     <>
-      <color attach="background" args={["#05070B"]} />
-      <ambientLight intensity={0.4} color="#5DA4FF" />
-      <pointLight position={[0, 1.5, 3]} intensity={14} distance={12} color="#00D9FF" />
-
+      <color attach="background" args={["#141418"]} />
       <primitive object={baseLine} />
       <primitive object={activeLine} />
 
-      {/* Active glowing energy head */}
       <mesh ref={pulseRef}>
-        <sphereGeometry args={[0.13, 18, 18]} />
-        <meshBasicMaterial
-          color="#C9F9FF"
-          transparent
-          opacity={0.95}
-          blending={THREE.AdditiveBlending}
-        />
+        <sphereGeometry args={[0.11, 16, 16]} />
+        <meshBasicMaterial color="#C6F135" />
       </mesh>
 
-      {/* Five stage anchor rings */}
       {nodePositions.map((pos, idx) => (
         <group key={idx} position={pos}>
           <mesh
@@ -125,21 +132,16 @@ function EnergyRig({ progressRef, reducedMotion }: EnergyRigProps) {
               dotsRef.current[idx] = el;
             }}
           >
-            <sphereGeometry args={[0.06, 16, 16]} />
-            <meshBasicMaterial color="#1F4F88" />
+            <sphereGeometry args={[0.055, 14, 14]} />
+            <meshBasicMaterial color="#7F7F87" />
           </mesh>
           <mesh
             ref={(el) => {
               ringsRef.current[idx] = el;
             }}
           >
-            <torusGeometry args={[0.26, 0.012, 10, 48]} />
-            <meshBasicMaterial
-              color="#00D9FF"
-              transparent
-              opacity={0.5}
-              blending={THREE.AdditiveBlending}
-            />
+            <torusGeometry args={[0.24, 0.009, 10, 40]} />
+            <meshBasicMaterial color="#F3F3EE" transparent opacity={0.3} />
           </mesh>
         </group>
       ))}
@@ -153,10 +155,7 @@ export default function ProcessEnergyScene({
   progressRef: React.MutableRefObject<number>;
 }) {
   return (
-    <SceneViewport
-      className="h-full w-full"
-      fallback={<ProcessEnergyFallback />}
-    >
+    <SceneViewport className="h-full w-full" fallback={<ProcessEnergyFallback />}>
       {({ active, dpr, reducedMotion }) => (
         <Canvas
           dpr={dpr}

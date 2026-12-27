@@ -43,42 +43,49 @@ function EarthRig({
   useFrame((state, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05);
     const sp = scrollProgressRef.current;
+    const vel = typeof window !== "undefined" ? (window.__lenisVelocity ?? 0) : 0;
 
     if (globeRef.current) {
       if (!reducedMotion && !hoveredHubId) {
-        baseRotY.current += delta * 0.055;
+        baseRotY.current += delta * (0.055 + Math.min(0.4, Math.abs(vel) * 0.02));
       }
 
-      const targetRotY = baseRotY.current + mouseRef.current.x * 0.24;
+      const targetRotY = baseRotY.current + mouseRef.current.x * 0.28 + sp * 1.15;
       const targetRotX =
-        targetTiltX.current + mouseRef.current.y * 0.14 + sp * 0.22;
+        targetTiltX.current + mouseRef.current.y * 0.16 + sp * 0.36;
+      const targetRotZ = -0.08 + Math.max(-0.12, Math.min(0.12, vel * 0.01));
 
       globeRef.current.rotation.y = THREE.MathUtils.lerp(
         globeRef.current.rotation.y,
         targetRotY,
-        0.045
+        0.05
       );
       globeRef.current.rotation.x = THREE.MathUtils.lerp(
         globeRef.current.rotation.x,
         targetRotX,
-        0.045
+        0.05
+      );
+      globeRef.current.rotation.z = THREE.MathUtils.lerp(
+        globeRef.current.rotation.z,
+        targetRotZ,
+        0.05
       );
       globeRef.current.position.y = THREE.MathUtils.lerp(
         globeRef.current.position.y,
-        yOffset + sp * 0.4,
-        0.06
+        yOffset + sp * 0.65,
+        0.055
       );
       globeRef.current.position.x = THREE.MathUtils.lerp(
         globeRef.current.position.x,
-        xOffset,
-        0.06
+        xOffset - sp * 0.45,
+        0.055
       );
     }
 
     state.camera.position.z = THREE.MathUtils.lerp(
       state.camera.position.z,
-      baseZ + sp * 0.9,
-      0.06
+      baseZ + sp * 1.4,
+      0.055
     );
   });
 

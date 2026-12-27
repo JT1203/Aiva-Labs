@@ -4,6 +4,9 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { CustomCursor } from "@/components/layout/CustomCursor";
+import { Preloader } from "@/components/layout/Preloader";
+import { SectionWipe } from "@/components/layout/SectionWipe";
 import { WhatsAppFloatingButton } from "@/components/WhatsAppFloatingButton";
 import { CommandPalette } from "@/components/CommandPalette";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
@@ -140,8 +143,11 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
+        <Preloader />
+        <SectionWipe />
         <SmoothScroll />
         <ScrollProgressBar />
+        <CustomCursor />
         <Navbar />
         <main id="main-content" className="flex-1">
           {children}

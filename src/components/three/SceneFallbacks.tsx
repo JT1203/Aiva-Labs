@@ -15,17 +15,47 @@ export function EarthFallback() {
 }
 
 export function NeuralFallback({ activeId = "ai" }: { activeId?: string }) {
-  return <span className="sr-only">Active capability: {activeId}</span>;
+  return (
+    <div className="relative flex h-full w-full items-center justify-center bg-[#141418]">
+      <div className="relative flex h-24 w-24 items-center justify-center rounded-full border border-[#C6F135]/40">
+        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C6F135]">
+          AIVA
+        </span>
+      </div>
+      <span className="sr-only">Active capability: {activeId}</span>
+    </div>
+  );
 }
 
 export function ServiceObjectFallback() {
-  return null;
+  return (
+    <div
+      aria-hidden="true"
+      className="flex h-full w-full items-center justify-center bg-[#0E0E11]"
+    >
+      <div className="h-24 w-24 rotate-12 border border-[#F3F3EE]/20" />
+    </div>
+  );
 }
 
 export function ProcessEnergyFallback() {
-  return null;
+  return (
+    <div
+      aria-hidden="true"
+      className="flex h-full w-full items-center justify-center bg-[#141418]"
+    >
+      <div className="h-px w-full bg-[#C6F135]/45" />
+    </div>
+  );
 }
 
 export function PortalFallback() {
-  return null;
+  return (
+    <div
+      aria-hidden="true"
+      className="flex h-full w-full items-center justify-center bg-[#0E0E11]"
+    >
+      <div className="h-56 w-56 rounded-full border border-[#C6F135]/30" />
+    </div>
+  );
 }

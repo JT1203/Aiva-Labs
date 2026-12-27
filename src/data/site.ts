@@ -14,7 +14,7 @@ export const SITE_CONFIG = {
     "Hello AIVA Labs, I am interested in your AI, web development, and automation services and would like to discuss my project.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://aivalabs.wasmer.app",
   markets: ["India", "USA", "UK"] as const,
-  optionalEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
+  optionalEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "aivalabs523@gmail.com",
   socialLinks: [
     {
       name: "LinkedIn",

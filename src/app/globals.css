@@ -124,8 +124,37 @@ h4,
   animation-play-state: paused;
 }
 
+/* Lime wipe curtain keyframes for section transitions */
+@keyframes wipe-in {
+  0% {
+    transform: scaleY(0);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes wipe-out {
+  0% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0);
+  }
+}
+
+.animate-wipe-in {
+  animation: wipe-in 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-wipe-out {
+  animation: wipe-out 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .animate-wipe-in,
+  .animate-wipe-out {
     animation: none;
   }
   html {
