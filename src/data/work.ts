@@ -240,12 +240,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     logoPath: "/images/work/sineva-logo.svg",
     views: [
       {
-        id: "studio-auth",
-        label: "Studio workspace",
-        image: "/images/work/sineva-ai-desktop.jpg",
-        alt: "Sineva AI Automation multi-brand studio authentication and workspace overview",
-        width: 1024,
-        height: 473,
+        id: "studio-dashboard",
+        label: "Studio dashboard",
+        image: "/images/work/sineva-ai-desktop.webp",
+        alt: "Sineva AI Automation multi-brand studio dashboard workspace showing modules, brand kit, checklist, and scheduler",
+        width: 1440,
+        height: 810,
         badge: "sineva-ai.vercel.app",
       },
     ],
