@@ -117,7 +117,11 @@ export function AboutSection() {
           {/* Right: Interactive 3D Neural Network Stage */}
           <div className="lg:col-span-7">
             <div className="relative h-[420px] sm:h-[520px] lg:h-[580px] w-full overflow-hidden rounded-3xl border border-[#8998AE]/18 bg-[#05070B] shadow-[0_24px_80px_rgba(0,0,0,0.75)]">
-              <LazyMount fallback={<NeuralFallback activeId={activeId} />}>
+              <LazyMount
+                fallback={<NeuralFallback activeId={activeId} />}
+                rootMargin="0px"
+                threshold={0.2}
+              >
                 <NeuralNetwork
                   activeId={activeId}
                   hoveredId={hoveredId}

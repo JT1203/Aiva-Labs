@@ -7,6 +7,7 @@ interface LazyMountProps {
   fallback: ReactNode;
   className?: string;
   rootMargin?: string;
+  threshold?: number;
 }
 
 /**
@@ -19,7 +20,8 @@ export function LazyMount({
   children,
   fallback,
   className = "h-full w-full",
-  rootMargin = "380px",
+  rootMargin = "160px",
+  threshold = 0.05,
 }: LazyMountProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
@@ -35,12 +37,12 @@ export function LazyMount({
           observer.disconnect();
         }
       },
-      { rootMargin, threshold: 0.01 }
+      { rootMargin, threshold }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [rootMargin]);
+  }, [rootMargin, threshold]);
 
   return (
     <div ref={ref} className={className}>

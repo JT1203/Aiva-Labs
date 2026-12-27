@@ -51,7 +51,7 @@ interface SceneViewportProps {
 export function SceneViewport({
   className = "",
   eager = false,
-  rootMargin = "360px",
+  rootMargin = "140px",
   fallback,
   children,
 }: SceneViewportProps) {

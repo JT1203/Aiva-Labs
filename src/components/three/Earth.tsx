@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { generateEarthTextures } from "./earthTextures";
 
 const ATMOSPHERE_VERTEX = /* glsl */ `
   varying vec3 vNormal;
@@ -45,16 +44,61 @@ const BACK_HALO_FRAGMENT = /* glsl */ `
   }
 `;
 
+interface LoadedEarthMaps {
+  map: THREE.Texture;
+  emissiveMap: THREE.Texture;
+  roughnessMap: THREE.Texture;
+}
+
+let cachedEarthMaps: LoadedEarthMaps | null = null;
+
+function configureMap(tex: THREE.Texture, srgb: boolean) {
+  tex.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  tex.anisotropy = 2;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.needsUpdate = true;
+  return tex;
+}
+
 interface EarthProps {
   radius?: number;
   segments?: number;
   highRes?: boolean;
 }
 
-export function Earth({ radius = 2.05, segments = 64, highRes = true }: EarthProps) {
+export function Earth({ radius = 2.05, segments = 48 }: EarthProps) {
   const orbitRingRef = useRef<THREE.Group>(null);
+  const [maps, setMaps] = useState<LoadedEarthMaps | null>(() => cachedEarthMaps);
 
-  const textures = useMemo(() => generateEarthTextures(highRes), [highRes]);
+  useEffect(() => {
+    if (cachedEarthMaps) return;
+    let cancelled = false;
+    const loader = new THREE.TextureLoader();
+
+    Promise.all([
+      loader.loadAsync("/images/earth/albedo.webp"),
+      loader.loadAsync("/images/earth/emissive.webp"),
+      loader.loadAsync("/images/earth/roughness.webp"),
+    ])
+      .then(([albedo, emissive, roughness]) => {
+        if (cancelled) return;
+        const loaded: LoadedEarthMaps = {
+          map: configureMap(albedo, true),
+          emissiveMap: configureMap(emissive, true),
+          roughnessMap: configureMap(roughness, false),
+        };
+        cachedEarthMaps = loaded;
+        setMaps(loaded);
+      })
+      .catch(() => {
+        // Keep base globe shader color cleanly on transient load failure
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const atmosphereMat = useMemo(
     () =>
@@ -93,11 +137,10 @@ export function Earth({ radius = 2.05, segments = 64, highRes = true }: EarthPro
 
   useEffect(() => {
     return () => {
-      textures.dispose();
       atmosphereMat.dispose();
       outerHaloMat.dispose();
     };
-  }, [textures, atmosphereMat, outerHaloMat]);
+  }, [atmosphereMat, outerHaloMat]);
 
   useFrame((_, delta) => {
     if (orbitRingRef.current) {
@@ -107,19 +150,19 @@ export function Earth({ radius = 2.05, segments = 64, highRes = true }: EarthPro
 
   return (
     <group>
-      {/* Main textured planetary sphere */}
+      {/* Main textured planetary sphere (renders base navy instantly, upgrades on texture load) */}
       <mesh>
         <sphereGeometry args={[radius, segments, segments]} />
         <meshStandardMaterial
-          map={textures.map}
+          key={maps ? "textured" : "base"}
+          color={maps ? "#ffffff" : "#07152c"}
+          map={maps?.map ?? null}
           emissive="#1494FF"
-          emissiveMap={textures.emissiveMap}
-          emissiveIntensity={1.4}
-          roughnessMap={textures.roughnessMap}
+          emissiveMap={maps?.emissiveMap ?? null}
+          emissiveIntensity={maps ? 1.45 : 0.25}
+          roughnessMap={maps?.roughnessMap ?? null}
           roughness={0.85}
           metalness={0.18}
-          bumpMap={textures.bumpMap}
-          bumpScale={0.035}
         />
       </mesh>
 
@@ -131,14 +174,20 @@ export function Earth({ radius = 2.05, segments = 64, highRes = true }: EarthPro
 
       {/* Outer volumetric halo */}
       <mesh scale={1.14}>
-        <sphereGeometry args={[radius, Math.max(32, segments - 16), Math.max(32, segments - 16)]} />
+        <sphereGeometry
+          args={[
+            radius,
+            Math.max(28, segments - 12),
+            Math.max(28, segments - 12),
+          ]}
+        />
         <primitive object={outerHaloMat} attach="material" />
       </mesh>
 
       {/* Subtle precision orbital hairline rings */}
       <group ref={orbitRingRef} rotation={[Math.PI * 0.42, 0.24, 0]}>
         <mesh>
-          <torusGeometry args={[radius * 1.24, 0.004, 8, 128]} />
+          <torusGeometry args={[radius * 1.24, 0.004, 8, 96]} />
           <meshBasicMaterial
             color="#00D9FF"
             transparent
@@ -147,7 +196,7 @@ export function Earth({ radius = 2.05, segments = 64, highRes = true }: EarthPro
           />
         </mesh>
         <mesh rotation={[0.38, -0.3, 0]}>
-          <torusGeometry args={[radius * 1.34, 0.003, 8, 128]} />
+          <torusGeometry args={[radius * 1.34, 0.003, 8, 96]} />
           <meshBasicMaterial
             color="#087FFF"
             transparent
