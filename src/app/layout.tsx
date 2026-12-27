@@ -66,12 +66,22 @@ export const metadata: Metadata = {
     title: "AIVA Labs | We Build The Future Of Digital",
     description:
       "Intelligence. Innovation. Impact. AI-powered web engineering, automation, and immersive digital experiences.",
+    images: [
+      {
+        url: "/images/og-preview.jpg",
+        width: 1200,
+        height: 630,
+        alt: "AIVA Labs — We Build The Future Of Digital",
+        type: "image/jpeg",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "AIVA Labs | We Build The Future Of Digital",
     description:
       "Intelligence. Innovation. Impact. AI-powered web engineering, automation, and immersive digital experiences.",
+    images: ["/images/og-preview.jpg"],
   },
   verification: gscVerification
     ? {
