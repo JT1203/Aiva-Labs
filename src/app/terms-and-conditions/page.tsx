@@ -12,23 +12,23 @@ export const metadata: Metadata = {
 
 export default function TermsAndConditionsPage() {
   return (
-    <section className="bg-[#05070B] pt-32 pb-24 sm:pt-36">
-      <div className="mx-auto max-w-4xl px-6 lg:px-8 space-y-8">
-        <div className="space-y-3 border-b border-[#8998AE]/15 pb-8">
-          <p className="font-mono text-[11px] tracking-[0.2em] text-[#00D9FF] uppercase">
+    <section className="bg-[#0E0E11] pt-32 pb-24 sm:pt-36">
+      <div className="mx-auto max-w-4xl px-6 lg:px-8 space-y-10">
+        <div className="space-y-3 border-b border-[#F3F3EE]/12 pb-8">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C6F135]">
             Legal
           </p>
-          <h1 className="font-display text-3xl font-semibold tracking-[-0.025em] text-[#F5F8FF] sm:text-4xl">
+          <h1 className="font-display text-4xl font-bold tracking-[-0.03em] text-[#F3F3EE] sm:text-5xl">
             Terms &amp; Conditions
           </h1>
-          <p className="text-sm text-[#8998AE]">
+          <p className="text-sm text-[#9E9EA6]">
             Governing website usage for {SITE_CONFIG.legalName}
           </p>
         </div>
 
-        <div className="space-y-6 text-sm sm:text-base leading-relaxed text-[#8998AE]">
-          <section className="space-y-2">
-            <h2 className="font-display text-xl font-medium text-[#F5F8FF]">
+        <div className="divide-y divide-[#F3F3EE]/10 text-sm leading-relaxed text-[#9E9EA6] sm:text-base">
+          <section className="space-y-2 py-6 first:pt-0">
+            <h2 className="font-display text-xl font-semibold text-[#F3F3EE]">
               1. Acceptance of Terms
             </h2>
             <p>
@@ -38,8 +38,8 @@ export default function TermsAndConditionsPage() {
             </p>
           </section>
 
-          <section className="space-y-2">
-            <h2 className="font-display text-xl font-medium text-[#F5F8FF]">
+          <section className="space-y-2 py-6">
+            <h2 className="font-display text-xl font-semibold text-[#F3F3EE]">
               2. Services &amp; Project Quotations
             </h2>
             <p>
@@ -51,8 +51,8 @@ export default function TermsAndConditionsPage() {
             </p>
           </section>
 
-          <section className="space-y-2">
-            <h2 className="font-display text-xl font-medium text-[#F5F8FF]">
+          <section className="space-y-2 py-6">
+            <h2 className="font-display text-xl font-semibold text-[#F3F3EE]">
               3. Intellectual Property
             </h2>
             <p>
@@ -63,8 +63,8 @@ export default function TermsAndConditionsPage() {
             </p>
           </section>
 
-          <section className="space-y-2">
-            <h2 className="font-display text-xl font-medium text-[#F5F8FF]">
+          <section className="space-y-2 py-6">
+            <h2 className="font-display text-xl font-semibold text-[#F3F3EE]">
               4. External Links
             </h2>
             <p>
@@ -75,8 +75,8 @@ export default function TermsAndConditionsPage() {
             </p>
           </section>
 
-          <section className="space-y-2">
-            <h2 className="font-display text-xl font-medium text-[#F5F8FF]">
+          <section className="space-y-2 py-6">
+            <h2 className="font-display text-xl font-semibold text-[#F3F3EE]">
               5. Contact
             </h2>
             <p>

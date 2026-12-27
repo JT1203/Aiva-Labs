@@ -16,40 +16,38 @@ export function FinalCtaSection({
   primaryHref = "/contact",
 }: FinalCtaSectionProps) {
   return (
-    <section className="relative overflow-hidden border-t border-[#8998AE]/15 bg-[#05070B] py-20 sm:py-28">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[360px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#087FFF]/14 blur-[130px]"
-      />
-      <div className="relative mx-auto max-w-4xl px-6 text-center space-y-6">
-        <p className="font-mono text-[11px] tracking-[0.2em] text-[#00D9FF] uppercase">
-          Next Step
-        </p>
-        <h2 className="font-display text-3xl font-semibold tracking-[-0.03em] text-[#F5F8FF] sm:text-5xl">
-          {headline}
-        </h2>
-        <p className="mx-auto max-w-2xl text-sm leading-relaxed text-[#8998AE] sm:text-base">
-          {description}
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <Link
-            href={primaryHref}
-            data-cursor="interactive"
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-[#087FFF] px-7 text-xs font-semibold tracking-[0.08em] text-[#F5F8FF] uppercase shadow-[0_0_28px_rgba(8,127,255,0.34)] transition-all hover:bg-[#1A8BFF]"
-          >
-            <span>{primaryLabel}</span>
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-          <a
-            href={buildWhatsAppUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cursor="interactive"
-            className="inline-flex h-12 items-center gap-2 rounded-full border border-[#8998AE]/25 bg-[#0B1220]/80 px-7 text-xs font-semibold tracking-[0.08em] text-[#F5F8FF] uppercase transition-colors hover:border-[#00D9FF]/55"
-          >
-            <MessageCircle className="h-4 w-4 text-[#00D9FF]" aria-hidden="true" />
-            <span>WhatsApp Chat</span>
-          </a>
+    <section className="relative border-t border-[#F3F3EE]/12 bg-[#0E0E11] py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8 space-y-5">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C6F135]">
+              Next Step
+            </p>
+            <h2 className="font-display text-4xl font-bold leading-[1.02] tracking-[-0.03em] text-[#F3F3EE] sm:text-6xl">
+              {headline}
+            </h2>
+            <p className="max-w-2xl text-sm leading-relaxed text-[#9E9EA6] sm:text-base">
+              {description}
+            </p>
+          </div>
+          <div className="lg:col-span-4 flex flex-wrap items-center gap-3 lg:justify-end">
+            <Link
+              href={primaryHref}
+              className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-[#C6F135] px-7 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#0E0E11] transition-colors duration-150 hover:bg-[#F3F3EE]"
+            >
+              <span>{primaryLabel}</span>
+              <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+            </Link>
+            <a
+              href={buildWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center gap-2 rounded-[2px] border border-[#F3F3EE]/25 px-6 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#F3F3EE] transition-colors duration-150 hover:bg-[#F3F3EE] hover:text-[#0E0E11]"
+            >
+              <MessageCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              <span>WhatsApp Chat</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

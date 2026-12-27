@@ -169,13 +169,13 @@ export function ContactForm({ initialService }: ContactFormProps) {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-[#8998AE]/20 bg-[#05070B]/75 px-4 py-3 text-sm text-[#F5F8FF] placeholder-[#8998AE]/65 transition-colors duration-200 focus:border-[#00D9FF]/75 focus:bg-[#070E1A] focus:outline-none focus:ring-1 focus:ring-[#00D9FF]/60";
+    "w-full rounded-none border-b border-[#F3F3EE]/20 bg-transparent px-0 py-3 text-sm text-[#F3F3EE] placeholder-[#7F7F87] transition-colors duration-150 focus:border-[#C6F135] focus:outline-none";
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-3xl border border-[#8998AE]/20 bg-[#0B1220]/75 p-6 sm:p-8 backdrop-blur-xl shadow-[0_24px_80px_rgba(0,0,0,0.65)] space-y-5"
+      className="border-t border-[#F3F3EE]/12 pt-8 lg:border-t-0 lg:border-l lg:pl-12 lg:pt-0 space-y-6"
     >
       {/* Honeypot */}
       <div className="hidden" aria-hidden="true">
@@ -194,15 +194,16 @@ export function ContactForm({ initialService }: ContactFormProps) {
       {submitStatus.type === "success" ? (
         <div
           role="status"
-          className="rounded-2xl border border-emerald-400/35 bg-emerald-500/10 p-4 text-sm text-emerald-200 flex items-start gap-3"
+          className="border border-[#C6F135]/40 bg-[#141418] p-4 text-sm text-[#F3F3EE] flex items-start gap-3"
         >
           <CheckCircle2
-            className="h-5 w-5 shrink-0 text-emerald-400 mt-0.5"
+            className="h-5 w-5 shrink-0 text-[#C6F135] mt-0.5"
+            strokeWidth={1.5}
             aria-hidden="true"
           />
           <div>
-            <p className="font-semibold text-emerald-100">Enquiry delivered</p>
-            <p className="mt-1 text-emerald-200/90">{submitStatus.message}</p>
+            <p className="font-medium text-[#C6F135]">Enquiry delivered</p>
+            <p className="mt-1 text-[#9E9EA6]">{submitStatus.message}</p>
           </div>
         </div>
       ) : null}
@@ -210,16 +211,17 @@ export function ContactForm({ initialService }: ContactFormProps) {
       {submitStatus.type === "error" ? (
         <div
           role="alert"
-          className="rounded-2xl border border-amber-400/35 bg-amber-500/10 p-4 text-sm text-amber-100 space-y-3"
+          className="border border-[#F3F3EE]/25 bg-[#141418] p-4 text-sm text-[#F3F3EE] space-y-3"
         >
           <div className="flex items-start gap-3">
             <AlertTriangle
-              className="h-5 w-5 shrink-0 text-amber-400 mt-0.5"
+              className="h-5 w-5 shrink-0 text-[#C6F135] mt-0.5"
+              strokeWidth={1.5}
               aria-hidden="true"
             />
             <div>
-              <p className="font-semibold">Delivery notice</p>
-              <p className="mt-1 text-amber-100/90">{submitStatus.message}</p>
+              <p className="font-medium">Delivery notice</p>
+              <p className="mt-1 text-[#9E9EA6]">{submitStatus.message}</p>
             </div>
           </div>
           {submitStatus.whatsappFallbackUrl ? (
@@ -227,22 +229,22 @@ export function ContactForm({ initialService }: ContactFormProps) {
               href={submitStatus.whatsappFallbackUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#087FFF] px-4 py-2 text-xs font-semibold text-[#F5F8FF] transition-colors hover:bg-[#1A8BFF]"
+              className="inline-flex items-center gap-2 rounded-[2px] bg-[#C6F135] px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#0E0E11] hover:bg-[#F3F3EE]"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <MessageCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               Send this enquiry via WhatsApp
             </a>
           ) : null}
         </div>
       ) : null}
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-1.5">
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div className="space-y-1">
           <label
             htmlFor="fullName"
-            className="block font-mono text-[11px] tracking-[0.12em] text-[#B8C6DC] uppercase"
+            className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#9E9EA6]"
           >
-            Full Name <span className="text-[#00D9FF]">*</span>
+            Full Name <span className="text-[#C6F135]">*</span>
           </label>
           <input
             id="fullName"
@@ -256,16 +258,16 @@ export function ContactForm({ initialService }: ContactFormProps) {
             className={inputClass}
           />
           {fieldErrors.fullName ? (
-            <p className="text-xs text-rose-400">{fieldErrors.fullName}</p>
+            <p className="text-xs text-[#C6F135]">{fieldErrors.fullName}</p>
           ) : null}
         </div>
 
-        <div className="space-y-1.5">
+        <div className="space-y-1">
           <label
             htmlFor="email"
-            className="block font-mono text-[11px] tracking-[0.12em] text-[#B8C6DC] uppercase"
+            className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#9E9EA6]"
           >
-            Email Address <span className="text-[#00D9FF]">*</span>
+            Email Address <span className="text-[#C6F135]">*</span>
           </label>
           <input
             id="email"
@@ -279,16 +281,16 @@ export function ContactForm({ initialService }: ContactFormProps) {
             className={inputClass}
           />
           {fieldErrors.email ? (
-            <p className="text-xs text-rose-400">{fieldErrors.email}</p>
+            <p className="text-xs text-[#C6F135]">{fieldErrors.email}</p>
           ) : null}
         </div>
 
-        <div className="space-y-1.5">
+        <div className="space-y-1">
           <label
             htmlFor="mobile"
-            className="block font-mono text-[11px] tracking-[0.12em] text-[#B8C6DC] uppercase"
+            className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#9E9EA6]"
           >
-            Phone / WhatsApp <span className="text-[#00D9FF]">*</span>
+            Phone / WhatsApp <span className="text-[#C6F135]">*</span>
           </label>
           <input
             id="mobile"
@@ -302,14 +304,14 @@ export function ContactForm({ initialService }: ContactFormProps) {
             className={inputClass}
           />
           {fieldErrors.mobile ? (
-            <p className="text-xs text-rose-400">{fieldErrors.mobile}</p>
+            <p className="text-xs text-[#C6F135]">{fieldErrors.mobile}</p>
           ) : null}
         </div>
 
-        <div className="space-y-1.5">
+        <div className="space-y-1">
           <label
             htmlFor="businessName"
-            className="block font-mono text-[11px] tracking-[0.12em] text-[#B8C6DC] uppercase"
+            className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#9E9EA6]"
           >
             Company / Business Name
           </label>
@@ -325,12 +327,12 @@ export function ContactForm({ initialService }: ContactFormProps) {
         </div>
       </div>
 
-      <div className="space-y-1.5">
+      <div className="space-y-1">
         <label
           htmlFor="requiredService"
-          className="block font-mono text-[11px] tracking-[0.12em] text-[#B8C6DC] uppercase"
+          className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#9E9EA6]"
         >
-          Service Required <span className="text-[#00D9FF]">*</span>
+          Service Required <span className="text-[#C6F135]">*</span>
         </label>
         <select
           id="requiredService"
@@ -339,88 +341,87 @@ export function ContactForm({ initialService }: ContactFormProps) {
           value={form.requiredService}
           onChange={(e) => updateField("requiredService", e.target.value)}
           aria-invalid={Boolean(fieldErrors.requiredService)}
-          className={inputClass}
+          className={`${inputClass} bg-[#0E0E11]`}
         >
-          <option value="" className="bg-[#0B1220]">
+          <option value="" className="bg-[#141418] text-[#9E9EA6]">
             Select a service
           </option>
           {PRIMARY_SERVICE_CHOICES.map((opt) => (
-            <option key={opt} value={opt} className="bg-[#0B1220]">
+            <option key={opt} value={opt} className="bg-[#141418] text-[#F3F3EE]">
               {opt}
             </option>
           ))}
         </select>
         {fieldErrors.requiredService ? (
-          <p className="text-xs text-rose-400">{fieldErrors.requiredService}</p>
+          <p className="text-xs text-[#C6F135]">{fieldErrors.requiredService}</p>
         ) : null}
       </div>
 
-      <div className="space-y-1.5">
+      <div className="space-y-1">
         <label
           htmlFor="requirements"
-          className="block font-mono text-[11px] tracking-[0.12em] text-[#B8C6DC] uppercase"
+          className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#9E9EA6]"
         >
-          Project Description <span className="text-[#00D9FF]">*</span>
+          Project Description <span className="text-[#C6F135]">*</span>
         </label>
         <textarea
           id="requirements"
           name="requirements"
           required
           rows={4}
-          placeholder="Tell us about your idea, business goals, or what you want to automate..."
+          placeholder="Tell us about your idea, business goals, or what you want to automate"
           value={form.requirements}
           onChange={(e) => updateField("requirements", e.target.value)}
           aria-invalid={Boolean(fieldErrors.requirements)}
           className={inputClass}
         />
         {fieldErrors.requirements ? (
-          <p className="text-xs text-rose-400">{fieldErrors.requirements}</p>
+          <p className="text-xs text-[#C6F135]">{fieldErrors.requirements}</p>
         ) : null}
       </div>
 
-      <div className="space-y-1.5">
-        <label className="flex items-start gap-3 text-xs leading-relaxed text-[#8998AE] cursor-pointer">
+      <div className="space-y-1">
+        <label className="flex items-start gap-3 text-xs leading-relaxed text-[#9E9EA6] cursor-pointer">
           <input
             id="privacyConsent"
             name="privacyConsent"
             type="checkbox"
             checked={form.privacyConsent}
             onChange={(e) => updateField("privacyConsent", e.target.checked)}
-            className="mt-0.5 h-4 w-4 rounded border-[#8998AE]/35 bg-[#05070B] accent-[#087FFF]"
+            className="mt-0.5 h-4 w-4 rounded-none border border-[#F3F3EE]/30 bg-[#0E0E11] accent-[#C6F135]"
           />
           <span>
             I agree to the{" "}
             <Link
               href="/privacy-policy"
-              className="text-[#F5F8FF] underline decoration-[#00D9FF]/50 underline-offset-4 hover:text-[#00D9FF]"
+              className="text-[#F3F3EE] underline decoration-[#C6F135]/60 underline-offset-4 hover:text-[#C6F135]"
             >
               Privacy Policy
             </Link>{" "}
             and allow AIVA Labs to contact me about this enquiry.{" "}
-            <span className="text-[#00D9FF]">*</span>
+            <span className="text-[#C6F135]">*</span>
           </span>
         </label>
         {fieldErrors.privacyConsent ? (
-          <p className="text-xs text-rose-400">{fieldErrors.privacyConsent}</p>
+          <p className="text-xs text-[#C6F135]">{fieldErrors.privacyConsent}</p>
         ) : null}
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 pt-2">
+      <div className="flex flex-wrap items-center gap-4 pt-3">
         <button
           type="submit"
           disabled={submitting}
-          data-cursor="interactive"
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#087FFF] px-7 text-xs font-semibold tracking-[0.1em] text-[#F5F8FF] uppercase shadow-[0_0_28px_rgba(8,127,255,0.38)] transition-all duration-200 hover:bg-[#1A8BFF] hover:shadow-[0_0_36px_rgba(0,217,255,0.48)] active:scale-[0.98] disabled:opacity-55 disabled:cursor-not-allowed"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-[2px] bg-[#C6F135] px-7 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0E0E11] transition-[background-color,color,transform] duration-150 hover:bg-[#F3F3EE] active:scale-[0.98] disabled:opacity-55 disabled:cursor-not-allowed"
         >
           {submitting ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              <span>Sending...</span>
+              <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} aria-hidden="true" />
+              <span>Sending</span>
             </>
           ) : (
             <>
               <span>Let&apos;s Build Together</span>
-              <Send className="h-4 w-4" aria-hidden="true" />
+              <Send className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </>
           )}
         </button>
@@ -429,10 +430,9 @@ export function ContactForm({ initialService }: ContactFormProps) {
           href={buildWhatsAppUrl(buildEnquiryWhatsAppSummary(form))}
           target="_blank"
           rel="noopener noreferrer"
-          data-cursor="interactive"
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[#8998AE]/25 bg-[#05070B]/70 px-6 text-xs font-semibold tracking-[0.08em] text-[#F5F8FF] uppercase transition-colors hover:border-[#00D9FF]/55"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-[2px] border border-[#F3F3EE]/25 px-6 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#F3F3EE] transition-[background-color,color,border-color] duration-150 hover:border-[#F3F3EE] hover:bg-[#F3F3EE] hover:text-[#0E0E11]"
         >
-          <MessageCircle className="h-4 w-4 text-[#00D9FF]" aria-hidden="true" />
+          <MessageCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           <span>WhatsApp</span>
         </a>
       </div>

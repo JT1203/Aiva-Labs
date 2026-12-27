@@ -13,17 +13,17 @@ interface SharedProps {
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-[#087FFF] text-[#F5F8FF] border border-[#3FA3FF]/40 shadow-[0_0_28px_rgba(8,127,255,0.34)] hover:bg-[#1A8BFF] hover:shadow-[0_0_34px_rgba(0,217,255,0.45)] active:scale-[0.98]",
+    "bg-[#C6F135] text-[#0E0E11] border border-[#C6F135] hover:bg-[#F3F3EE] hover:border-[#F3F3EE] active:scale-[0.98]",
   secondary:
-    "bg-[#0B1220]/70 text-[#F5F8FF] border border-[#8998AE]/25 backdrop-blur-md hover:border-[#00D9FF]/55 hover:bg-[#0B1220] active:scale-[0.98]",
+    "bg-transparent text-[#F3F3EE] border border-[#F3F3EE]/25 hover:bg-[#F3F3EE] hover:text-[#0E0E11] hover:border-[#F3F3EE] active:scale-[0.98]",
   ghost:
-    "bg-transparent text-[#8998AE] border border-transparent hover:text-[#F5F8FF] hover:bg-[#0B1220]/60",
+    "bg-transparent text-[#9E9EA6] border border-transparent hover:text-[#F3F3EE]",
 };
 
 const sizeClasses: Record<Size, string> = {
-  sm: "h-9 px-4 text-xs tracking-[0.06em]",
-  md: "h-11 px-6 text-xs sm:text-[13px] tracking-[0.08em]",
-  lg: "h-12 px-7 text-xs sm:text-sm tracking-[0.08em]",
+  sm: "h-9 px-4 text-[11px] tracking-[0.12em]",
+  md: "h-11 px-6 text-xs tracking-[0.12em]",
+  lg: "h-12 px-7 text-xs tracking-[0.14em]",
 };
 
 export function Button({
@@ -35,8 +35,7 @@ export function Button({
 }: SharedProps & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
-      data-cursor="interactive"
-      className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold uppercase transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070B] disabled:opacity-55 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-[2px] font-mono font-medium uppercase transition-[background-color,color,border-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6F135] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E0E11] disabled:opacity-50 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
       {...props}
     >
       {children}
@@ -57,7 +56,7 @@ export function ButtonLink({
   external?: boolean;
   onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const classes = `inline-flex items-center justify-center gap-2 rounded-full font-semibold uppercase transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070B] ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+  const classes = `inline-flex items-center justify-center gap-2 rounded-[2px] font-mono font-medium uppercase transition-[background-color,color,border-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6F135] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E0E11] ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
 
   if (external) {
     return (
@@ -65,7 +64,6 @@ export function ButtonLink({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        data-cursor="interactive"
         onClick={onClick}
         className={classes}
       >
@@ -75,7 +73,7 @@ export function ButtonLink({
   }
 
   return (
-    <Link href={href} data-cursor="interactive" onClick={onClick} className={classes}>
+    <Link href={href} onClick={onClick} className={classes}>
       {children}
     </Link>
   );

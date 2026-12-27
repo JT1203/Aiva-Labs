@@ -3,7 +3,6 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { CustomCursor } from "@/components/layout/CustomCursor";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { WhatsAppFloatingButton } from "@/components/WhatsAppFloatingButton";
 import { CommandPalette } from "@/components/CommandPalette";
@@ -35,7 +34,7 @@ const jetbrainsMono = JetBrains_Mono({
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
 
 export const viewport: Viewport = {
-  themeColor: "#05070B",
+  themeColor: "#0E0E11",
   colorScheme: "dark",
 };
 
@@ -134,16 +133,15 @@ export default function RootLayout({
       lang="en"
       className={`dark ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-[#05070B] text-[#F5F8FF] antialiased selection:bg-[#087FFF]/35 selection:text-[#F5F8FF]">
+      <body className="min-h-screen flex flex-col bg-[#0E0E11] text-[#F3F3EE] antialiased selection:bg-[#C6F135] selection:text-[#0E0E11]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-lg focus:bg-[#087FFF] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:bg-[#C6F135] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#0E0E11]"
         >
           Skip to main content
         </a>
         <SmoothScroll />
         <ScrollProgressBar />
-        <CustomCursor />
         <Navbar />
         <main id="main-content" className="flex-1">
           {children}

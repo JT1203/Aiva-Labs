@@ -1,35 +1,25 @@
-"use client";
-
-const MARQUEE_ITEMS = [
-  "Business Websites",
-  "WhatsApp Automation",
-  "Custom CRM & Billing",
-  "Interactive Cost Estimators",
-  "Restaurant & Cafe Ordering",
-  "Gym & Salon Booking",
-  "AI Document Assistants",
-  "Power BI Dashboards",
-  "India · USA · UK",
-] as const;
+import { SERVICE_MODULES } from "@/data/experience";
 
 export function MarqueeStrip() {
+  const items = SERVICE_MODULES.map((m) => m.title);
+  const track = [...items, ...items];
+
   return (
     <div
-      className="marquee-wrapper relative overflow-hidden border-b border-[#1F1B16]/10 bg-[#1F1B16] py-3.5 text-[#F7F4EE]"
-      aria-label="Capabilities overview"
+      aria-label="Core services marquee"
+      className="marquee-wrapper relative w-full overflow-hidden border-y border-[#F3F3EE]/12 bg-[#141418] py-4 select-none"
     >
-      <div className="animate-marquee flex items-center gap-8">
-        {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((label, index) => (
-          <span
-            key={`${label}-${index}`}
-            className="inline-flex items-center gap-8 whitespace-nowrap text-xs font-medium tracking-[0.02em] text-[#F7F4EE]/90"
-          >
-            <span>{label}</span>
+      <div className="animate-marquee flex items-center">
+        {track.map((label, idx) => (
+          <div key={`${label}-${idx}`} className="flex shrink-0 items-center">
+            <span className="px-6 font-display text-sm font-medium tracking-[0.04em] text-[#F3F3EE] uppercase sm:text-base">
+              {label}
+            </span>
             <span
-              className="h-1 w-1 rounded-full bg-[#3B82F6]"
               aria-hidden="true"
+              className="h-1.5 w-1.5 shrink-0 bg-[#C6F135]"
             />
-          </span>
+          </div>
         ))}
       </div>
     </div>

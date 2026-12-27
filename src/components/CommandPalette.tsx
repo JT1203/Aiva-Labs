@@ -151,19 +151,15 @@ export function CommandPalette() {
       role="dialog"
       aria-modal="true"
       aria-label="Quick navigation"
-      className="fixed inset-0 z-[100] flex items-start justify-center bg-[#05070B]/75 px-4 pt-24 backdrop-blur-md"
+      className="fixed inset-0 z-[100] flex items-start justify-center bg-[#0E0E11]/85 px-4 pt-24"
       onClick={() => setOpen(false)}
     >
       <div
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#00D9FF]/25 bg-[#0B1220] shadow-[0_32px_90px_rgba(0,0,0,0.8)]"
+        className="w-full max-w-xl overflow-hidden rounded-[2px] border border-[#F3F3EE]/20 bg-[#141418]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-[#8998AE]/15 px-4 py-3.5">
-          <Search
-            className="h-4 w-4 text-[#00D9FF]"
-            strokeWidth={1.6}
-            aria-hidden="true"
-          />
+        <div className="flex items-center gap-3 border-b border-[#F3F3EE]/12 px-4 py-3.5">
+          <Search className="h-4 w-4 text-[#C6F135]" strokeWidth={1.5} aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
@@ -173,23 +169,23 @@ export function CommandPalette() {
               setActiveIndex(0);
             }}
             onKeyDown={onInputKeyDown}
-            placeholder="Jump to a section, service, or project..."
-            className="flex-1 bg-transparent text-sm text-[#F5F8FF] placeholder-[#8998AE] focus:outline-none"
+            placeholder="Jump to a section, service, or project"
+            className="flex-1 bg-transparent text-sm text-[#F3F3EE] placeholder-[#7F7F87] focus:outline-none"
           />
           <button
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Close quick navigation"
-            className="rounded-lg p-1 text-[#8998AE] hover:bg-[#05070B] hover:text-[#F5F8FF]"
+            className="rounded-[2px] p-1 text-[#9E9EA6] hover:bg-[#1B1B20] hover:text-[#F3F3EE]"
           >
-            <X className="h-4 w-4" aria-hidden="true" />
+            <X className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
 
-        <div className="max-h-80 overflow-y-auto p-2">
+        <div className="max-h-80 overflow-y-auto divide-y divide-[#F3F3EE]/8">
           {filtered.length === 0 ? (
-            <p className="px-3 py-8 text-center text-sm text-[#8998AE]">
-              No matching pages or projects found.
+            <p className="px-4 py-8 text-center text-sm text-[#9E9EA6]">
+              No matching pages or projects found
             </p>
           ) : (
             filtered.map((item, idx) => {
@@ -200,19 +196,23 @@ export function CommandPalette() {
                   type="button"
                   onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => selectItem(item)}
-                  className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm transition-colors ${
+                  className={`flex w-full items-center justify-between px-4 py-3 text-left text-sm transition-colors duration-100 ${
                     active
-                      ? "bg-[#087FFF]/20 text-[#F5F8FF]"
-                      : "text-[#8998AE] hover:bg-[#05070B]/60 hover:text-[#F5F8FF]"
+                      ? "bg-[#C6F135] text-[#0E0E11]"
+                      : "text-[#F3F3EE] hover:bg-[#1B1B20]"
                   }`}
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="w-16 font-mono text-[10px] tracking-[0.12em] text-[#00D9FF]/80 uppercase">
+                  <div className="flex items-center gap-4">
+                    <span
+                      className={`w-16 font-mono text-[10px] uppercase tracking-[0.12em] ${
+                        active ? "text-[#0E0E11]/75" : "text-[#7F7F87]"
+                      }`}
+                    >
                       {item.category}
                     </span>
                     <span className="font-medium">{item.label}</span>
                   </div>
-                  <ArrowRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                 </button>
               );
             })

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { MarqueeStrip } from "@/components/MarqueeStrip";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
@@ -27,6 +28,7 @@ export function HomeExperience() {
   return (
     <>
       <HeroSection />
+      <MarqueeStrip />
       <AboutSection />
       <ServicesSection onEnquireService={handleEnquireService} />
       <ProjectsSection />

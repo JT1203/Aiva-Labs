@@ -1,22 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { SERVICE_MODULES, type ServiceModule } from "@/data/experience";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServiceModal } from "@/components/ui/ServiceModal";
-import { ServiceObjectFallback } from "@/components/three/SceneFallbacks";
-import { LazyMount } from "@/components/three/LazyMount";
-
-const ServiceObjects = dynamic(
-  () => import("@/components/three/ServiceObjects"),
-  {
-    ssr: false,
-    loading: () => <ServiceObjectFallback />,
-  }
-);
 
 interface ServicesSectionProps {
   onEnquireService: (serviceTitle: string) => void;
@@ -26,180 +15,135 @@ export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [modalService, setModalService] = useState<ServiceModule | null>(null);
 
-  const active = SERVICE_MODULES[activeIndex];
-  const prev = () =>
-    setActiveIndex(
-      (i) => (i - 1 + SERVICE_MODULES.length) % SERVICE_MODULES.length
-    );
-  const next = () =>
-    setActiveIndex((i) => (i + 1) % SERVICE_MODULES.length);
-
   return (
     <section
       id="services"
-      className="relative overflow-hidden border-t border-[#8998AE]/12 bg-[#060912] py-24 sm:py-32"
+      className="relative border-t border-[#F3F3EE]/12 bg-[#0E0E11] py-24 sm:py-32"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-cosmic-grid opacity-55"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-1/4 h-[520px] w-[520px] rounded-full bg-[#00D9FF]/8 blur-[140px]"
-      />
-
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-8 space-y-12">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8 space-y-16">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             index="03"
             eyebrow="Our Services · Digital Technology Modules"
             title="Five Interactive Capability Systems."
             highlight="Capability Systems."
-            description="Every capability is engineered as a bespoke digital module — explore each 3D system to see how we design, automate and scale modern businesses."
+            description="Every capability is engineered as a bespoke digital module — explore each system to see how we design, automate and scale modern businesses."
           />
-
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous service module"
-              data-cursor="interactive"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#8998AE]/25 bg-[#0B1220]/70 text-[#F5F8FF] transition-colors hover:border-[#00D9FF]/60 hover:text-[#00D9FF]"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <span className="font-mono text-xs text-[#8998AE] tabular-nums">
-              {active.code} / 0{SERVICE_MODULES.length}
-            </span>
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next service module"
-              data-cursor="interactive"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#8998AE]/25 bg-[#0B1220]/70 text-[#F5F8FF] transition-colors hover:border-[#00D9FF]/60 hover:text-[#00D9FF]"
-            >
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#7F7F87] tabular-nums">
+            0{SERVICE_MODULES.length} Core Disciplines
+          </p>
         </div>
 
-        {/* Interactive Module Selector Tabs */}
-        <div
-          role="tablist"
-          aria-label="Service technology modules"
-          className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5"
-        >
+        {/* Clean editorial service list with oversized numbers, arrows & thin dividers */}
+        <div className="border-t border-[#F3F3EE]/16">
           {SERVICE_MODULES.map((mod, idx) => {
-            const selected = idx === activeIndex;
+            const isOpen = idx === activeIndex;
+
             return (
-              <button
+              <div
                 key={mod.id}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                onClick={() => setActiveIndex(idx)}
-                data-cursor="interactive"
-                className={`group relative rounded-2xl border px-4 py-3.5 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] ${
-                  selected
-                    ? "border-[#00D9FF]/55 bg-[#087FFF]/15 text-[#F5F8FF] shadow-[0_0_24px_rgba(8,127,255,0.18)]"
-                    : "border-[#8998AE]/15 bg-[#0B1220]/45 text-[#8998AE] hover:border-[#8998AE]/35 hover:text-[#F5F8FF]"
-                }`}
+                className="border-b border-[#F3F3EE]/12"
               >
-                <span
-                  className={`font-mono text-[10px] tabular-nums ${
-                    selected ? "text-[#00D9FF]" : "text-[#8998AE]/65"
+                <button
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-expanded={isOpen}
+                  className={`group flex w-full flex-col gap-4 py-8 px-3 text-left transition-[background-color,color] duration-150 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:py-10 ${
+                    isOpen
+                      ? "bg-[#C6F135] text-[#0E0E11]"
+                      : "bg-transparent text-[#F3F3EE] hover:bg-[#C6F135] hover:text-[#0E0E11]"
                   }`}
                 >
-                  {mod.code}
-                </span>
-                <p className="mt-1 font-display text-sm font-medium leading-snug">
-                  {mod.shortTitle}
-                </p>
-              </button>
+                  <div className="flex items-baseline gap-6 sm:gap-10 lg:gap-14">
+                    <span
+                      className={`font-display text-4xl font-bold leading-none tabular-nums sm:text-6xl lg:text-7xl transition-colors duration-150 ${
+                        isOpen
+                          ? "text-[#0E0E11]"
+                          : "text-[#F3F3EE]/25 group-hover:text-[#0E0E11]"
+                      }`}
+                    >
+                      {mod.code}
+                    </span>
+                    <div className="space-y-1">
+                      <h3 className="font-display text-2xl font-bold tracking-[-0.03em] sm:text-4xl lg:text-5xl">
+                        {mod.title}
+                      </h3>
+                      <p
+                        className={`font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-150 ${
+                          isOpen
+                            ? "text-[#0E0E11]/75"
+                            : "text-[#7F7F87] group-hover:text-[#0E0E11]/75"
+                        }`}
+                      >
+                        {mod.accentLabel}
+                      </p>
+                    </div>
+                  </div>
+
+                  <ArrowUpRight
+                    className={`h-7 w-7 shrink-0 transition-transform duration-150 sm:h-9 sm:w-9 ${
+                      isOpen
+                        ? "rotate-45 text-[#0E0E11]"
+                        : "text-[#9E9EA6] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#0E0E11]"
+                    }`}
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen ? (
+                    <motion.div
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                      className="grid gap-8 bg-[#141418] px-6 py-8 sm:px-8 lg:grid-cols-12 lg:items-start lg:py-10"
+                    >
+                      <div className="lg:col-span-6 space-y-5 lg:pl-24">
+                        <p className="text-sm leading-relaxed text-[#9E9EA6] sm:text-base">
+                          {mod.description}
+                        </p>
+                        <div className="flex flex-wrap items-center gap-4 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => onEnquireService(mod.title)}
+                            className="inline-flex h-11 items-center gap-2 rounded-[2px] bg-[#C6F135] px-6 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#0E0E11] transition-colors duration-150 hover:bg-[#F3F3EE]"
+                          >
+                            <span>Enquire About Module</span>
+                            <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setModalService(mod)}
+                            className="inline-flex h-11 items-center gap-2 border-b border-[#F3F3EE]/35 px-1 font-mono text-xs uppercase tracking-[0.12em] text-[#F3F3EE] transition-colors duration-150 hover:border-[#C6F135] hover:text-[#C6F135]"
+                          >
+                            <span>View Technical Details</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="lg:col-span-6 lg:border-l lg:border-[#F3F3EE]/12 lg:pl-10">
+                        <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.16em] text-[#7F7F87]">
+                          Included Capabilities
+                        </p>
+                        <ul className="grid grid-cols-1 gap-y-2.5 gap-x-6 text-sm text-[#F3F3EE] sm:grid-cols-2">
+                          {mod.highlights.map((item) => (
+                            <li key={item} className="flex items-baseline gap-2.5">
+                              <span className="text-[#C6F135]" aria-hidden="true">
+                                &mdash;
+                              </span>
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
+              </div>
             );
           })}
-        </div>
-
-        {/* Main Interactive 3D Stage */}
-        <div className="grid gap-10 rounded-3xl border border-[#8998AE]/18 bg-[#05070B]/85 p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:p-10 shadow-[0_24px_80px_rgba(0,0,0,0.72)]">
-          {/* 3D Object Viewport */}
-          <div className="lg:col-span-6">
-            <button
-              type="button"
-              onClick={() => setModalService(active)}
-              aria-label={`Inspect ${active.title} details`}
-              data-cursor="interactive"
-              className="group relative block h-[320px] sm:h-[400px] lg:h-[440px] w-full overflow-hidden rounded-2xl border border-[#00D9FF]/20 bg-[#060A14] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
-            >
-              <LazyMount fallback={<ServiceObjectFallback />}>
-                <ServiceObjects variant={active.variant} />
-              </LazyMount>
-              <div className="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between font-mono text-[10px] tracking-[0.14em] text-[#8998AE] uppercase">
-                <span>Move cursor to rotate · Click for specs</span>
-                <span className="text-[#00D9FF] group-hover:translate-x-0.5 transition-transform">
-                  Inspect →
-                </span>
-              </div>
-            </button>
-          </div>
-
-          {/* Editorial Description */}
-          <div className="lg:col-span-6">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="space-y-6"
-              >
-                <div className="inline-flex items-center gap-2.5 rounded-full border border-[#00D9FF]/25 bg-[#087FFF]/10 px-3.5 py-1">
-                  <Sparkles className="h-3 w-3 text-[#00D9FF]" aria-hidden="true" />
-                  <span className="font-mono text-[10px] tracking-[0.16em] text-[#00D9FF] uppercase">
-                    Module {active.code} · {active.accentLabel}
-                  </span>
-                </div>
-
-                <h3 className="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#F5F8FF]">
-                  {active.title}
-                </h3>
-
-                <p className="text-sm sm:text-base leading-relaxed text-[#8998AE]">
-                  {active.description}
-                </p>
-
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-[#8998AE]/14 pt-5 text-sm text-[#DCE6F5]">
-                  {active.highlights.map((item) => (
-                    <li key={item} className="flex items-center gap-2.5">
-                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#00D9FF]" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => onEnquireService(active.title)}
-                    data-cursor="interactive"
-                    className="inline-flex h-11 items-center gap-2 rounded-full bg-[#087FFF] px-6 text-xs font-semibold tracking-[0.08em] text-[#F5F8FF] uppercase shadow-[0_0_24px_rgba(8,127,255,0.34)] transition-all hover:bg-[#1A8BFF]"
-                  >
-                    <span>Enquire About Module</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setModalService(active)}
-                    data-cursor="interactive"
-                    className="inline-flex h-11 items-center gap-2 rounded-full border border-[#8998AE]/25 bg-[#0B1220]/70 px-6 text-xs font-semibold tracking-[0.08em] text-[#F5F8FF] uppercase transition-colors hover:border-[#00D9FF]/55"
-                  >
-                    <span>View Technical Details</span>
-                  </button>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
         </div>
       </div>
 

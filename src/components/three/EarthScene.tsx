@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import type { NetworkHub } from "@/data/site";
@@ -17,73 +17,7 @@ interface EarthRigProps {
   scrollProgressRef: React.MutableRefObject<number>;
   mouseRef: React.MutableRefObject<{ x: number; y: number }>;
   segments: number;
-  highRes: boolean;
-  particleScale: number;
   reducedMotion: boolean;
-}
-
-function buildStarGeometry(count: number): THREE.BufferGeometry {
-  const geo = new THREE.BufferGeometry();
-  const positions = new Float32Array(count * 3);
-  const colors = new Float32Array(count * 3);
-
-  const cWhite = new THREE.Color("#D8EAFF");
-  const cCyan = new THREE.Color("#56DCFF");
-  const cBlue = new THREE.Color("#2D7BFF");
-
-  let seed = 1337;
-  const rand = () => {
-    seed = (seed * 16807) % 2147483647;
-    return (seed - 1) / 2147483646;
-  };
-
-  for (let i = 0; i < count; i++) {
-    const r = 9 + rand() * 18;
-    const theta = rand() * Math.PI * 2;
-    const phi = Math.acos(2 * rand() - 1);
-    positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-    positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-    positions[i * 3 + 2] = r * Math.cos(phi);
-
-    const pick = rand();
-    const color = pick > 0.78 ? cCyan : pick > 0.45 ? cBlue : cWhite;
-    colors[i * 3] = color.r;
-    colors[i * 3 + 1] = color.g;
-    colors[i * 3 + 2] = color.b;
-  }
-
-  geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-  return geo;
-}
-
-function Starfield({ count }: { count: number }) {
-  const pointsRef = useRef<THREE.Points>(null);
-
-  const geometry = useMemo(() => buildStarGeometry(count), [count]);
-
-  useEffect(() => {
-    return () => geometry.dispose();
-  }, [geometry]);
-
-  useFrame((_, delta) => {
-    if (pointsRef.current) {
-      pointsRef.current.rotation.y += delta * 0.008;
-    }
-  });
-
-  return (
-    <points ref={pointsRef} geometry={geometry}>
-      <pointsMaterial
-        size={0.055}
-        vertexColors
-        transparent
-        opacity={0.7}
-        sizeAttenuation
-        depthWrite={false}
-      />
-    </points>
-  );
 }
 
 function EarthRig({
@@ -94,32 +28,30 @@ function EarthRig({
   scrollProgressRef,
   mouseRef,
   segments,
-  highRes,
-  particleScale,
   reducedMotion,
 }: EarthRigProps) {
   const globeRef = useRef<THREE.Group>(null);
   const { size } = useThree();
-  const baseRotY = useRef(-2.78); // Starts facing India / Middle East / Europe corridor cleanly!
+  const baseRotY = useRef(-2.78);
   const targetTiltX = useRef(0.28);
 
-  const isCompact = size.width < 900;
-  const xOffset = isCompact ? 0 : 1.05;
-  const yOffset = isCompact ? -0.35 : 0.0;
-  const baseZ = isCompact ? 6.8 : 5.65;
+  const isCompact = size.width < 960;
+  const xOffset = isCompact ? 0 : 1.55;
+  const yOffset = isCompact ? -0.3 : 0.0;
+  const baseZ = isCompact ? 6.6 : 5.4;
 
   useFrame((state, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05);
     const sp = scrollProgressRef.current;
 
     if (globeRef.current) {
-      // Gentle natural spin unless hovered/selected
       if (!reducedMotion && !hoveredHubId) {
-        baseRotY.current += delta * 0.09;
+        baseRotY.current += delta * 0.055;
       }
 
-      const targetRotY = baseRotY.current + mouseRef.current.x * 0.36;
-      const targetRotX = targetTiltX.current + mouseRef.current.y * 0.22 + sp * 0.28;
+      const targetRotY = baseRotY.current + mouseRef.current.x * 0.24;
+      const targetRotX =
+        targetTiltX.current + mouseRef.current.y * 0.14 + sp * 0.22;
 
       globeRef.current.rotation.y = THREE.MathUtils.lerp(
         globeRef.current.rotation.y,
@@ -133,7 +65,7 @@ function EarthRig({
       );
       globeRef.current.position.y = THREE.MathUtils.lerp(
         globeRef.current.position.y,
-        yOffset + sp * 0.55,
+        yOffset + sp * 0.4,
         0.06
       );
       globeRef.current.position.x = THREE.MathUtils.lerp(
@@ -143,30 +75,24 @@ function EarthRig({
       );
     }
 
-    // Subtle scroll-linked camera pull-back
     state.camera.position.z = THREE.MathUtils.lerp(
       state.camera.position.z,
-      baseZ + sp * 1.3,
+      baseZ + sp * 0.9,
       0.06
     );
   });
 
-  const starCount = Math.max(220, Math.round(680 * particleScale));
-
   return (
     <>
-      <color attach="background" args={["#05070B"]} />
-      <ambientLight intensity={0.42} color="#6AA5FF" />
-      <directionalLight position={[6, 4, 5]} intensity={1.85} color="#CBE8FF" />
-      <directionalLight position={[-6, -3, -4]} intensity={1.1} color="#087FFF" />
-      <pointLight position={[3, 2, 4]} intensity={14} distance={14} color="#00D9FF" />
-
-      <Starfield count={starCount} />
-
-      <group ref={globeRef} position={[xOffset, yOffset, 0]} rotation={[0.28, -2.78, -0.1]}>
-        <Earth radius={2.05} segments={segments} highRes={highRes} />
+      <color attach="background" args={["#0E0E11"]} />
+      <group
+        ref={globeRef}
+        position={[xOffset, yOffset, 0]}
+        rotation={[0.28, -2.78, -0.08]}
+      >
+        <Earth radius={2.15} segments={segments} />
         <NetworkConnections
-          radius={2.05}
+          radius={2.15}
           selectedHubId={selectedHubId}
           hoveredHubId={hoveredHubId}
           onSelectHub={onSelectHub}
@@ -201,11 +127,11 @@ export default function EarthScene({
       className="h-full w-full"
       fallback={<EarthFallback />}
     >
-      {({ active, dpr, sphereSegments, allowHighResTextures, particleScale, reducedMotion }) => (
+      {({ active, dpr, sphereSegments, reducedMotion }) => (
         <Canvas
           dpr={dpr}
           frameloop={active ? "always" : "never"}
-          camera={{ position: [0, 0, 5.65], fov: 44, near: 0.1, far: 100 }}
+          camera={{ position: [0, 0, 5.4], fov: 44, near: 0.1, far: 100 }}
           gl={{
             antialias: true,
             alpha: false,
@@ -226,8 +152,6 @@ export default function EarthScene({
             scrollProgressRef={scrollProgressRef}
             mouseRef={mouseRef}
             segments={sphereSegments}
-            highRes={allowHighResTextures}
-            particleScale={particleScale}
             reducedMotion={reducedMotion}
           />
         </Canvas>

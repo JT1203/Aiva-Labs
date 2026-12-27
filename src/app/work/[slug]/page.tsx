@@ -72,48 +72,48 @@ export default async function ProjectCaseStudyPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudyJsonLd) }}
       />
 
-      <section className="border-b border-[#8998AE]/15 bg-[#05070B] pt-32 pb-16 sm:pt-36 sm:pb-24">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8 space-y-8">
+      <section className="border-b border-[#F3F3EE]/12 bg-[#0E0E11] pt-32 pb-16 sm:pt-36 sm:pb-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8 space-y-10">
           <Link
             href="/work"
-            className="inline-flex items-center gap-2 font-mono text-xs text-[#8998AE] uppercase tracking-[0.12em] hover:text-[#00D9FF] transition-colors"
+            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9E9EA6] transition-colors hover:text-[#C6F135]"
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             Back to our work
           </Link>
 
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8 space-y-5">
-              <div className="inline-flex items-center rounded-xl border border-[#8998AE]/20 bg-[#F5F8FF] px-4 py-2">
+              <div className="inline-flex items-center bg-[#F3F3EE] px-4 py-2">
                 <Image
                   src={project.logoPath}
                   alt={`${project.name} logo`}
                   width={160}
                   height={40}
                   unoptimized
-                  className="h-8 w-auto object-contain"
+                  className="h-7 w-auto object-contain"
                 />
               </div>
 
               <div className="space-y-3">
-                <div className="flex flex-wrap items-center gap-3">
-                  <p className="font-mono text-xs tracking-[0.14em] text-[#00D9FF] uppercase">
+                <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em]">
+                  <p className="text-[#C6F135]">
                     Case Study &middot; {project.location}
                   </p>
-                  <span
-                    className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase ${
-                      project.isPrototype
-                        ? "border-amber-400/35 bg-amber-400/10 text-amber-300"
-                        : "border-emerald-400/35 bg-emerald-400/10 text-emerald-300"
-                    }`}
-                  >
+                  <span className="inline-flex items-center gap-1.5 text-[#F3F3EE]">
+                    <span
+                      className={`h-1.5 w-1.5 ${
+                        project.isPrototype ? "bg-[#7F7F87]" : "bg-[#C6F135]"
+                      }`}
+                      aria-hidden="true"
+                    />
                     {project.status}
                   </span>
                 </div>
-                <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] text-[#F5F8FF] sm:text-5xl">
+                <h1 className="font-display text-4xl font-bold leading-[0.98] tracking-[-0.035em] text-[#F3F3EE] sm:text-6xl">
                   {project.name}
                 </h1>
-                <p className="max-w-3xl text-base leading-relaxed text-[#8998AE] sm:text-lg">
+                <p className="max-w-3xl text-base leading-relaxed text-[#9E9EA6] sm:text-lg">
                   {project.shortDescription}
                 </p>
               </div>
@@ -125,58 +125,58 @@ export default async function ProjectCaseStudyPage({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#087FFF] px-6 text-xs font-semibold tracking-[0.08em] text-[#F5F8FF] uppercase shadow-[0_0_24px_rgba(8,127,255,0.34)] transition-colors hover:bg-[#1A8BFF]"
+                  className="inline-flex h-11 items-center gap-2 rounded-[2px] bg-[#C6F135] px-6 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#0E0E11] transition-colors hover:bg-[#F3F3EE]"
                 >
                   Visit live site
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  <ExternalLink className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </a>
               ) : null}
               <Link
                 href="/contact"
-                className={`inline-flex h-11 items-center gap-2 rounded-full px-6 text-xs font-semibold tracking-[0.08em] uppercase transition-colors ${
+                className={`inline-flex h-11 items-center gap-2 rounded-[2px] px-6 font-mono text-xs font-medium uppercase tracking-[0.12em] transition-colors ${
                   project.liveUrl
-                    ? "border border-[#8998AE]/25 bg-[#0B1220] text-[#F5F8FF] hover:border-[#00D9FF]/55"
-                    : "bg-[#087FFF] text-[#F5F8FF] shadow-[0_0_24px_rgba(8,127,255,0.34)] hover:bg-[#1A8BFF]"
+                    ? "border border-[#F3F3EE]/25 text-[#F3F3EE] hover:bg-[#F3F3EE] hover:text-[#0E0E11]"
+                    : "bg-[#C6F135] text-[#0E0E11] hover:bg-[#F3F3EE]"
                 }`}
               >
                 Start your project
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </Link>
             </div>
           </div>
 
-          <dl className="grid grid-cols-2 gap-6 border-t border-[#8998AE]/15 pt-8 sm:grid-cols-3 lg:grid-cols-5">
+          <dl className="grid grid-cols-2 gap-6 border-t border-[#F3F3EE]/12 pt-8 sm:grid-cols-3 lg:grid-cols-5">
             <div>
-              <dt className="font-mono text-[10px] tracking-[0.14em] text-[#8998AE] uppercase">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7F7F87]">
                 Project ID
               </dt>
-              <dd className="mt-1 font-mono text-sm text-[#F5F8FF] tabular-nums">
+              <dd className="mt-1 font-mono text-sm text-[#F3F3EE] tabular-nums">
                 {project.id}
               </dd>
             </div>
             <div>
-              <dt className="font-mono text-[10px] tracking-[0.14em] text-[#8998AE] uppercase">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7F7F87]">
                 Industry
               </dt>
-              <dd className="mt-1 text-sm text-[#F5F8FF]">{project.industry}</dd>
+              <dd className="mt-1 text-sm text-[#F3F3EE]">{project.industry}</dd>
             </div>
             <div>
-              <dt className="font-mono text-[10px] tracking-[0.14em] text-[#8998AE] uppercase">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7F7F87]">
                 Category
               </dt>
-              <dd className="mt-1 text-sm text-[#F5F8FF]">{project.category}</dd>
+              <dd className="mt-1 text-sm text-[#F3F3EE]">{project.category}</dd>
             </div>
             <div>
-              <dt className="font-mono text-[10px] tracking-[0.14em] text-[#8998AE] uppercase">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7F7F87]">
                 Location
               </dt>
-              <dd className="mt-1 text-sm text-[#F5F8FF]">{project.location}</dd>
+              <dd className="mt-1 text-sm text-[#F3F3EE]">{project.location}</dd>
             </div>
             <div>
-              <dt className="font-mono text-[10px] tracking-[0.14em] text-[#8998AE] uppercase">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7F7F87]">
                 Status
               </dt>
-              <dd className="mt-1 text-sm font-medium text-[#00D9FF]">
+              <dd className="mt-1 text-sm font-medium text-[#C6F135]">
                 {project.status}
               </dd>
             </div>
@@ -184,13 +184,13 @@ export default async function ProjectCaseStudyPage({
         </div>
       </section>
 
-      <section className="border-b border-[#8998AE]/15 bg-[#060912] py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8 space-y-8">
+      <section className="border-b border-[#F3F3EE]/12 bg-[#0E0E11] py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8 space-y-10">
           <div className="space-y-2">
-            <p className="font-mono text-[11px] tracking-[0.2em] text-[#00D9FF] uppercase">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C6F135]">
               Interface Previews
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#F5F8FF]">
+            <h2 className="font-display text-2xl font-bold text-[#F3F3EE] sm:text-3xl">
               {mobileViews.length > 0
                 ? "Desktop, interactive tools, and mobile views"
                 : "Product interface & live workspace view"}
@@ -201,36 +201,31 @@ export default async function ProjectCaseStudyPage({
             className={
               mobileViews.length > 0
                 ? "grid gap-8 lg:grid-cols-12 lg:items-start"
-                : "space-y-6"
+                : "space-y-8"
             }
           >
-            <div className={mobileViews.length > 0 ? "lg:col-span-8 space-y-6" : "space-y-6"}>
+            <div className={mobileViews.length > 0 ? "lg:col-span-8 space-y-8" : "space-y-8"}>
               {desktopViews.map((view, idx) => (
-                <div
-                  key={view.id}
-                  className="overflow-hidden rounded-3xl border border-[#8998AE]/18 bg-[#0B1220]"
-                >
-                  <div className="flex items-center justify-between border-b border-[#8998AE]/15 px-5 py-3 font-mono text-xs text-[#8998AE]">
+                <div key={view.id} className="overflow-hidden border border-[#F3F3EE]/14 bg-[#141418]">
+                  <div className="flex items-center justify-between border-b border-[#F3F3EE]/12 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.1em] text-[#9E9EA6]">
                     <span>{view.label}</span>
                     {view.badge ? (
-                      <span className="text-[#00D9FF] tabular-nums">{view.badge}</span>
+                      <span className="text-[#C6F135] tabular-nums">{view.badge}</span>
                     ) : null}
                   </div>
-                  <div className="bg-[#05070B]">
-                    <Image
-                      src={view.image}
-                      alt={view.alt}
-                      width={view.width}
-                      height={view.height}
-                      sizes={
-                        mobileViews.length > 0
-                          ? "(max-width: 1024px) 100vw, 65vw"
-                          : "(max-width: 1024px) 100vw, 1152px"
-                      }
-                      priority={idx === 0}
-                      className="block h-auto w-full"
-                    />
-                  </div>
+                  <Image
+                    src={view.image}
+                    alt={view.alt}
+                    width={view.width}
+                    height={view.height}
+                    sizes={
+                      mobileViews.length > 0
+                        ? "(max-width: 1024px) 100vw, 65vw"
+                        : "(max-width: 1024px) 100vw, 1280px"
+                    }
+                    priority={idx === 0}
+                    className="block h-auto w-full"
+                  />
                 </div>
               ))}
             </div>
@@ -238,17 +233,14 @@ export default async function ProjectCaseStudyPage({
             {mobileViews.length > 0 ? (
               <div className="lg:col-span-4 space-y-6">
                 {mobileViews.map((view) => (
-                  <div
-                    key={view.id}
-                    className="mx-auto max-w-[300px] overflow-hidden rounded-3xl border border-[#00D9FF]/25 bg-[#0B1220] p-3"
-                  >
-                    <div className="flex items-center justify-between border-b border-[#8998AE]/15 pb-2.5 mb-3 px-1 font-mono text-xs text-[#8998AE]">
+                  <div key={view.id} className="mx-auto max-w-[300px] overflow-hidden border border-[#F3F3EE]/14 bg-[#141418] p-3">
+                    <div className="mb-3 flex items-center justify-between border-b border-[#F3F3EE]/12 pb-2.5 px-1 font-mono text-[11px] uppercase tracking-[0.1em] text-[#9E9EA6]">
                       <span>{view.label}</span>
                       {view.badge ? (
-                        <span className="text-[#00D9FF] tabular-nums">{view.badge}</span>
+                        <span className="text-[#C6F135] tabular-nums">{view.badge}</span>
                       ) : null}
                     </div>
-                    <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-[#05070B]">
+                    <div className="relative aspect-[9/16] w-full overflow-hidden bg-[#0E0E11]">
                       <Image
                         src={view.image}
                         alt={view.alt}
@@ -265,13 +257,13 @@ export default async function ProjectCaseStudyPage({
         </div>
       </section>
 
-      <section className="bg-[#05070B] py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8 grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-4 rounded-3xl border border-[#8998AE]/18 bg-[#0B1220]/70 p-6 sm:p-8 space-y-4 self-start">
-            <h2 className="font-display text-2xl font-semibold text-[#F5F8FF]">
+      <section className="bg-[#0E0E11] py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8 grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4 space-y-5">
+            <h2 className="font-display text-2xl font-bold text-[#F3F3EE]">
               About the project
             </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-[#8998AE]">
+            <p className="text-sm leading-relaxed text-[#9E9EA6] sm:text-base">
               {project.overview}
             </p>
             {project.liveUrl ? (
@@ -280,25 +272,25 @@ export default async function ProjectCaseStudyPage({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.1em] text-[#00D9FF] uppercase hover:text-[#F5F8FF]"
+                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[#C6F135] hover:text-[#F3F3EE]"
                 >
                   Open live hosted website
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                 </a>
               </div>
             ) : null}
           </div>
 
-          <div className="lg:col-span-8 space-y-6">
-            <div className="rounded-3xl border border-[#8998AE]/18 bg-[#0B1220]/70 p-6 sm:p-8 space-y-4">
-              <h2 className="font-display text-2xl font-semibold text-[#F5F8FF]">
+          <div className="lg:col-span-8 space-y-12 lg:border-l lg:border-[#F3F3EE]/12 lg:pl-12">
+            <div className="space-y-4">
+              <h2 className="font-display text-2xl font-bold text-[#F3F3EE]">
                 What was needed
               </h2>
-              <ul className="divide-y divide-[#8998AE]/15 border-t border-[#8998AE]/15">
+              <ul className="divide-y divide-[#F3F3EE]/12 border-y border-[#F3F3EE]/12">
                 {project.businessRequirements.map((req) => (
                   <li
                     key={req}
-                    className="py-4 text-sm sm:text-base leading-relaxed text-[#8998AE]"
+                    className="py-4 text-sm leading-relaxed text-[#9E9EA6] sm:text-base"
                   >
                     {req}
                   </li>
@@ -306,17 +298,17 @@ export default async function ProjectCaseStudyPage({
               </ul>
             </div>
 
-            <div className="rounded-3xl border border-[#8998AE]/18 bg-[#0B1220]/70 p-6 sm:p-8 space-y-4">
-              <h2 className="font-display text-2xl font-semibold text-[#F5F8FF]">
+            <div className="space-y-4">
+              <h2 className="font-display text-2xl font-bold text-[#F3F3EE]">
                 What AIVA Labs built
               </h2>
-              <ul className="divide-y divide-[#8998AE]/15 border-t border-[#8998AE]/15">
+              <ul className="divide-y divide-[#F3F3EE]/12 border-y border-[#F3F3EE]/12">
                 {project.digitalSolution.map((sol) => (
                   <li
                     key={sol}
-                    className="flex items-baseline gap-3 py-4 text-sm sm:text-base leading-relaxed text-[#DCE6F5]"
+                    className="flex items-baseline gap-3 py-4 text-sm leading-relaxed text-[#F3F3EE] sm:text-base"
                   >
-                    <span className="text-[#00D9FF]" aria-hidden="true">
+                    <span className="text-[#C6F135]" aria-hidden="true">
                       &rarr;
                     </span>
                     <span>{sol}</span>
@@ -328,16 +320,16 @@ export default async function ProjectCaseStudyPage({
         </div>
       </section>
 
-      <section className="border-t border-[#8998AE]/15 bg-[#060912] py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8 grid gap-12 lg:grid-cols-12">
+      <section className="border-t border-[#F3F3EE]/12 bg-[#0E0E11] py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8 grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6 space-y-5">
-            <h2 className="font-display text-2xl font-semibold text-[#F5F8FF]">
+            <h2 className="font-display text-2xl font-bold text-[#F3F3EE]">
               Included features
             </h2>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 border-t border-[#8998AE]/15 pt-5 text-sm text-[#DCE6F5]">
+            <ul className="grid grid-cols-1 gap-x-6 gap-y-2.5 border-t border-[#F3F3EE]/12 pt-5 text-sm text-[#F3F3EE] sm:grid-cols-2">
               {project.verifiedFeatures.map((feat) => (
                 <li key={feat} className="flex items-baseline gap-2.5">
-                  <span className="text-[#00D9FF]" aria-hidden="true">
+                  <span className="text-[#C6F135]" aria-hidden="true">
                     &mdash;
                   </span>
                   <span className="capitalize">{feat}</span>
@@ -347,14 +339,14 @@ export default async function ProjectCaseStudyPage({
           </div>
 
           <div className="lg:col-span-6 space-y-5">
-            <h2 className="font-display text-2xl font-semibold text-[#F5F8FF]">
+            <h2 className="font-display text-2xl font-bold text-[#F3F3EE]">
               Built with
             </h2>
-            <div className="flex flex-wrap gap-2 border-t border-[#8998AE]/15 pt-5">
+            <div className="flex flex-wrap gap-2 border-t border-[#F3F3EE]/12 pt-5">
               {project.technologyStack.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-xl border border-[#8998AE]/18 bg-[#05070B] px-3 py-1.5 font-mono text-xs text-[#B8C6DC]"
+                  className="rounded-[2px] border border-[#F3F3EE]/16 px-3 py-1.5 font-mono text-xs text-[#9E9EA6]"
                 >
                   {tech}
                 </span>

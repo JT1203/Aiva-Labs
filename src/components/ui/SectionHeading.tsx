@@ -29,7 +29,7 @@ export function SectionHeading({
     return (
       <>
         {parts[0]}
-        <span className="text-gradient-electric">{highlight}</span>
+        <span className="text-[#C6F135]">{highlight}</span>
         {parts.slice(1).join(highlight)}
       </>
     );
@@ -37,28 +37,28 @@ export function SectionHeading({
 
   return (
     <Reveal
-      className={`space-y-4 ${centered ? "mx-auto max-w-3xl text-center" : "max-w-2xl"} ${className}`}
+      className={`space-y-4 ${centered ? "mx-auto max-w-3xl text-center" : "max-w-3xl"} ${className}`}
     >
       <div
-        className={`inline-flex items-center gap-3 ${centered ? "justify-center" : ""}`}
+        className={`flex items-center gap-3 ${centered ? "justify-center" : ""}`}
       >
         {index ? (
-          <span className="font-mono text-[11px] font-medium tracking-[0.18em] text-[#00D9FF] tabular-nums">
+          <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#C6F135] tabular-nums">
             {index}
           </span>
         ) : null}
-        <span className="h-px w-8 bg-gradient-to-r from-[#00D9FF]/80 to-transparent" />
-        <span className="font-mono text-[11px] tracking-[0.2em] text-[#8998AE] uppercase">
+        <span className="h-px w-8 bg-[#F3F3EE]/25" aria-hidden="true" />
+        <span className="font-mono text-[11px] tracking-[0.16em] text-[#9E9EA6] uppercase">
           {eyebrow}
         </span>
       </div>
 
-      <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-[#F5F8FF] sm:text-4xl lg:text-[2.75rem]">
+      <h2 className="font-display text-3xl font-bold leading-[1.04] tracking-[-0.03em] text-[#F3F3EE] sm:text-5xl lg:text-[3.5rem]">
         {renderTitle()}
       </h2>
 
       {description ? (
-        <p className="text-sm leading-relaxed text-[#8998AE] sm:text-base">
+        <p className="max-w-2xl text-sm leading-relaxed text-[#9E9EA6] sm:text-base">
           {description}
         </p>
       ) : null}

@@ -5,27 +5,39 @@
   --font-display: var(--font-display-space), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-jetbrains), ui-monospace, SFMono-Regular, monospace;
 
-  --color-space: #05070B;
-  --color-navy: #0B1220;
-  --color-electric: #087FFF;
-  --color-cyan: #00D9FF;
-  --color-ice: #F5F8FF;
-  --color-slate-muted: #8998AE;
+  --color-bg: #0E0E11;
+  --color-surface: #141418;
+  --color-raised: #1B1B20;
+  --color-lime: #C6F135;
+  --color-ink: #F3F3EE;
+  --color-muted: #9E9EA6;
+  --color-meta: #7F7F87;
+
+  /* Backwards-compatible semantic aliases */
+  --color-space: #0E0E11;
+  --color-navy: #141418;
+  --color-electric: #C6F135;
+  --color-cyan: #C6F135;
+  --color-ice: #F3F3EE;
+  --color-slate-muted: #9E9EA6;
 }
 
 :root {
   color-scheme: dark;
-  --bg-space: #05070B;
-  --bg-navy: #0B1220;
-  --accent-blue: #087FFF;
-  --accent-cyan: #00D9FF;
-  --text-primary: #F5F8FF;
-  --text-muted: #8998AE;
-  --border-subtle: rgba(137, 152, 174, 0.14);
+  --bg: #0E0E11;
+  --surface: #141418;
+  --raised: #1B1B20;
+  --accent: #C6F135;
+  --text-primary: #F3F3EE;
+  --text-secondary: #9E9EA6;
+  --text-muted: #7F7F87;
+  --border-subtle: rgba(243, 243, 238, 0.12);
+  --border-strong: rgba(243, 243, 238, 0.24);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
-  background-color: #05070B;
+  background-color: #0E0E11;
 }
 
 html.lenis,
@@ -42,8 +54,8 @@ html.lenis body {
 }
 
 body {
-  background-color: #05070B;
-  color: #F5F8FF;
+  background-color: #0E0E11;
+  color: #F3F3EE;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -63,84 +75,57 @@ h4,
 }
 
 ::selection {
-  background-color: rgba(8, 127, 255, 0.35);
-  color: #F5F8FF;
+  background-color: #C6F135;
+  color: #0E0E11;
 }
 
-/* Refined dark scrollbars */
+/* Flat dark scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #05070B;
+  background: #0E0E11;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(137, 152, 174, 0.25);
-  border-radius: 9999px;
+  background: rgba(243, 243, 238, 0.18);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 217, 255, 0.45);
+  background: #C6F135;
 }
 
-/* Subtle cosmic grid overlay */
-.bg-cosmic-grid {
-  background-image:
-    linear-gradient(to right, rgba(8, 127, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(8, 127, 255, 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
+/* Subtle architectural grain texture (inline SVG, zero network requests) */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
 }
 
-.text-gradient-electric {
-  background: linear-gradient(96deg, #4BA8FF 0%, #00D9FF 55%, #8EF0FF 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@keyframes slow-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-slow-spin {
-  animation: slow-spin 28s linear infinite;
-}
-
-@keyframes pulse-ring {
+/* Infinite editorial marquee */
+@keyframes marquee-scroll {
   0% {
-    transform: scale(0.9);
-    opacity: 0.7;
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: scale(1.6);
-    opacity: 0;
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-.animate-pulse-ring {
-  animation: pulse-ring 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
 }
 
-@keyframes scanline-drift {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(200%);
-  }
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-slow-spin,
-  .animate-pulse-ring {
+  .animate-marquee {
     animation: none;
   }
   html {

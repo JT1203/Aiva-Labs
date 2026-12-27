@@ -26,19 +26,19 @@ export function PortfolioPreviewFrame({
   const hasMultipleViews = project.views.length > 1;
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-[#8998AE]/18 bg-[#0B1220]/70 shadow-[0_24px_80px_rgba(0,0,0,0.6)]">
-      <div className="grid lg:grid-cols-12">
+    <div className="border-y border-[#F3F3EE]/16 bg-[#0E0E11] py-10 sm:py-14">
+      <div className="grid gap-10 lg:grid-cols-12">
         {/* Visual Preview Stage */}
-        <div className="lg:col-span-7 border-b border-[#8998AE]/14 lg:border-b-0 lg:border-r bg-[#05070B]/70 p-6 sm:p-8 flex flex-col justify-between gap-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex items-center rounded-xl border border-[#8998AE]/20 bg-[#F5F8FF] px-3 py-1.5">
+        <div className="lg:col-span-7 flex flex-col justify-between gap-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F3F3EE]/12 pb-3">
+            <div className="inline-flex items-center bg-[#F3F3EE] px-3 py-1.5">
               <Image
                 src={project.logoPath}
                 alt={`${project.name} logo`}
                 width={140}
                 height={32}
                 unoptimized
-                className="h-6 w-auto object-contain"
+                className="h-5 w-auto object-contain"
               />
             </div>
 
@@ -46,7 +46,7 @@ export function PortfolioPreviewFrame({
               <div
                 role="tablist"
                 aria-label={`Preview views for ${project.name}`}
-                className="inline-flex rounded-full border border-[#8998AE]/20 bg-[#0B1220] p-1"
+                className="inline-flex items-center gap-4"
               >
                 {project.views.map((view) => {
                   const selected = view.id === currentView?.id;
@@ -57,10 +57,10 @@ export function PortfolioPreviewFrame({
                       role="tab"
                       aria-selected={selected}
                       onClick={() => setActiveViewId(view.id)}
-                      className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                      className={`pb-0.5 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors ${
                         selected
-                          ? "bg-[#087FFF] text-[#F5F8FF]"
-                          : "text-[#8998AE] hover:text-[#F5F8FF]"
+                          ? "border-b border-[#C6F135] text-[#C6F135]"
+                          : "text-[#7F7F87] hover:text-[#F3F3EE]"
                       }`}
                     >
                       {view.label}
@@ -69,7 +69,7 @@ export function PortfolioPreviewFrame({
                 })}
               </div>
             ) : currentView ? (
-              <span className="inline-flex items-center rounded-full border border-[#8998AE]/20 bg-[#0B1220] px-3 py-1.5 font-mono text-[11px] text-[#8998AE]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#7F7F87]">
                 {currentView.label}
               </span>
             ) : null}
@@ -77,9 +77,9 @@ export function PortfolioPreviewFrame({
 
           {currentView ? (
             currentView.isMobile ? (
-              <div className="flex flex-1 items-center justify-center py-4">
-                <div className="w-[240px] overflow-hidden rounded-2xl border border-[#00D9FF]/30 bg-[#05070B] p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.65)]">
-                  <div className="relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-[#0B1220]">
+              <div className="flex flex-1 items-center justify-center border border-[#F3F3EE]/14 bg-[#141418] py-8">
+                <div className="w-[240px] overflow-hidden border border-[#F3F3EE]/20 bg-[#0E0E11]">
+                  <div className="relative aspect-[9/16] w-full overflow-hidden">
                     <Image
                       src={currentView.image}
                       alt={currentView.alt}
@@ -91,61 +91,59 @@ export function PortfolioPreviewFrame({
                 </div>
               </div>
             ) : (
-              <div className="flex flex-1 items-center justify-center py-2">
-                <div className="w-full overflow-hidden rounded-2xl border border-[#8998AE]/20 bg-[#05070B] shadow-[0_12px_40px_rgba(0,0,0,0.55)]">
-                  <Image
-                    src={currentView.image}
-                    alt={currentView.alt}
-                    width={currentView.width}
-                    height={currentView.height}
-                    sizes="(max-width: 1024px) 100vw, 56vw"
-                    priority={priority}
-                    className="block h-auto w-full"
-                  />
-                </div>
+              <div className="overflow-hidden border border-[#F3F3EE]/14 bg-[#141418]">
+                <Image
+                  src={currentView.image}
+                  alt={currentView.alt}
+                  width={currentView.width}
+                  height={currentView.height}
+                  sizes="(max-width: 1024px) 100vw, 56vw"
+                  priority={priority}
+                  className="block h-auto w-full"
+                />
               </div>
             )
           ) : null}
         </div>
 
         {/* Project Details */}
-        <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-8">
+        <div className="lg:col-span-5 flex flex-col justify-between gap-8 lg:border-l lg:border-[#F3F3EE]/12 lg:pl-10">
           <div className="space-y-5">
             <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-[11px] text-[#8998AE] tabular-nums">
+              <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em]">
+                <span className="text-[#7F7F87] tabular-nums">
                   {project.location}
                 </span>
-                <span
-                  className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase ${
-                    project.isPrototype
-                      ? "border-amber-400/35 bg-amber-400/10 text-amber-300"
-                      : "border-emerald-400/35 bg-emerald-400/10 text-emerald-300"
-                  }`}
-                >
+                <span className="inline-flex items-center gap-1.5 text-[#F3F3EE]">
+                  <span
+                    className={`h-1.5 w-1.5 ${
+                      project.isPrototype ? "bg-[#7F7F87]" : "bg-[#C6F135]"
+                    }`}
+                    aria-hidden="true"
+                  />
                   {project.status}
                 </span>
               </div>
-              <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#F5F8FF]">
+              <h3 className="font-display text-3xl font-bold tracking-[-0.03em] text-[#F3F3EE] sm:text-4xl">
                 {project.name}
               </h3>
-              <p className="font-mono text-[11px] tracking-[0.12em] text-[#00D9FF] uppercase">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#C6F135]">
                 {project.industry}
               </p>
             </div>
 
-            <p className="text-sm sm:text-base leading-relaxed text-[#8998AE]">
+            <p className="text-sm leading-relaxed text-[#9E9EA6] sm:text-base">
               {project.shortDescription}
             </p>
 
-            <div className="space-y-2.5 border-t border-[#8998AE]/14 pt-5">
-              <p className="font-mono text-[10px] tracking-[0.16em] text-[#8998AE] uppercase">
+            <div className="space-y-3 border-t border-[#F3F3EE]/12 pt-5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7F7F87]">
                 Key capabilities delivered
               </p>
-              <ul className="space-y-2 text-sm text-[#DCE6F5]">
+              <ul className="space-y-2 text-sm text-[#F3F3EE]">
                 {project.verifiedFeatures.slice(0, 6).map((feature) => (
                   <li key={feature} className="flex items-baseline gap-2.5">
-                    <span className="text-[#00D9FF]" aria-hidden="true">
+                    <span className="text-[#C6F135]" aria-hidden="true">
                       &mdash;
                     </span>
                     <span className="capitalize">{feature}</span>
@@ -155,14 +153,14 @@ export function PortfolioPreviewFrame({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#8998AE]/14">
+          <div className="flex flex-wrap items-center gap-3 border-t border-[#F3F3EE]/12 pt-5">
             {showCaseStudyButton ? (
               <Link
                 href={`/work/${project.slug}`}
-                className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#087FFF] px-5 text-xs font-semibold tracking-[0.06em] text-[#F5F8FF] uppercase transition-colors hover:bg-[#1A8BFF]"
+                className="inline-flex h-11 items-center gap-2 rounded-[2px] bg-[#C6F135] px-5 font-mono text-xs font-medium uppercase tracking-[0.1em] text-[#0E0E11] transition-colors hover:bg-[#F3F3EE]"
               >
                 Read case study
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
               </Link>
             ) : null}
             {project.liveUrl ? (
@@ -170,18 +168,18 @@ export function PortfolioPreviewFrame({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#8998AE]/25 bg-[#05070B]/70 px-5 text-xs font-semibold tracking-[0.06em] text-[#F5F8FF] uppercase transition-colors hover:border-[#00D9FF]/55"
+                className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-[#F3F3EE]/25 px-5 font-mono text-xs font-medium uppercase tracking-[0.1em] text-[#F3F3EE] transition-colors hover:bg-[#F3F3EE] hover:text-[#0E0E11]"
               >
                 Live demo
-                <ExternalLink className="h-3.5 w-3.5 text-[#00D9FF]" aria-hidden="true" />
+                <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
               </a>
             ) : (
               <Link
                 href="/contact"
-                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#8998AE]/25 bg-[#05070B]/70 px-5 text-xs font-semibold tracking-[0.06em] text-[#F5F8FF] uppercase transition-colors hover:border-[#00D9FF]/55"
+                className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-[#F3F3EE]/25 px-5 font-mono text-xs font-medium uppercase tracking-[0.1em] text-[#F3F3EE] transition-colors hover:bg-[#F3F3EE] hover:text-[#0E0E11]"
               >
                 Request similar system
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#00D9FF]" aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
               </Link>
             )}
           </div>
